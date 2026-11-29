@@ -17,20 +17,32 @@ Not affiliated with Awwwards. The skill uses Awwwards' public scoring weights as
 
 ## Install
 
-This repository is the skill folder itself. Its folder name, `award-craft`, is the skill's ID, so keep that name when you install it.
+### With the Skills CLI (recommended)
 
-Clone it or copy it into one of these locations:
+```sh
+npx skills add tunahankuzgun/award-craft
+```
+
+The CLI asks which agents to install it for and whether to install it for the current project or for your user. To skip the questions and install it for all your projects:
+
+```sh
+npx skills add tunahankuzgun/award-craft -g -a opencode -a claude-code -y
+```
+
+Update it later with `npx skills update award-craft`, and remove it with `npx skills remove award-craft`. Add `-g` to either if you installed it globally. The Skills CLI needs Node.js 22.20 or later. In Windows PowerShell, type `npx.cmd` instead of `npx` if script execution is blocked.
+
+### Manually
+
+This repository is the skill folder itself. Its folder name, `award-craft`, is the skill's ID, so keep that name. Clone it into one of these locations:
 
 - `~/.agents/skills/award-craft/` for OpenCode and other tools that read that folder.
 - `~/.claude/skills/award-craft/` for Claude Code.
 
-For example:
-
 ```sh
-git clone https://github.com/<owner>/award-craft ~/.agents/skills/award-craft
+git clone https://github.com/tunahankuzgun/award-craft ~/.agents/skills/award-craft
 ```
 
-Replace `<owner>` with the real GitHub owner once the repository is published. Once it is published, skills.sh can install it with `npx skills add <owner>/award-craft`.
+Run `git pull` in that folder to update it.
 
 ## Use
 
@@ -54,7 +66,7 @@ npm i -D playwright
 npx playwright install chromium        # add firefox webkit to check other engines
 ```
 
-Node 18 or later is required.
+The recipes and the screenshot script need Node.js 18 or later.
 
 ## License
 
