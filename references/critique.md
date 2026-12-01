@@ -15,7 +15,8 @@ Judge the page by looking at it, not by reading the code. Visual problems hide i
 
    `<skill-dir>` is this skill's folder. Or copy the script into the project and run the same command from there, with `./scripts/` in place of `<skill-dir>/scripts/`. Use `--browser=webkit` and `--browser=firefox` to check Safari-like and Firefox rendering.
 3. The script writes captures at 1440x900 and 390x844, reduced-motion captures, and scroll-position captures. The WebGL-off variant is Chromium-only. Errors go into `report.json`: `consoleErrors`, `consoleWarnings`, and `pageErrors` for each variant under `variants`, and a top-level `warnings` array.
-4. Open and look at every image. Do not skip the mobile captures or the WebGL-off captures.
+   Each variant also reports `overflowX` (sideways overflow in px) and `fixedCover` (the share of the first screen covered by fixed or sticky elements other than the header). An `overflowX` warning is a fix. For a `fixedCover` warning, check the capture: a banner, bar, or dialog covering the first screen is a fix; a deliberate full-screen layer behind the content is not.
+4. Open and look at every image. Do not skip the mobile captures or the WebGL-off captures. On pinned or smooth-scroll sites, the full-page captures can be stale: reveals may not have run, and pinned sections may repeat. Judge layout from the viewport captures.
 5. Score the page against the rubric below.
 6. Fix the top three problems. Keep each fix small and specific.
 7. Repeat.
@@ -78,6 +79,29 @@ Run this after the design scores:
 - **Squint test.** Blur the image. Is there one clear shape or mass that holds the eye?
 - **Template test.** Is the layout a known template? Run the checks in `references/anti-generic.md`.
 - **Mobile first-screen test.** At 390px, is the main action visible without scrolling?
+
+## Mobile checks
+
+Look at every 390px capture for these. Each one is a fix, not a taste choice.
+
+- **Page length.** A grid that drops to one column can make a page several times longer than the desktop one. Small items such as photos and thumbnails usually work in two columns.
+- **Rows of controls.** Filters and tabs stay on one line, or scroll sideways inside their own row. They don't wrap into two ragged lines.
+- **Dialogs and lightboxes.** Full screen on a phone, with the image as large as the screen allows, controls that don't box it in, and nothing from the page showing through, such as the header.
+- **Captions and labels.** They wrap, and stay readable. Uppercase, wide-tracked labels that get cut to a few letters in a narrow column need the text face instead. See `references/typography.md`.
+- **Heading size.** The largest heading fits on a few lines at 390px, with no single word broken across lines.
+- **Fixed elements.** Banners and floating bars cover about 15% of the first screen at most (`fixedCover` in `report.json`).
+
+## Measure, don't guess
+
+For motion amplitude and position, numbers beat impressions. "It moves too much" and "I can't see it move" can both be true of the same build, on different parts of it.
+
+- Capture the element at rest and at its full response, for example with the pointer at the far edge of the object. Compare its position or angle across the two captures, and write down the difference in px or degrees.
+- Measure the large shape and the small focal detail separately. A large shape usually wants far less travel than a small detail.
+- Record the numbers in DESIGN.md next to the motion decision, so the next change is a step from a known value. Starting amplitudes and how to tune them are in `references/motion.md`.
+
+## Owner review
+
+Screenshots do not show how a page feels in the hand. When the work is for someone else, run owner review rounds on a running preview alongside this loop. See `references/feedback.md`.
 
 ## Logging
 

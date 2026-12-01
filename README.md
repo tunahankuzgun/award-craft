@@ -9,11 +9,11 @@ Not affiliated with Awwwards. The skill uses Awwwards' public scoring weights as
 | Path | Contents |
 | --- | --- |
 | `SKILL.md` | The entry point: the step-by-step process, non-negotiable accessibility and performance rules, and the definition of done. |
-| `references/` | Fourteen topic guides: patterns, techniques, color, typography, spacing, motion, 3D, transitions, loaders, illustration, copy, critique, and a final checklist. |
-| `recipes/` | Starter JavaScript and CSS files, such as smooth scroll, line reveals, page loaders, marquees, and WebGL image effects. Each is a starting point, with its reduced-motion path kept in place. |
+| `references/` | Eighteen topic guides: patterns, techniques, color, typography, spacing, motion, 3D, transitions, loaders, illustration, copy, critique, a final checklist, generic defaults to avoid, redesigning an existing site, pointer and touch interaction, component frameworks and routers, and owner review rounds. |
+| `recipes/` | Starter JavaScript and CSS files, such as smooth scroll, line reveals, page loaders, marquees, WebGL image effects, press-and-hold and long-press gestures (`press-gestures.js`), and scroll lock for menus and dialogs (`scroll-lock.js`). Each is a starting point, with its reduced-motion path kept in place. |
 | `templates/` | `DESIGN.md`, the design document the agent fills in for each project. |
 | `examples/` | A filled-in example brief. |
-| `scripts/` | `screenshot.mjs`, which captures a page at several scroll stops and widths for review. |
+| `scripts/` | `screenshot.mjs`, which captures a page at several scroll stops and widths for review. `compare.mjs`, which renders labelled options side by side, so the owner can choose a typeface or a hover style by looking. `route-check.mjs`, which checks scroll position after navigation and sideways overflow on each route. |
 
 ## Install
 
@@ -49,7 +49,7 @@ Run `git pull` in that folder to update it.
 - In OpenCode, mention the skill in a prompt: `@award-craft build a portfolio site for ...`.
 - In Claude Code, run `/award-craft` or describe the task. The agent may also load the skill on its own when the task matches.
 
-The agent starts with one round of brief questions about the visitor, the goal, the content, and the constraints. It chooses the stack after the concept is agreed, not before.
+The agent starts with one round of brief questions about the visitor, the goal, the content, and the constraints. It chooses the stack after the concept is agreed, not before. When the project already has a site, the agent audits it first and asks what to keep, replace, or remove in the same round.
 
 ## Dependencies
 
@@ -59,14 +59,14 @@ The skill bundles no third-party code. When the agent builds a site, it installs
 npm i gsap lenis three
 ```
 
-For the screenshot critique loop, run these from the project root:
+For the screenshot critique loop, the option sheets, and the route check, run these from the project root:
 
 ```sh
 npm i -D playwright
 npx playwright install chromium        # add firefox webkit to check other engines
 ```
 
-The recipes and the screenshot script need Node.js 18 or later.
+The recipes and the scripts need Node.js 18 or later.
 
 ## License
 

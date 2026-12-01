@@ -9,9 +9,10 @@ Build pages where every element has a reason, and the reasons add up to one expe
 
 ## Start here
 
-1. **Get the brief in one round.** Ask one set of questions that covers the visitor, the action they should take, the feeling, the purpose, the content and assets available, and the constraints (deadline, budget, languages, accessibility needs). Do not ask in several rounds.
-2. **Put the quality question in the same round.** If the user names sites they like, add one question to that round: which qualities they like (mood, pace, boldness, density, type, motion feel). It is part of the single set in step 1, not a second round. Write the answers down as words for the brief. Do not study, reproduce, or imitate that site's layout, code, assets, or signature effect. The patterns in this skill are the reference.
-3. **Do not ask for the stack yet.** It is chosen at step 8, after the concept, because 3D, transitions, and page count decide it.
+1. **If a site already exists, audit it first.** Before the brief round, audit the current site with `references/existing-sites.md`: its interactions and motion, fonts and brand marks, real and placeholder content and where the real version lives, asset weights and crops, bugs, and consent elements. The findings become one open keep, replace, or remove question in the brief round, listing what you found. Do not offer only a few fixed options. Record the answers in DESIGN.md section 13.
+2. **Get the brief in one round.** Ask one set of questions that covers the visitor, the action they should take, the feeling, the purpose, the content and assets available, and the constraints (deadline, budget, languages, accessibility needs). Do not ask in several rounds.
+3. **Put the quality question in the same round.** If the user names sites they like, add one question to that round: which qualities they like (mood, pace, boldness, density, type, motion feel). It is part of the single set in item 2, not a second round. Write the answers down as words for the brief. Do not study, reproduce, or imitate that site's layout, code, assets, or signature effect. The patterns in this skill are the reference.
+4. **Do not ask for the stack yet.** It is chosen at step 8, after the concept, because 3D, transitions, and page count decide it.
 
 ## The process
 
@@ -74,6 +75,10 @@ For every element on the page, write one line: what it is and why it exists. Cov
 
 If an element can't name its reason, remove it. Decoration without a reason makes a page feel busy, not rich.
 
+For each interactive object, write what every input does (hover, click, press-and-hold, secondary click, tap, long-press, keyboard) in DESIGN.md section 14. See `references/interaction.md`.
+
+Some decisions have more than one good answer: the display or wordmark typeface, the signature interaction, the hover style, how a grid enters. Do not settle these in words. Render two to four options side by side with `scripts/compare.mjs` and let the owner choose. On an existing site, the current option is always in the sheet. Never replace an owner's brand mark or wordmark typeface without that side-by-side. Log each choice in DESIGN.md section 15. See `references/feedback.md`.
+
 ### 6. Whole-site coherence and anti-generic pass
 
 Before building, check the whole:
@@ -106,7 +111,9 @@ Record the choice and the reason in DESIGN.md section 9.
 
 Build in this order: structure and content in real HTML, then layout and type, then color, then motion, then 3D, then loader and fine detail. Keep the page working and readable at every step. Motion and 3D are layers on top of content, not the content itself.
 
-Use files in `recipes/` as starting points. Adapt their values from DESIGN.md. Never paste a recipe unchanged. Write each feature's fallback while you build it, not at the end. Record the fallbacks in DESIGN.md section 10.
+Use files in `recipes/` as starting points. Adapt their values from DESIGN.md. Never paste a recipe unchanged. Write each feature's fallback while you build it, not at the end. Record the fallbacks in DESIGN.md section 10. Inside a component framework or a client-side router, read `references/frameworks.md` before wiring recipes in.
+
+**Owner review.** When the work is for someone else, give the owner a running preview after the first working build, and ask them to use it on their own phone. Sort what they say into fixes, which you just do, and taste choices, which get rendered options. Batch each round into one message. The method is in `references/feedback.md`. Screenshot scores do not replace hands-on use, and owner review does not replace the critique loop. Run both.
 
 ### 10. Critique loop
 
@@ -122,7 +129,7 @@ node <skill-dir>/scripts/screenshot.mjs <url> [outDir=./screenshots] [--wait=450
 
 ### 11. Verify
 
-Work through `references/checklist.md` before calling the page done. Test in a real browser at desktop and phone sizes, with reduced motion turned on and WebGL turned off.
+Work through `references/checklist.md` before calling the page done. Test in a real browser at desktop and phone sizes, with reduced motion turned on and WebGL turned off. For a site with more than one page, run `node <skill-dir>/scripts/route-check.mjs <baseUrl> <path1> <path2> [...]`: each new page should open at the top, back should restore the old position, and no route should scroll sideways at 390px.
 
 ## What to deliver
 
@@ -131,6 +138,7 @@ When the build is done, hand over:
 - The working site in code, runnable locally with the install and run steps written down.
 - A filled-in `DESIGN.md` in the project, including the critique log.
 - The screenshot set from the last critique round, or the paths where it is saved.
+- Every line of copy you wrote that the owner has not confirmed, marked `[DRAFT: confirm voice]`.
 - A short list of the choices you made that the user did not specify, such as the stack, the signature moment, or a placeholder, so they can redirect you.
 - Any checklist failure that remains, with the reason it stayed.
 
@@ -141,10 +149,11 @@ These apply to every site built with this skill, unless the user explicitly over
 - **Reduced motion.** Every sequence has a reduced-motion version that keeps the meaning and removes travel, spin, parallax, and loops. Read `prefers-reduced-motion`, and also offer a visitor-facing setting that can override it.
 - **Keyboard and screen readers.** Every control works with the keyboard and has a visible focus state. Important text stays as real text in the page, even when 3D draws the visuals around it. No text lives only inside a canvas. No interaction works only with a cursor or only on hover. Every hover has a tap or keyboard equivalent.
 - **Native scroll.** Native scrolling, keyboard scrolling, and the scrollbar keep working. Smooth scroll may change the feel, but it never blocks these. No scroll hijacking.
+- **Native behaviour outside the object.** The context menu, text selection, and touch scrolling are overridden only inside a clearly scoped interactive area, and only while its interaction is live. Links, buttons, inputs, and selected text inside it keep their native behaviour. Anything suppressed during a gesture is restored when the gesture ends, is cancelled, or the window loses focus. Every meaningful secondary-click or long-press action has a visible alternative. A touch long-press uses its own timer, not the `contextmenu` event. See `references/interaction.md`.
 - **Non-WebGL fallback.** If a 3D scene can't run, the same content and story still reach the visitor, through images, video, or simpler motion. Show a clear message, not a blank screen.
 - **No flashing.** No content flashes more than three times per second (WCAG 2.3.1).
 - **Auto-moving content.** Any auto-moving content that lasts more than 5 seconds has a pause, stop, or hide control (WCAG 2.2.2).
-- **Performance.** Keep the first load small. Defer heavy scenes. Pause off-screen animation and rendering. Cap pixel density. Compress models and textures. Target 60fps on a mid-range phone.
+- **Performance.** Keep the first load small. Defer heavy scenes. Pause off-screen animation and rendering. Cap pixel density. Compress models and textures. Check image and video weights before building, and never serve full-size originals. Target 60fps on a mid-range phone.
 - **Contrast, size, and targets.** Body text meets WCAG AA contrast: 4.5:1 for normal text, 3:1 for large text. Body text is 16px or larger. Small labels and captions may be smaller when contrast is met and the reason is written down. Targets are at least 24 by 24 CSS px (WCAG 2.5.8). Aim for 44 by 44 (WCAG 2.5.5).
 - **Focus.** Focus is not hidden behind sticky headers or overlays (WCAG 2.4.11). Aim for the enhanced focus appearance (WCAG 2.4.13, AAA).
 - **Original work.** Write the code and make the assets. Licensed fonts and third-party 3D models need a license the user holds. Do not copy another site's markup, styles, scripts, or images.
@@ -166,15 +175,24 @@ These apply to every site built with this skill, unless the user explicitly over
 - Custom visuals and SVG illustration: `references/illustration.md`
 - Loaders and first impressions: `references/loaders.md`
 - Final check before delivery: `references/checklist.md`
-- Starter code: `recipes/README.md` lists the recipes. Each recipe is a starting point, not a drop-in file.
+- Redesigning a site that already exists: `references/existing-sites.md`
+- Hover, click, press-and-hold, secondary click, tap, and long-press on interactive objects: `references/interaction.md`
+- React, Next.js, Vue, Svelte, Astro, client-side routing, static export, and dev servers: `references/frameworks.md`
+- Owner review rounds, option sheets, and logging decisions: `references/feedback.md`
+- Starter code: `recipes/README.md` lists the recipes. Each recipe is a starting point, not a drop-in file. Input handling for an interactive object: `recipes/press-gestures.js`. Scroll lock for menus and dialogs: `recipes/scroll-lock.js`.
 - Screenshot capture for critique: `node <skill-dir>/scripts/screenshot.mjs <url> [outDir=./screenshots] [--wait=4500] [--browser=chromium|firefox|webkit]` (setup in `references/critique.md`)
+- Option sheets for taste choices: `node <skill-dir>/scripts/compare.mjs --init <dir>` writes a starter sheet, and `node <skill-dir>/scripts/compare.mjs <sheet.html> [out.png]` renders it (see `references/feedback.md`)
+- Scroll and overflow checks across routes: `node <skill-dir>/scripts/route-check.mjs <baseUrl> <path1> <path2> [...]`
 
 ## Definition of done
 
-- `DESIGN.md` exists in the project and is filled in, with every section and the critique log.
+- `DESIGN.md` exists in the project and is filled in, with every section that applies and the critique log. Section 13 applies only to existing sites, section 14 only to pages with interactive objects, and section 15 only to work for someone else.
 - The signature moment is built, with its reduced-motion version, its touch version, and its fallbacks.
 - The anti-generic check has passed, and its results are recorded in DESIGN.md.
 - At least two critique rounds are logged.
 - `references/checklist.md` passes, with each failure explained.
 - The page works with motion off, with WebGL off, by keyboard alone, and at 390px wide.
 - When the work is for someone else, the user has seen the concept, motif ledger, and signature moment before the full build.
+- When the work is for someone else, at least one owner review round on a running preview is done, with its decisions logged in DESIGN.md section 15.
+- On an existing site, every item in DESIGN.md section 13 has the owner's answer, or stays as it was.
+- On a site with more than one page, `scripts/route-check.mjs` passes, or each failure is explained.

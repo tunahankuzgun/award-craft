@@ -16,7 +16,7 @@ Choose the model before building. Changing it later is expensive.
 | Astro `<ClientRouter />` | Multi-page content sites | Replaces `<ViewTransitions />`. Use `transition:name`, `transition:animate`, and `transition:persist`. Re-initialize scripts on `astro:page-load`. Respects reduced motion. |
 | Taxi.js 2 | Multi-page sites that need custom control | Current. Supports View Transitions through `enableViewTransitions`. |
 | Persistent WebGL canvas with shader transitions | 3D sites where one canvas stays across routes | Keep one renderer. Costly, so test on a mid-range phone. |
-| Next.js App Router | Next.js projects | No stable built-in page transition component. Check the current docs before choosing an approach. |
+| Next.js App Router | Next.js projects | No stable built-in page transition component. Check the current docs before choosing an approach. Scroll and lifecycle notes: `references/frameworks.md`. |
 | Barba.js 2.x | Not recommended | No longer maintained. Do not recommend it for new projects. |
 
 Starter code: `recipes/view-transitions.js` and `recipes/view-transitions.css`.
@@ -31,6 +31,14 @@ Starter code: `recipes/view-transitions.js` and `recipes/view-transitions.css`.
 - After navigation, move focus to the new page's `<main>` or main heading. Update `document.title`. If the page changed without a full reload, announce the change with a live region.
 - Restore scroll correctly: go to the top on a new navigation, and to the saved position on back and forward.
 - Reduced motion: use a crossfade or an instant change. Gate it with `prefers-reduced-motion`.
+
+## Client-side routers and smooth scroll
+
+- A client-side router with smooth scroll can keep the old scroll position on a new page. On push navigation without a hash, jump to the top at once, in the smooth-scroll instance and the window both. `resetScroll()` in `recipes/lenis-gsap.js` does this.
+- Leave back and forward to the browser. Detect them with a `popstate` flag and skip the reset.
+- Re-run per-page reveals and refresh scroll triggers after each new page paints.
+- An element that should survive navigation, such as a canvas or the concept object, lives outside the swapped region and changes its state per page. It is never unmounted and mounted again between pages.
+- Porting details for components and routers are in `references/frameworks.md`. Check every route pair with `scripts/route-check.mjs`.
 
 ## Full-screen menus
 
@@ -49,4 +57,6 @@ Starter code: `recipes/view-transitions.js` and `recipes/view-transitions.css`.
 - A refresh on any route loads that route.
 - The reduced-motion path has been tested.
 - Focus lands in the right place after each navigation and after the menu closes.
+- A new page opens at the top, even after scrolling to the bottom of the previous one. Back returns to the saved position.
+- Opening the menu does not shift the layout behind it. See `recipes/scroll-lock.js`.
 - The site works in Firefox, where cross-document View Transitions are not available.

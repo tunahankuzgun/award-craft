@@ -10,7 +10,7 @@ The default state of every recipe is the readable one: content is visible and us
 | --- | --- | --- | --- |
 | `tokens.css` | Canonical CSS custom properties: colour, motion, type, space (see Token names below). Reads the `html[data-motion]` hook to shorten durations when motion is reduced. | The single place where the design's decisions live. Other CSS recipes read from it. | none (reads the hook that `motion-preference.js` sets) |
 | `motion-preference.js` | Reads and stores the visitor's motion setting (system, reduce, full). Sets `<html data-motion>`, and exposes `isReducedMotion()`, `setMotionPreference()`, `onMotionPreferenceChange()` and `bindMotionToggle()`. | The gate every animated recipe checks first. Honours the visitor's choice over the OS setting. | none |
-| `damp.js` | Frame-rate independent easing (`damp`), `clamp`, and a pausable `createTicker` built on requestAnimationFrame. The ticker pauses when the tab is hidden and stops when its callback returns `false`. | Smooth followers and scroll-linked values that do not depend on frame rate. | none |
+| `damp.js` | Frame-rate independent easing (`damp`), a damped `spring` that can overshoot, `clamp`, and a pausable `createTicker` built on requestAnimationFrame. The ticker pauses when the tab is hidden and stops when its callback returns `false`. | Smooth followers and scroll-linked values that do not depend on frame rate. | none |
 | `scroll-reveals.css` | Elements settle into place as they enter the viewport, using CSS scroll-driven timing with a fallback. Off under reduced motion. | Quiet, consistent entrances for body sections, cards and figures. | `motion-preference.js` (the `html[data-motion]` hook only; no tokens) |
 | `grain.css` | A subtle noise texture overlay on flat colour. Static under reduced motion. | Makes flat colour feel printed. Use it sparingly on a few surfaces. | `motion-preference.js` (the hook only; no tokens) |
 | `marquee.css` | A horizontally scrollable line. Without JS it is a static, scrollable line with no pause button. It animates only after `initMarquee()` runs, and the pause button is shown only then. | A quiet "more here" signal between sections. | `tokens.css` |
@@ -22,7 +22,9 @@ The default state of every recipe is the readable one: content is visible and us
 | `split-reveal.js` | `initLineReveals()`: headline lines rise out of a mask as they enter view. With reduced motion it does nothing: the text stays exactly as authored. | The signature text entrance for hero and section headings. | `gsap`, `motion-preference.js` |
 | `horizontal-pin.js` | `initHorizontalPin(section, track)`: stacked vertical panels by default. JS pins the section and scrolls the panels sideways only on wide screens with full motion. Focus-aware. | A "chapter" moment in the story, made of a sequence of panels. | `gsap`, `motion-preference.js` |
 | `hover-reveal.js` | `initHoverReveal(list)`: a floating preview image that follows the pointer over list rows. Shows on keyboard focus too. | A quiet second layer of information on index and roster pages. | `gsap`, `motion-preference.js` |
-| `pointer-effects.js` | `initMagnetic()`: buttons lean toward the pointer, and reset at once if reduced motion turns on mid-hover. `initCursorFollower()`: a decorative dot that trails the pointer. Fine pointers only. | Tactile calls to action and a signature cursor on gallery pages. | `gsap`, `damp.js`, `motion-preference.js` |
+| `pointer-effects.js` | `initMagnetic()`: buttons lean toward the pointer, and reset at once if reduced motion turns on mid-hover. `initCursorFollower()`: a decorative dot that trails the pointer. Fine pointers only. | Tactile calls to action, and a cursor whose label adds information the pointer doesn't (drag, play, a count, a direction). | `gsap`, `damp.js`, `motion-preference.js` |
+| `press-gestures.js` | `initPressGestures(area, options)`: sorts input on one object into hover, press-and-hold (latched, cancelled by movement), tap, and a secondary click handled only inside the area. Ends on pointerup, pointercancel, lost capture, window blur and a hidden tab. Restores text selection. Off under reduced motion. | Play on a signature object without taking scrolling, links, selection or the native menu from the page. See `references/interaction.md`. | `motion-preference.js` |
+| `scroll-lock.js` | `lockScroll({ lenis })` returns a release function; `unlockScroll()`, `isScrollLocked()`. Nesting-safe. Saves and restores the inline `overflow` of `html` and `body`, and stops and restarts a smooth-scroll instance (pass a getter so a replaced instance is followed). | Holds the page still behind a menu, dialog or lightbox. Pair with `scrollbar-gutter: stable` so the layout does not shift. | `motion-preference.js` |
 | `dom-gl-sync.js` | `initGLImages()`: WebGL ripple and scroll-bend on `<img data-gl-image>`. Progressive: the DOM image stays if WebGL2 or motion is unavailable. Measures and draws only images near the viewport, and the loop stops when none are. | A hero or feature image with material depth. | `three`, `damp.js`, `motion-preference.js` |
 
 ## Token names
@@ -59,7 +61,7 @@ This section follows `loader.js` as it is now. The file header lists the same co
 npm i gsap lenis three
 ```
 
-Install only what the chosen recipes use. The CSS recipes need no packages. `gsap` covers ScrollTrigger and SplitText. `lenis` is needed only for `lenis-gsap.js`. `three` is needed only for `dom-gl-sync.js`.
+Install only what the chosen recipes use. The CSS recipes, `press-gestures.js` and `scroll-lock.js` need no packages. `gsap` covers ScrollTrigger and SplitText. `lenis` is needed only for `lenis-gsap.js`. `three` is needed only for `dom-gl-sync.js`.
 
 ## Rules for using recipes
 
@@ -154,6 +156,7 @@ main();
 Notes on the example:
 
 - `initGLImages` is not in the example because it needs `<img data-gl-image>` markup. Call it after step 5 with its selector.
+- `initPressGestures` and `lockScroll` are not in the example either. Call `initPressGestures` in step 4, once the signature object is drawn, and keep its cleanup. Call `lockScroll({ lenis: () => smooth.lenis })` when an overlay opens, where `smooth` is the return value of `initSmoothScroll` (a getter, because the instance is replaced when the motion setting changes), and call the release function when it closes.
 - `initSmoothScroll` returns `{ lenis, destroy }`. Keep the return value if other code needs to stop or read the scroll.
 - `initSmoothScroll` sets `gsap.ticker.lagSmoothing(0)` while Lenis runs and restores GSAP's defaults when it stops. The example does not set it again.
 - `initHorizontalPin` leaves the section stacked unless JS can pin it (wide screen, full motion). Its CSS is in its header. `#chapters` is a placeholder id for your pinned section.

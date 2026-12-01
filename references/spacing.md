@@ -13,6 +13,8 @@ Space is not what's left over. It sets pace, emphasis, and how much the visitor 
 - Vary the density on purpose. A dense section followed by a sparse one gives the visitor a place to rest and makes the dense part land harder.
 - Map the rhythm to the story beats. A slow, open section for the first impression, a tighter one for proof, a wide one for the invitation.
 - Keep vertical rhythm consistent within a section, with predictable gaps between headings, paragraphs, and media.
+- Give every page the same ending rhythm: the same gap from the last content to the footer, on every route. Set it once, in the layout or a shared token.
+- Never fix a gap on one page with a negative-margin hack. Find the extra padding or margin that causes it and change it at the source, or the pages drift apart.
 
 ## Empty space as an element
 

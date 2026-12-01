@@ -24,6 +24,8 @@ Record the three adjectives in DESIGN.md section 4.
 
 - Use short paragraphs of two or three sentences.
 - Make real claims, with a detail or a source behind them. No filler.
+- Check every claim against the real content: places, counts, dates, and words like "all" or "every". A caption that says where all the photos were taken is wrong if one was taken elsewhere.
+- Invitations do not list who is welcome. "Founders, designers and curious people welcome" reads as a filter on everyone else. Invite with the action instead: "Write to us about a project."
 - One idea per paragraph.
 - Stop when the point is made.
 
@@ -34,7 +36,8 @@ Record the three adjectives in DESIGN.md section 4.
 - **Menu.** Use plain labels for navigation, even when the page voice is poetic.
 - **Errors.** Say what happened and what to do next. Don't blame the visitor.
 - **404 page.** One line in the voice, one link back, and the concept visible.
-- **Cursor labels.** One or two words, such as "View," "Drag," or "Next."
+- **Cursor labels.** One or two words, such as "Drag" or "Next." A label must add information the cursor alone does not give. A "View" label on something that is obviously clickable adds nothing.
+- **Interaction hints.** Write one short hint per input type: one for mouse, one for touch. Show each only where it applies, for example with `(hover: hover)`. Be honest about what works. If a hold only works while the finger stays still, write "Press and hold", not "Drag". Hide the hint when the interaction is off. See `references/interaction.md`.
 - **Sound toggle.** Use a constant visible label, "Sound," with `aria-pressed` for the state. Show the state visually too, for example with an icon or a filled dot, so it does not depend on color. Do not change the label to "Sound: off" or "Sound: on". Either pattern is valid: a constant label with `aria-pressed`, or a label that changes with no `aria-pressed` (as the marquee does). Pick one per control, and never both on the same control.
 
 ## Copy as part of the motif system
@@ -58,6 +61,7 @@ Record the three adjectives in DESIGN.md section 4.
 - No lorem ipsum. Write real draft copy in the voice.
 - Mark gaps clearly, as `[TODO: client copy]`.
 - Never invent client names, testimonials, numbers, or awards. Use a marked placeholder for proof until the user supplies it.
+- Lines you write in the owner's own voice, such as an about line or a sign-off, are drafts. Mark them, for example `[DRAFT: confirm voice]`, and list them in the handover so the owner confirms or rewrites them.
 
 ## Alt text is writing
 

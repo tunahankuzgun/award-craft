@@ -11,6 +11,15 @@
  *   15 and up near-instant
  * In GSAP projects, drive the same math from gsap.ticker instead of createTicker.
  *
+ * spring(state, target, stiffness, damping, dt) moves state.x toward target
+ * with velocity state.v, so it can overshoot and settle: use it when a value
+ * should feel alive (a focal detail that glances and rings) rather than glide.
+ * The damping ratio is damping / (2 * sqrt(stiffness)): below 1 overshoots,
+ * 1 settles without overshoot. Starting values for a slight overshoot:
+ * stiffness about 170, damping about 14 (ratio about 0.5). Tune by eye on a
+ * real device. dt is clamped to 0.1 s and split into steps of at most 1/120 s,
+ * so the result is close to the same at 60, 120, or 144 Hz.
+ *
  * Accessibility: damp() is pure math. createTicker() pauses while the tab is
  * hidden and stops when the callback returns false, so an idle page does no work.
  * Motion is still gated by motion-preference.js; check it before animating.
@@ -25,6 +34,24 @@ export function damp(current, target, lambda, dt) {
 
 export function clamp(v, min, max) {
   return Math.min(max, Math.max(min, v));
+}
+
+const SPRING_STEP = 1 / 120;
+
+/**
+ * Damped spring with unit mass, integrated with semi-implicit Euler.
+ * state is { x, v } and is updated in place. Returns state.x.
+ * Example: const eye = { x: 0, v: 0 }; each frame: spring(eye, targetX, 170, 14, dt).
+ */
+export function spring(state, target, stiffness, damping, dt) {
+  let remaining = clamp(dt, 0, 0.1);
+  while (remaining > 0) {
+    const h = Math.min(remaining, SPRING_STEP);
+    state.v += (stiffness * (target - state.x) - damping * state.v) * h; // velocity first
+    state.x += state.v * h; // then position, with the new velocity
+    remaining -= h;
+  }
+  return state.x;
 }
 
 /**

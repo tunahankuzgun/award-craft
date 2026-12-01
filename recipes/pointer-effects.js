@@ -9,6 +9,11 @@
  * Job in a design: a physical, tactile feel on primary calls to action, and
  * a signature cursor on portfolio or gallery pages.
  *
+ * Cursor labels: [data-cursor="view"] is only a hook name. Set
+ * data-cursor-label to something that adds information the pointer doesn't
+ * (drag, play, a count, a direction), or leave it empty. A label that only
+ * says "View" is in the anti-generic table (references/anti-generic.md).
+ *
  * When NOT to use: touch-first sites (both effects turn themselves off), body
  * copy, or long lists of links. Do not stack magnetic effects on many items.
  *

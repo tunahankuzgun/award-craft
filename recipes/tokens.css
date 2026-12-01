@@ -73,6 +73,9 @@
 }
 
 html {
+  /* Reserve the classic scrollbar's space, so a scroll lock (overflow: hidden)
+     does not change the layout width. No effect with overlay scrollbars. */
+  scrollbar-gutter: stable;
   color-scheme: dark light;
   background: var(--color-ground);
   color: var(--color-ink);

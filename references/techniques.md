@@ -77,12 +77,12 @@ Costs are rough guides for planning. Measure on a mid-range phone.
 
 ## Magnetic buttons and cursor follower
 
-- **Job:** Give the cursor weight. Buttons pull slightly toward the pointer, and a follower shows the current state.
+- **Job:** Give the cursor weight. Buttons pull slightly toward the pointer, and a follower says what a press or drag will do when the native cursor can't.
 - **Fits concepts like:** playful, tactile, magnetic.
 - **Cost:** Low.
 - **Reduced motion:** No pull. Keep any state change that carries meaning.
 - **Touch/mobile:** Skip on touch. Nothing is lost, because the effect has no touch job.
-- **Avoid when:** The follower has no job. It must show a state (link, drag, text, loading), or it is cut.
+- **Avoid when:** The follower has no job. Its label must add information the native cursor doesn't (drag, play, a count, a direction), or it is cut. A plain "link" or "View" label adds nothing; see the cursor label row in `references/anti-generic.md`.
 - **Recipe:** `recipes/pointer-effects.js`
 
 ## Scroll-velocity skew
@@ -210,6 +210,50 @@ Keep the final text available to screen readers, either as an `aria-label` or as
 - **Avoid when:** The scene doesn't carry a story beat. Don't add 3D to decorate a hero.
 - **Recipe:** None. See `references/3d.md`.
 
+## Particle shape that forms a mark
+
+- **Job:** A field of points settles into a logo, glyph, or emblem, so the mark feels made of the concept's material rather than placed on the page.
+- **Fits concepts like:** gathering, swarming, assembling, signal from noise, anything whose concept object is many small parts.
+- **Cost:** Medium. Sample the mark's image alpha once into target points (draw it to an offscreen canvas, keep pixels above an alpha threshold on a grid). Each point runs a spring-damper toward its target, plus a small ambient drift. Canvas 2D usually handles a few thousand points, so it often needs no WebGL; test the frame rate on a mid-range phone. One canvas, one loop, capped pixel density.
+- **Reduced motion:** Draw the settled frame once: every point at its target, no drift, no interaction.
+- **Touch/mobile:** Fewer points and a smaller canvas. Interaction follows `references/interaction.md` (tap and long-press, never a touch-only drag over the page).
+- **Avoid when:** The mark needs fine detail or text that points can't hold, or the shape is a portrait. Faces built from particles rarely read as the person.
+- **Recipe:** None for the particles. `recipes/damp.js` for the loop and `spring()`, `recipes/press-gestures.js` for input.
+
+Without JS, show a static image of the mark in `<noscript>`. With JS, the particles are the first thing shown: never show a static stand-in and then swap it for the particles in front of the visitor, because it reads as a glitch. On multi-page or SPA sites, one persistent canvas can form the mark on the home page and relax into a quiet ambient field elsewhere. See `references/frameworks.md`.
+
+## Press, hold and pulse on a signature object
+
+- **Job:** Let the visitor play with the signature object: it notices the pointer, gathers or holds under a press, and rings or pulses on a second input.
+- **Fits concepts like:** tactile, alive, magnetic, instrument-like, any concept with a physical object at its centre.
+- **Cost:** Low for the input layer. The response costs whatever the object's renderer costs; drive it from the existing loop.
+- **Reduced motion:** No interaction. Static frame, native context menu and selection, hints hidden.
+- **Touch/mobile:** Tap for the impulse, long-press with the finger still for the hold. Vertical swipes keep scrolling the page.
+- **Avoid when:** The response is the only path to content or settings. Add a visible control instead. Avoid scattering or "explode" responses as the default; attraction usually reads better.
+- **Recipe:** `recipes/press-gestures.js`. Mapping, scoping, hints and amplitude are in `references/interaction.md`.
+
+## Filterable masonry grid
+
+- **Job:** Show many images of mixed shapes as one calm wall, and let the visitor narrow it by category without losing their place.
+- **Fits concepts like:** photography, archives, collections, portfolios.
+- **Cost:** Medium. Place items row-first: each item goes into the currently shortest column, so DOM order, reading order and visual order match. CSS `columns` fills top to bottom, one column at a time, and reshuffles everything on filter. Animate filter changes with FLIP (GSAP Flip, or by hand: measure, change, invert, play). Use one shared aspect-ratio function, so the same photo crops the same way on every page.
+- **Reduced motion:** Filters change instantly. No FLIP travel, no entrance.
+- **Touch/mobile:** Two columns at about 390 px, not one: a single column makes a very long page. Filter buttons sit on one line, or in a horizontally scrollable row. Captions in the text face so they wrap instead of truncating.
+- **Avoid when:** There are fewer than about eight items, or the order is the story. Use a sequence instead.
+- **Recipe:** None. Use `recipes/scroll-lock.js` for the lightbox.
+
+Give the first screen one entrance moment, such as every visible image going from slightly dim and soft to sharp together, not a separate wipe or rise on every tile. On hover, mark only the hovered item (a frame, corner marks, a zoom of about 1.04 or less); do not dim every other item as a default. Without JS, the grid is visible in DOM order (a simple CSS grid is fine), and any hidden start state has a CSS failsafe so images appear if JS never runs.
+
+## Tilt card with sheen
+
+- **Job:** Give one image, usually a portrait or a product, a physical presence: it tilts toward the pointer and catches light.
+- **Fits concepts like:** personal, tactile, print, collectible.
+- **Cost:** Low. Map the pointer to a tilt of about 8° or less, damp it, and move a soft highlight with the pointer. Optional: grayscale to colour on hover. Run the loop only while the pointer is over the card or still settling.
+- **Reduced motion:** No tilt and no moving sheen. The colour change may stay as a short fade.
+- **Touch/mobile:** No tilt. Show the image flat, in colour if the colour change carries meaning.
+- **Avoid when:** The card holds text that must be read while it moves, or there are many of them on one screen.
+- **Recipe:** None. `recipes/damp.js` for the smoothing, gated by `recipes/motion-preference.js`.
+
 ## Implementation notes
 
 - **SplitText.** Import from `gsap/SplitText`. All GSAP plugins are free as of GSAP 3.13. Use the `SplitText.create` form, for example:
@@ -233,3 +277,7 @@ Keep the final text available to screen readers, either as an `aria-label` or as
 - **Grain.** Rasterize the noise once into a small tile. Never use a live full-screen SVG filter.
 - **Scroll-driven CSS.** Wrap in `@supports`. Content is visible by default, and the animation applies only when supported.
 - **Lenis.** Use the `lenis` package. The older `@studio-freight/lenis` package is deprecated.
+- **CSS transitions and GSAP.** One driver per property; see `references/motion.md`.
+- **GSAP Flip.** `import { Flip } from "gsap/Flip"` and `gsap.registerPlugin(Flip)`. Call `Flip.getState(items)`, change the layout, then `Flip.from(state, { duration, ease, absolute: true })`. Under reduced motion, change the layout without the `Flip.from` call.
+- **Particle targets.** Sample the mark at the canvas's display size, after fonts and images load, and resample on resize. Keep the point arrays typed (`Float32Array`) and update them in one loop.
+- **Scroll lock.** Overlays lock with `recipes/scroll-lock.js`. Add `scrollbar-gutter: stable` on `html` so the page width does not change behind the overlay.

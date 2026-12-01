@@ -14,6 +14,10 @@ Strong sites turn one brand idea into a single physical object or system, then b
 
 Each project or item gets its own variation of the object, not one repeated asset. Every later decision is tested against the object: does this belong to it?
 
+On a multi-page site the object can persist across pages. It forms the mark on the home page and becomes a quiet ambient field on the others, so the visitor never loses it. Use one canvas or scene for every route, not one per page. See `references/frameworks.md` for keeping it mounted across a client-side router.
+
+On a site that already exists, the object grows from what is there: the current mark, fonts, and interactions the owner wants to keep. Start with `references/existing-sites.md`.
+
 - **Fits when:** the brand has a strong idea that can become a thing.
 - **Doesn't fit:** the content is a dense reference or catalog where the visitor needs speed above all.
 
@@ -79,7 +83,7 @@ Test: remove any element on the first screen. If nothing is lost, remove it for 
 
 - A focus style that matches the palette and is visible on every background.
 - A selection color taken from the palette.
-- Cursor states that change meaning: link, drag, loading, text. The state change is never the only signal.
+- Cursor states that add information: drag, loading, text input, a direction. The state change is never the only signal.
 - A favicon and page title that change per page.
 - A designed 404 page in the same voice, with a way back.
 - A sound toggle, off by default, that is easy to find.

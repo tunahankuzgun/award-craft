@@ -52,11 +52,66 @@ Starting values for `lambda`, which is the speed in 1/seconds:
 
 See `recipes/damp.js` for the full helper.
 
+## Amplitude
+
+How far something moves matters as much as how fast. Size decides the amplitude.
+
+- **Large shapes barely move.** A hero object that fills the screen reads as restless when it shifts more than a pixel or tilts more than a fraction of a degree in response to the pointer. Starting values: under about 1px of travel and under about 0.2° of rotation.
+- **Small focal details move visibly.** An eye, a dot, or a small mark can glance about 6 to 8px and still feel calm. A slightly underdamped spring, one that overshoots a little and settles, makes it feel alive.
+- **Measure, don't guess.** Take two captures with the pointer in different places, and compare the element's position between them. Write the displacement in px into DESIGN.md next to the value that produced it.
+- **Tune in small steps.** When the owner says "too much" or "too little", change the amplitude by about a quarter to a half, not to zero or double, and measure again. Large swings make the next round overshoot the other way.
+
+Pointer and touch input for these objects is covered in `references/interaction.md`.
+
 ## What to animate
 
 - Animate `transform` and `opacity` where possible. They are the cheapest properties for the browser.
 - Avoid animating layout properties like width, height, top, and left for anything that runs continuously.
 - Use `will-change` sparingly, only on elements that are actively animating.
+- **One driver per property.** Never let a CSS `transition` and a JavaScript tween drive the same property on the same element. The tween lags and then pops. Put the CSS transition on a wrapper or a child, or remove it.
+
+## Entrances for grids and lists
+
+- Give the first screen of a grid one entrance moment. All items visible on arrival move together, for example a short fade from slightly dim and soft to sharp. Do not run a separate wipe or slide on every tile.
+- Items further down can use a lighter version of the same moment as they enter, or appear with no motion at all.
+- A filter change is not an entrance. Animate the layout change itself (see the FLIP note in `references/techniques.md`), not a new reveal per item.
+
+## Hidden start states
+
+A reveal often starts with content hidden in CSS: a masked heading pushed down, a grid at zero opacity. If the script never runs, the content stays hidden.
+
+- **Add a CSS failsafe.** A short CSS animation reveals the content after a delay unless JavaScript cancels it:
+
+```css
+[data-reveal-start] {
+  opacity: 0;
+  animation: reveal-failsafe 0.6s var(--ease-out-quart) 2.5s forwards;
+}
+@keyframes reveal-failsafe { to { opacity: 1; transform: none; } }
+html.js-ready [data-reveal-start] { animation: none; opacity: 1; transform: none; }
+```
+
+```js
+const items = [...document.querySelectorAll("[data-reveal-start]")];
+// Did the failsafe already start? Then the visitor may have seen the content.
+const failsafeRan = items.some((el) =>
+  el.getAnimations().some(
+    (a) => a.animationName === "reveal-failsafe" &&
+      (a.effect.getComputedTiming().progress ?? 0) > 0 // null while still in its delay
+  )
+);
+// Same task as the tweens: the CSS start state goes away,
+// and gsap.from() writes its own start values before the next paint.
+document.documentElement.classList.add("js-ready");
+if (!failsafeRan && !isReducedMotion()) {
+  gsap.from(items, { opacity: 0, yPercent: 20 /* ... */ });
+}
+```
+
+- Add the class only once setup has succeeded, in the same task as the tweens. If setup throws, the failsafe still runs.
+- If the failsafe has already started, leave the content as it is. Hiding it again and replaying the reveal reads as a blink.
+- Under reduced motion, add the class and skip the tweens, so the content shows at once.
+- **GSAP start-state gotcha.** If CSS hides an element with `transform: translateY(110%)` and the tween animates `yPercent`, GSAP can read the CSS value as pixels, and the element jumps. Remove the CSS start state (mark the element revealed) before the tween starts, and let the tween set its own start values in one unit system.
 
 ## GSAP and free plugins
 
@@ -160,3 +215,5 @@ Every element that fades up on scroll is the most common generic tell. The same 
 - Does the pace change with the story, or is everything the same speed?
 - Does the reduced-motion version still tell the story?
 - Is there a moment of stillness after the big ones?
+- Were pointer-driven amplitudes measured from captures, and written down?
+- Does every hidden start state still reveal its content with JavaScript off?

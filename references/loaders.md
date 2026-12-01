@@ -21,6 +21,13 @@ Prefer an intro that runs as the first scene, not as a separate screen in front 
 
 See `recipes/loader.js` for a working version with these waits.
 
+## No visible stand-in
+
+- Do not show a static version of the signature object first and then swap in the live one. A logo image that is replaced by its animated version reads as a glitch, not an intro.
+- Let the live version build itself from an empty or quiet state, so the first thing the visitor sees is already the real thing.
+- Keep the static version for two cases only: no JavaScript (`<noscript>`), and a failed start (WebGL unavailable, the script throws). Show it in place of the live version, never before it.
+- Under reduced motion, render the live version's final frame instead of the static stand-in, so the two paths look the same.
+
 ## Markup and state contract
 
 - The intro element ships with the `hidden` attribute. A visitor without JavaScript never sees an intro that can't run.
@@ -76,3 +83,4 @@ Pick one based on the concept. Don't combine them unless the combination says so
 - Does a return visitor get a shorter version?
 - Does it work with reduced motion and screen readers?
 - Does the intro ship `hidden`, and does reduced motion skip the minimum hold?
+- Is any static stand-in shown only without JavaScript or after a failure, never before the live version?

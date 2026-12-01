@@ -1,6 +1,6 @@
 # DESIGN.md
 
-*Copy this file to the project root and fill in every section. Delete the italic guidance when a section is done.*
+*Copy this file to the project root and fill in every section. Section 13 applies only when the project already has a site. Delete the italic guidance when a section is done.*
 
 ## 1. Brief
 
@@ -175,3 +175,35 @@ Use `--space-1` through `--space-10`, from `recipes/tokens.css`. They are fluid.
 |---|---|---|---|
 | 1 | | | |
 | 2 | | | |
+
+## 13. Existing site audit
+
+*Only when the project already has a site. Fill this in before the concept, from the audit in `references/existing-sites.md`. One row per interaction, asset, typeface, brand mark, content source, or consent element found. The owner's answer decides. An item with no answer stays as it is.*
+
+| Item found | Where | Owner's answer (keep / replace / remove) | Replacement in the same role |
+|---|---|---|---|
+| | | | |
+
+**Content source of truth:** *for each kind of content, where the real version lives and which source wins.*
+
+**Placeholder content:**
+
+**Agent-written copy awaiting confirmation (`[DRAFT: confirm voice]`):**
+
+## 14. Interactions
+
+*One row per input on each interactive object. Say what happens for pointer, touch, and keyboard, and under reduced motion. The native context menu, text selection, and scrolling are overridden only inside the object's area. See `references/interaction.md`.*
+
+| Object | Input | Response | Touch equivalent | Keyboard or visible alternative | Reduced motion |
+|---|---|---|---|---|---|
+| | Hover / pointer move | | | | |
+| | Primary click or press-and-hold | | | | |
+| | Secondary click | | | | |
+
+## 15. Owner decisions
+
+*One row per taste choice settled with the owner. List the options shown, including the current one, and where the comparison sheet is saved. See `references/feedback.md`.*
+
+| Round | Decision | Options shown | Choice | Sheet |
+|---|---|---|---|---|
+| | | | | |

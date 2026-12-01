@@ -12,6 +12,33 @@
  * tokens (typical: 0.8 to 1.2s duration, 0.05 to 0.12s stagger).
  * Usage: <h1 data-reveal-lines>Headline text</h1>
  *
+ * Clipped glyphs: each mask clips its line, so descenders, tall ascenders and
+ * italic overhangs can be cut at tight line-height. Check italics and heavy
+ * display faces at 390px. To fix, pad the masks and cancel the padding with a
+ * matching negative margin, so the layout does not move. Size the padding in
+ * em of the heading's own font size. The masks are direct children of the
+ * heading, so em already resolves to its size. If you add a wrapper with a
+ * different font-size, the padding shrinks or grows with it and the fix
+ * fails. Select the masks through the instance, not by a class name.
+ *
+ * The padding also makes the mask taller, so a line pushed down by
+ * yPercent: 105 still shows its top inside the bottom padding. Start the line
+ * below its own height plus the pad instead. In onSplit, before the tween:
+ *
+ *   const PAD = 0.15; // em; starting value, tune by eye per face
+ *   const padPx = PAD * parseFloat(getComputedStyle(el).fontSize);
+ *   self.masks.forEach((m) => {
+ *     m.style.paddingBlock = `${PAD}em`;
+ *     m.style.marginBlock = `-${PAD}em`;
+ *   });
+ *   // then, in gsap.from(), replace yPercent: 105 with
+ *   //   y: (i, line) => line.offsetHeight + padPx + 2,
+ *   // so the start uses one unit (px) and clears the padded mask.
+ *
+ * Italic overhangs at the line ends need the same pair on the inline axis
+ * (paddingInline and marginInline). More line-height also works, if the
+ * design allows it.
+ *
  * Accessibility and reduced motion: the element keeps its text and is visible
  * without JS. SplitText uses aria="auto", so the parent gets the full label
  * and the split pieces are hidden from assistive tech. In reduced-motion mode
