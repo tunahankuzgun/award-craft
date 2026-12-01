@@ -85,6 +85,16 @@ Costs are rough guides for planning. Measure on a mid-range phone.
 - **Avoid when:** The follower has no job. Its label must add information the native cursor doesn't (drag, play, a count, a direction), or it is cut. A plain "link" or "View" label adds nothing; see the cursor label row in `references/anti-generic.md`.
 - **Recipe:** `recipes/pointer-effects.js`
 
+## Fill wipe on buttons
+
+- **Job:** Rewards a hover or focus with a fill that sweeps across the control.
+- **Fits concepts like:** Light, liquid, ink, a reveal.
+- **Cost:** Low. One extra layer per button.
+- **Reduced motion:** Swap the fill instantly.
+- **Touch/mobile:** Shows on press or focus, never as the only signal.
+- **Avoid when:** Every control would have it. Keep it to the main calls to action.
+- **Build note:** Don't flip the label color while the fill passes under it. Mid-sweep, part of the label sits on each color, and one of them fails contrast. Put a copy of the label inside the fill layer, marked `aria-hidden="true"` and in the contrasting color, and reveal the layer with an animated `clip-path`. Don't translate it, so the copy stays aligned. A skewed layer at `inset: 0` misses the rounded corners of a pill; the clip-path wipe avoids that.
+
 ## Scroll-velocity skew
 
 - **Job:** Lean wrappers with scroll speed, to show energy and direction.
@@ -103,14 +113,19 @@ Costs are rough guides for planning. Measure on a mid-range phone.
 
   const setSkew = gsap.quickSetter(document.querySelector("[data-skew]"), "skewY", "deg");
   let skew = 0;
-  if (!isReducedMotion()) gsap.ticker.add((_, delta) => {
+  gsap.ticker.add((_, delta) => {
+    // Read the setting on each frame, so a change at runtime takes effect at once.
+    if (isReducedMotion()) {
+      if (skew !== 0) setSkew((skew = 0)); // motion off: snap flat, no easing
+      return;
+    }
     const target = clamp(getScrollVelocity() * 0.05, -8, 8); // about ±8deg; tune 0.05
     skew = damp(skew, target, 6, delta / 1000); // eases back to 0 when scrolling stops
     setSkew(skew);
   });
   ```
 
-  The check runs once at startup. If the visitor can change the motion setting at runtime, call `onMotionPreferenceChange()` and rebuild.
+  Read the setting when the effect runs, not once at startup. A visitor can turn motion off halfway down the page. The snippet reads it on each frame. Effects that build triggers or tweens subscribe with `onMotionPreferenceChange()`, then kill them and rebuild them in the new mode or set their end state.
 
 ## WebGL image planes synced to DOM, with distortion
 
@@ -161,7 +176,7 @@ Costs are rough guides for planning. Measure on a mid-range phone.
 - **Job:** Show the concept in the first second, show honest progress while the first content loads, then hand off to the first scene.
 - **Fits concepts like:** every site with an intro.
 - **Cost:** Low to medium.
-- **Options:** `el`, `tasks`, `minMs`, `maxMs`, `onProgress`, `onExit`, `statusEl`, `storageKey`, and `target`. A button with `[data-loader-skip]` inside `el` skips the wait. `maxMs` caps the wait for tasks and the minimum hold, so a slow network cannot hold the visitor longer. `onExit` can add at most 1.2 seconds, because the recipe caps it at 1200 ms.
+- **Options:** `el`, `tasks`, `minMs`, `maxMs`, `onProgress`, `onExit`, `statusEl`, `storageKey`, `target`, and `onBeforeHide`. A button with `[data-loader-skip]` inside `el` skips the wait. `maxMs` caps the wait for tasks and the minimum hold, so a slow network cannot hold the visitor longer. `onExit` can add at most 1.2 seconds, because the recipe caps it at 1200 ms.
 - **Reduced motion:** No minimum hold (`minMs` is 0), so the loader ends when the tasks settle or at `maxMs`. `onExit` is skipped. The intro ships with `hidden` in the markup, so a visitor without JS never sees it. `runLoader` removes `hidden` when it starts and sets it again when it finishes: all tasks settled, `maxMs` reached, or the visitor skipped.
 - **Skip:** Ends the wait at once, including during the minimum hold and the exit animation. When the intro hides with focus inside it (for example on the skip button), focus moves to `target`. If `target` is not focusable, the recipe adds `tabindex="-1"` to it.
 - **Touch/mobile:** Same.
@@ -268,6 +283,8 @@ Give the first screen one entrance moment, such as every visible image going fro
     },
   });
   ```
+
+  At tight line-height the mask clips descenders. `recipes/split-reveal.js` pads each mask (`pad`) to keep them.
 
   Do not put `text-wrap: balance` on split text. It interferes with line measurement.
 - **Clip reveals.** Animate `clip-path: inset()`. It is paint-heavy, so keep few on screen at once.

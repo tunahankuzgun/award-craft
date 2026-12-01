@@ -167,6 +167,15 @@ Lenis facts to build on (see `recipes/lenis-gsap.js` for a working setup):
 - Smooth scrolling does not work over iframes, such as embedded maps and video players.
 - CSS scroll-snap is not supported by Lenis. Use the `lenis/snap` module for snap points.
 
+## Faces and held states
+
+The rules below are for faces and characters: blinks, looks, and held expressions.
+
+- A blink is an upper lid moving down, not an eye squashed flat. The lid's lower edge carries the lash line from the first frame, and becomes the closed line at the end. Nothing fades or pops in.
+- Close faster than you open: about 150 to 200 ms to close and 200 to 300 ms to open for a normal blink. A deliberate slow blink takes about half a second each way.
+- A state that holds (asleep, pressed, selected, completed) stays on screen far longer than the motion into it. Check each held state as a still, at full size.
+- Verify facial motion with a contact sheet at fixed steps (0, 0.2, 0.4, 0.6, 0.8, 1). Every frame must look like a plausible position. If two frames for different states are identical, the capture is wrong, not the animation.
+
 ## Reduced motion
 
 Every sequence needs a reduced-motion version.
@@ -184,6 +193,8 @@ mm.add({
   // build the full timeline here
 });
 ```
+
+The visitor override is not a media query, so `matchMedia` alone misses it. Also call `onMotionPreferenceChange()` from `recipes/motion-preference.js`, and rebuild in the new mode when it fires.
 
 - Keep the meaning, drop the movement. A slide-in can become a fade. A camera fly-through can become a cut between stills. A parallax layer can stay still.
 - Remove looping, flashing, and spinning animations completely.

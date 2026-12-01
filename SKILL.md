@@ -11,6 +11,10 @@ Build pages where every element has a reason, and the reasons add up to one expe
 
 1. **If a site already exists, audit it first.** Before the brief round, audit the current site with `references/existing-sites.md`: its interactions and motion, fonts and brand marks, real and placeholder content and where the real version lives, asset weights and crops, bugs, and consent elements. The findings become one open keep, replace, or remove question in the brief round, listing what you found. Do not offer only a few fixed options. Record the answers in DESIGN.md section 13.
 2. **Get the brief in one round.** Ask one set of questions that covers the visitor, the action they should take, the feeling, the purpose, the content and assets available, and the constraints (deadline, budget, languages, accessibility needs). Do not ask in several rounds.
+
+   If the site is about a real subject (a person, a pet, a place, a product), ask for photos or a description of how it actually looks: colors, markings, shape, and the details people would recognize. Do not take appearance from a name or a brand idea. A product named after a color may not be that color. The name's meaning can seed the concept. It is not a fact about the subject.
+
+   Ask where the site will be hosted and on what domain. Social previews need the absolute production URL, and the host decides the build output.
 3. **Put the quality question in the same round.** If the user names sites they like, add one question to that round: which qualities they like (mood, pace, boldness, density, type, motion feel). It is part of the single set in item 2, not a second round. Write the answers down as words for the brief. Do not study, reproduce, or imitate that site's layout, code, assets, or signature effect. The patterns in this skill are the reference.
 4. **Do not ask for the stack yet.** It is chosen at step 8, after the concept, because 3D, transitions, and page count decide it.
 
@@ -38,11 +42,13 @@ Pick two or three motifs that carry the concept across the site. A motif is a re
 
 Write them in a motif ledger:
 
-| Motif | Represents | Appears in |
-|---|---|---|
-| Thin horizon line | Patience, distance | Hero, section dividers, loader, footer |
+| Motif | Represents | Appears in | Source or context |
+|---|---|---|---|
+| Thin horizon line | Patience, distance | Hero, section dividers, loader, footer | A horizon seen from a fixed point |
 
 Every section reuses at least one motif. A section that reuses none is a candidate for cutting or rethinking.
+
+Test each motif alone, without a caption. If a visitor can't name it, give it its source or its context. Light needs the window it comes through. A blink needs a face. A symbol that only the designer can read is decoration.
 
 ### 4. Story beats and one signature moment
 
@@ -105,7 +111,9 @@ Recommend one stack, say why, and confirm it with the user. Defaults:
 - **Multi-page content site**: Astro, with `<ClientRouter />` for page transitions.
 - **Existing framework**: use what the project already uses. With React, use React Three Fiber only if the project needs 3D.
 
-Record the choice and the reason in DESIGN.md section 9.
+When you confirm the stack, ask it as its own labelled question, not inside a longer one, so the owner can't miss it. If the folder, repo, or existing files name a framework, say so and ask whether it is a requirement. Confirm the hosting target from the brief: static hosts take the build output folder as is.
+
+Record the choice, the reason, and the hosting target in DESIGN.md section 9.
 
 ### 9. Build
 
@@ -125,7 +133,9 @@ npx playwright install chromium        # add firefox webkit to check other engin
 node <skill-dir>/scripts/screenshot.mjs <url> [outDir=./screenshots] [--wait=4500] [--browser=chromium|firefox|webkit]
 ```
 
-`<skill-dir>` is this skill's folder. Run from the project root so Playwright resolves from the project, or copy the script into the project. Look at every image. Score the page, fix the top three problems, and repeat. Do at least two rounds, and log each one in DESIGN.md section 12. The method and rubric are in `references/critique.md`.
+On Windows PowerShell, use `npm.cmd` and `npx.cmd` if script execution is blocked.
+
+`<skill-dir>` is this skill's folder. Run from the project root so Playwright resolves from the project, or copy the script into the project. Look at every image. Score the page, fix the top three problems, and repeat. Do at least two rounds, and log each one in DESIGN.md section 12. The method and rubric are in `references/critique.md`. For a small change, run only the check that shows it, as described under Scale the check to the change in that file.
 
 ### 11. Verify
 
@@ -149,6 +159,7 @@ These apply to every site built with this skill, unless the user explicitly over
 - **Reduced motion.** Every sequence has a reduced-motion version that keeps the meaning and removes travel, spin, parallax, and loops. Read `prefers-reduced-motion`, and also offer a visitor-facing setting that can override it.
 - **Keyboard and screen readers.** Every control works with the keyboard and has a visible focus state. Important text stays as real text in the page, even when 3D draws the visuals around it. No text lives only inside a canvas. No interaction works only with a cursor or only on hover. Every hover has a tap or keyboard equivalent.
 - **Native scroll.** Native scrolling, keyboard scrolling, and the scrollbar keep working. Smooth scroll may change the feel, but it never blocks these. No scroll hijacking.
+- **Usable from any entry point.** The page works when opened at a deep link, refreshed mid-page, opened in a background tab, and with the 3D scene off-screen. A loader may cover the page while first content loads, within its maximum wait. Setup never waits on an intro, a scene, or an animation. Animations may wait on the page; the page never waits on an animation.
 - **Native behaviour outside the object.** The context menu, text selection, and touch scrolling are overridden only inside a clearly scoped interactive area, and only while its interaction is live. Links, buttons, inputs, and selected text inside it keep their native behaviour. Anything suppressed during a gesture is restored when the gesture ends, is cancelled, or the window loses focus. Every meaningful secondary-click or long-press action has a visible alternative. A touch long-press uses its own timer, not the `contextmenu` event. See `references/interaction.md`.
 - **Non-WebGL fallback.** If a 3D scene can't run, the same content and story still reach the visitor, through images, video, or simpler motion. Show a clear message, not a blank screen.
 - **No flashing.** No content flashes more than three times per second (WCAG 2.3.1).
@@ -189,7 +200,7 @@ These apply to every site built with this skill, unless the user explicitly over
 - `DESIGN.md` exists in the project and is filled in, with every section that applies and the critique log. Section 13 applies only to existing sites, section 14 only to pages with interactive objects, and section 15 only to work for someone else.
 - The signature moment is built, with its reduced-motion version, its touch version, and its fallbacks.
 - The anti-generic check has passed, and its results are recorded in DESIGN.md.
-- At least two critique rounds are logged.
+- At least two critique rounds are logged for the build as a whole. Small later changes use the scaled check in `references/critique.md`.
 - `references/checklist.md` passes, with each failure explained.
 - The page works with motion off, with WebGL off, by keyboard alone, and at 390px wide.
 - When the work is for someone else, the user has seen the concept, motif ledger, and signature moment before the full build.

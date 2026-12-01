@@ -13,6 +13,8 @@
 | Feeling | |
 | Purpose | |
 | Content available | |
+| Subject appearance (from the owner's photos or description) | |
+| Hosting and domain | |
 | Constraints | |
 
 ## 2. Purpose sentence
@@ -45,9 +47,9 @@
 
 *Two or three motifs that carry the concept. Every section must appear in at least one row.*
 
-| Motif | Represents | Appears in |
-|---|---|---|
-| | | |
+| Motif | Represents | Appears in | Source or context |
+|---|---|---|---|
+| | | | |
 
 ## 6. Story beats
 
@@ -142,6 +144,7 @@ Use `--space-1` through `--space-10`, from `recipes/tokens.css`. They are fluid.
 
 - **Choice:**
 - **Reason:**
+- **Hosting target:**
 - **Confirmed by user:** yes / no
 
 ## 10. Fallbacks

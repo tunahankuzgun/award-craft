@@ -23,6 +23,10 @@ When the site uses photos, direct them as a set:
 - Add the same grain to every photo. Grain unifies images from different cameras. See `recipes/grain.css`.
 - Keep one lighting direction across the set. If one photo is lit from the left and another from the right, the set looks assembled.
 
+## Artwork sets
+
+- Drawings shown side by side share a baseline. Put each drawing's floor or shadow line at the same distance from the bottom of its `viewBox`, align the row on that line, and check it to the pixel.
+
 ## Per-item variation
 
 When a site shows many items, such as projects, products, places, or people, give each item its own variation instead of one repeated asset.
@@ -36,6 +40,14 @@ When a site shows many items, such as projects, products, places, or people, giv
 - Use canvas or WebGL for generative or large-scale visuals. Keep the same palette and motif rules.
 - Animate SVG paths for line drawing, or animate groups for parallax and sequence. Keep path counts reasonable so animation stays smooth.
 - For a line that travels along a path, `getPointAtLength` gives the position for a moving dot, without a canvas.
+
+## SVG pitfalls
+
+- A `clipPath` can't use `<use>` of a `<symbol>`. Put the shape inside the `clipPath` directly.
+- CSS can't reach into the copy that `<use>` renders. To animate parts of a shared drawing (eyes, lids, a tail), inline a clone of the symbol at startup.
+- Cloning duplicates ids. Rename each clone's ids, and rewrite every `url(#…)` and `href="#…"` that points at them, including in `style` attributes.
+- A custom property registered with `@property` needs a fallback where it is read: `var(--lid, 0)`. Without `@property` support, an unset value makes the whole declaration invalid.
+- A Web Animation with `fill: "forwards"` overrides later inline styles. When it finishes, write the end value inline and `cancel()` the animation.
 
 ## Images on the page
 

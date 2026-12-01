@@ -38,7 +38,8 @@ Record the three adjectives in DESIGN.md section 4.
 - **404 page.** One line in the voice, one link back, and the concept visible.
 - **Cursor labels.** One or two words, such as "Drag" or "Next." A label must add information the cursor alone does not give. A "View" label on something that is obviously clickable adds nothing.
 - **Interaction hints.** Write one short hint per input type: one for mouse, one for touch. Show each only where it applies, for example with `(hover: hover)`. Be honest about what works. If a hold only works while the finger stays still, write "Press and hold", not "Drag". Hide the hint when the interaction is off. See `references/interaction.md`.
-- **Sound toggle.** Use a constant visible label, "Sound," with `aria-pressed` for the state. Show the state visually too, for example with an icon or a filled dot, so it does not depend on color. Do not change the label to "Sound: off" or "Sound: on". Either pattern is valid: a constant label with `aria-pressed`, or a label that changes with no `aria-pressed` (as the marquee does). Pick one per control, and never both on the same control.
+- **Sound toggle.** Use a constant visible label, "Sound," with `aria-pressed` for the state. Show the state visually too, for example with an icon, so it does not depend on color. A ring that is empty when off and filled when on keeps the same size in both states. Do not change the label to "Sound: off" or "Sound: on". Either pattern is valid: a constant label with `aria-pressed`, or a label that changes with no `aria-pressed` (as the marquee does). Pick one per control, and never both on the same control.
+- **State indicators.** A state indicator reserves its space in every state. A toggle that grows a dot or swaps to a longer label shifts everything beside it. Show an empty ring when off and a filled one when on, or give the labels a fixed width.
 
 ## Copy as part of the motif system
 

@@ -37,6 +37,7 @@ A router that swaps pages without a full load takes over three things the browse
 - **Modals and menus:** stop the smooth-scroll instance while they are open and start it again on close. See `recipes/scroll-lock.js`.
 - Refresh scroll-linked triggers after the new page has painted, so their positions match the new layout. With GSAP, call `ScrollTrigger.refresh()` on the next frame.
 - Check every route pair with `scripts/route-check.mjs`. It reports the scroll position after each navigation and after going back.
+- A refresh opens at the top, not at the old position. See the refresh rule under Repeat visits in `references/loaders.md`.
 
 ### Per-page setup
 
@@ -61,6 +62,9 @@ A router that swaps pages without a full load takes over three things the browse
 - `output: "export"` writes a static site. `distDir` changes where it is written. The default is `out`.
 - `next start` does not serve a static export. Preview the export folder with a static file server.
 - `app/opengraph-image.tsx` exports to a file named `opengraph-image`, with no extension. Check that the host serves it as `image/png`. Hosts differ in how they type files without an extension.
+- Pin the Node version the build needs (`.nvmrc`, and `engines` in `package.json`). Hosts often default to an older Node.
+- Ship host config from `public/`, so it lands in the build output. A `_headers` file, which hosts such as Cloudflare Pages or Netlify read, sets long caching for hashed assets.
+- `og:image`, `twitter:image`, `og:url`, and the canonical link need the absolute production URL. Set them when the domain is known, and list them in the handover until then.
 
 ## Astro, Vue, and Svelte
 
@@ -74,6 +78,9 @@ A router that swaps pages without a full load takes over three things the browse
 - Never run a production build into the output folder that a running dev server uses. The dev server breaks with missing-file errors, and the owner's preview goes down.
 - To run a second server or a build next to the owner's dev server, give it its own output folder. The framework may rewrite config files when you do. Next.js adds a custom `distDir` to `tsconfig.json` `include`. Revert those changes afterwards.
 - Ask before stopping or restarting a server you did not start.
+- Each agent or parallel task uses its own port. Never reuse a port someone else is serving on.
+- Stop every server you start when your task ends. If the owner stops a server, it stays stopped: do not restart it.
+- To test on a phone on the same network, start the dev server with `--host`. On Windows, a network marked Public blocks inbound connections. Allow Node in the firewall, or mark the network Private.
 
 ## Checks
 

@@ -43,7 +43,8 @@
  *
  * Pause pattern: the toggle's VISIBLE label carries the state ("Pause marquee"
  * while moving, "Play marquee" while paused). Because the label changes, the
- * toggle has no aria-pressed.
+ * toggle has no aria-pressed. The toggle keeps the width of its longer label in
+ * both states, so pressing it never moves what sits beside it.
  *
  * Adapt: change speed, the boost cap (600 px/s), or the damp lambda (4 is calm).
  *
@@ -110,6 +111,26 @@ export function initMarquee(root, { speed = 60, getVelocity } = {}) {
     track.style.transform = `translate3d(${-(pos % width)}px, 0, 0)`;
   });
 
+  // The two labels differ in length. Reserve the wider one, so pressing the
+  // toggle never changes its width or moves what sits beside it. Measured while
+  // the toggle is visible (again once fonts load; see the fonts.ready handler below).
+  let toggleWidthSet = false;
+  const reserveToggleWidth = () => {
+    if (!toggle || toggle.hidden) return;
+    const current = toggle.textContent;
+    toggle.style.minInlineSize = "";
+    let widest = 0;
+    for (const label of ["Pause marquee", "Play marquee"]) {
+      toggle.textContent = label;
+      widest = Math.max(widest, toggle.getBoundingClientRect().width);
+    }
+    toggle.textContent = current;
+    if (widest > 0) {
+      toggle.style.minInlineSize = `${Math.ceil(widest)}px`;
+      toggleWidthSet = true;
+    }
+  };
+
   const refresh = () => {
     const animating = !reduced;
     if (animating !== lastAnimating) {
@@ -122,6 +143,7 @@ export function initMarquee(root, { speed = 60, getVelocity } = {}) {
     if (toggle) {
       toggle.hidden = !animating; // initMarquee removes the hidden state when it can animate
       toggle.textContent = userPaused ? "Play marquee" : "Pause marquee";
+      if (!toggleWidthSet) reserveToggleWidth();
     }
     if (!animating) track.style.transform = ""; // static line starts at the beginning
     if (paused) ticker.stop();
@@ -182,6 +204,7 @@ export function initMarquee(root, { speed = 60, getVelocity } = {}) {
   ro.observe(group);
   (document.fonts?.ready ?? Promise.resolve()).then(() => {
     if (!reduced) layout();
+    reserveToggleWidth(); // label widths change once the real font is in
   });
 
   layout();
@@ -200,6 +223,7 @@ export function initMarquee(root, { speed = 60, getVelocity } = {}) {
       toggle.removeEventListener("click", onToggle);
       toggle.hidden = true;
       toggle.textContent = toggleLabel;
+      toggle.style.minInlineSize = "";
     }
     setCopies(0);
     track.style.transform = "";

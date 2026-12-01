@@ -17,6 +17,7 @@ Give each input at most one response, and give the object only the inputs it nee
 | Tap | One short impulse: a ripple, a pulse, a ring. | It is the touch input. | Same as primary click. |
 | Touch long-press | The touch version of a hold. Works while the finger stays still. | — | Same as press-and-hold. |
 | Drag | The object can be turned, moved, or scrubbed, and the visitor expects to move it. | Only with `touch-action: none` on the object, which takes page scrolling away from that area. Keep the area small, or skip drag on touch. | Arrow keys on a focused control, if the result means something. |
+| Stroke | The visitor strokes, wipes, or scratches across the object: a deliberate sweep. See Strokes and sweeps below. | Horizontal travel per move, with `touch-action: pan-y`. | A button with the same effect. |
 | Keyboard | Anything the visitor needs. | — | Every meaningful action has a visible, focusable control. |
 
 - **Choose the mapping with the owner.** There is more than one good answer. Show two or three mappings, as a short table or a rendered sheet, and let them pick. Do not decide alone and do not ship four responses because they were easy to add.
@@ -47,6 +48,17 @@ The object borrows input from the page. It must give back everything it does not
 - **End every gesture everywhere.** Use `setPointerCapture` on `pointerdown`. End on `pointerup`, `pointercancel` and `lostpointercapture`. Also end on window `blur` and on `visibilitychange` to hidden: a switched-away window can swallow `pointerup`, and the hold stays latched with selection still turned off. On touch the browser first captures the pointer to the child that was hit, so moving capture to the object makes that child fire a bubbling `lostpointercapture`: only treat it as an end when its target is the object itself.
 - **Let touch scroll.** Keep pointer listeners passive and never call `preventDefault` on touch input. Leave `touch-action` at its default or `pan-y`. The browser then owns a vertical drag, sends `pointercancel`, and the hold ends. `touch-action` must be set before the touch starts; you can't switch it on mid-gesture. Use `none` only on a small object that must follow the finger.
 - **Clean up fully.** One function removes every listener, cancels the timer, ends any hold, and restores styles. Component frameworks call it on unmount; see `references/frameworks.md`.
+
+## Strokes and sweeps
+
+A stroke is a deliberate movement across an object: stroking a surface, wiping, scratching. Neither raw movement nor distance alone detects it.
+
+- Net displacement since the pointer entered misses back-and-forth strokes. Raw accumulated distance fires on any jiggle.
+- Track a sweep instead. A sweep accumulates movement while its direction holds. It ends on a direction reversal, a pause of about 140 ms, or the pointer leaving. Count it only if it travelled far enough: about 70 px, or a share of the object's width.
+- Add a cooldown between counted strokes (about 200 ms), so speed can't spike the result.
+- On touch, count only horizontal travel per move, with `touch-action: pan-y`, so vertical scrolling still works.
+- The hit area follows the visible silhouette. Check with `document.elementFromPoint` at several points on the object, so a heading or overlay on top doesn't swallow the input.
+- Give a button the same effect, for keyboard and switch users.
 
 ## Amplitude and feel
 

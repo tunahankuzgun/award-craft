@@ -9,6 +9,17 @@ The loader is the first beat of the story. It's the first thing the visitor expe
 - Hand off smoothly to the first scene. The loader should end where the site begins, not cut off abruptly.
 - Stay short. If the page is ready, don't hold the visitor for the loader's full animation. Make the loader's length depend on what's actually loading, with a sensible minimum and maximum.
 
+## Before the module loads
+
+When styles or the loader arrive through a JS module (Vite dev injects CSS from JS), the browser can paint the raw page before the intro exists. Cover the first paint from `<head>`:
+
+- An inline script adds a class such as `intro-active` to `<html>`. Inline critical CSS shows the intro while that class is set, and hides the rest of the page with `visibility: hidden`, so layout is still measured.
+- The same script removes the class after a timeout (about 6 seconds), and sets `window.__introFallback` to tell the loader not to run later. A blocked or failed module must never trap the visitor, and a module that arrives after the timeout must not bring the cover back.
+- Once the module has started the loader, it sets `window.__introStarted`. From then on the inline script's timer and skip handler do nothing, so a late timer cannot hide the intro while `runLoader()` is still running.
+- Bind the skip control in the inline script too. The intro is visible from the first paint, so its skip must work from the first paint. When the inline script lifts the cover itself, it moves focus to `main` before it hides the intro.
+- In the module, skip `runLoader()` when `window.__introFallback` is set. Otherwise set `window.__introStarted = true` right before `runLoader()`, and pass `onBeforeHide` to remove the class. The head snippet is in the header of `recipes/loader.js`.
+- Without JS, nothing changes: no class, no cover.
+
 ## The live intro
 
 Prefer an intro that runs as the first scene, not as a separate screen in front of it. The visitor sees the site begin while the rest loads.
@@ -39,7 +50,8 @@ See `recipes/loader.js` for a working version with these waits.
 - Once "Ready" is written, the status is final. Late progress updates are ignored.
 - Reduced motion has no minimum hold (see the bullet above). Completion still waits for the tasks, or for `maxMs`, whichever comes first.
 - Put the status live region in the initial markup: `<p data-loader-status aria-live="polite"></p>`. Screen readers announce changes to regions that already exist. If the region lives elsewhere, pass it as `statusEl`. If neither is present, `runLoader` creates one before the first message and writes that message on the next frame.
-- Option names, exactly: `el`, `tasks`, `minMs`, `maxMs`, `onProgress`, `onExit`, `statusEl`, `storageKey`, `target`. The skip control is found with `[data-loader-skip]`. The result reports `reduced`, `short`, `skipped`, `timedOut`, `errors`, and `elapsedMs`.
+- Option names, exactly: `el`, `tasks`, `minMs`, `maxMs`, `onProgress`, `onExit`, `statusEl`, `storageKey`, `target`, `onBeforeHide`. The skip control is found with `[data-loader-skip]`. The result reports `reduced`, `short`, `skipped`, `timedOut`, `errors`, and `elapsedMs`.
+- Lift any page cover before moving focus. Focus can't land on an element that is under `visibility: hidden`, and the call fails silently. Pass `onBeforeHide(el)`, which runs once before the focus hand-off and the hide, on every path: done, timeout, skip, and error. Lift the cover there.
 
 ## Ways to build a loader
 
@@ -61,11 +73,14 @@ Pick one based on the concept. Don't combine them unless the combination says so
 - Track real progress using the asset loading events of the framework or loader you use. If progress can't be measured, show a clear stage message instead of a fake percentage.
 - Show the loader even on fast connections, but keep it short enough that it doesn't feel like a delay.
 - If the loader fails, move on. Never hold the visitor on a loader that can't finish. Show the content with a clear message if something important failed.
+- A wait that depends on frames (a first rendered frame, a scene's ready flag) counts only visible time. Hidden tabs run no `requestAnimationFrame`, so a wall-clock budget drops a working scene in a background tab. Reset the budget while `document.hidden` is true.
+- Do not await a scene's intro before initializing the rest of the page. Start the intro, and let the page set up beside it.
 
 ## Repeat visits
 
 - On a return visit, shorten or skip the loader. Store that in `sessionStorage` or a similar mechanism, and give the visitor the option to see it again if the design relies on it.
 - Keep the first-visit experience in the story. Repeat visits can start with a shorter version of the same beat.
+- A refresh starts at the top, so the intro and first screen play. Set `history.scrollRestoration = "manual"` and scroll to the top unless the URL has a hash. Reset again after the loader, so a late restore or smooth scroll can't leave the page halfway down.
 
 ## Accessibility
 

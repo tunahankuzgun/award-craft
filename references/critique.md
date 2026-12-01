@@ -13,7 +13,7 @@ Judge the page by looking at it, not by reading the code. Visual problems hide i
    node <skill-dir>/scripts/screenshot.mjs <url> [outDir=./screenshots] [--wait=4500] [--browser=chromium|firefox|webkit]
    ```
 
-   `<skill-dir>` is this skill's folder. Or copy the script into the project and run the same command from there, with `./scripts/` in place of `<skill-dir>/scripts/`. Use `--browser=webkit` and `--browser=firefox` to check Safari-like and Firefox rendering.
+   `<skill-dir>` is this skill's folder. Or copy the script into the project and run the same command from there, with `./scripts/` in place of `<skill-dir>/scripts/`. Use `--browser=webkit` and `--browser=firefox` to check Safari-like and Firefox rendering. If you add a check of your own, wait for the state you need rather than for time: headless browsers can drop to a few frames per second, so fixed sleeps make timing checks flaky. Poll for a data attribute, a class, or a settled scroll position.
 3. The script writes captures at 1440x900 and 390x844, reduced-motion captures, and scroll-position captures. The WebGL-off variant is Chromium-only. Errors go into `report.json`: `consoleErrors`, `consoleWarnings`, and `pageErrors` for each variant under `variants`, and a top-level `warnings` array.
    Each variant also reports `overflowX` (sideways overflow in px) and `fixedCover` (the share of the first screen covered by fixed or sticky elements other than the header). An `overflowX` warning is a fix. For a `fixedCover` warning, check the capture: a banner, bar, or dialog covering the first screen is a fix; a deliberate full-screen layer behind the content is not.
 4. Open and look at every image. Do not skip the mobile captures or the WebGL-off captures. On pinned or smooth-scroll sites, the full-page captures can be stale: reveals may not have run, and pinned sections may repeat. Judge layout from the viewport captures.
@@ -22,6 +22,10 @@ Judge the page by looking at it, not by reading the code. Visual problems hide i
 7. Repeat.
 
 Do at least two rounds. Stop when no category scores below 7 and the last round's fixes were small, such as timing, spacing, or copy. If the last round still needed large changes, run another round.
+
+## Scale the check to the change
+
+The full loop is for the build as a whole and for broad changes. A small change gets a small check: the capture that shows it, the test that covers it, and the build. Run the full screenshot set, all browsers, and a fresh review when a change touches layout, loading, input, or state logic, and before delivery. An owner waiting on a one-line fix should not wait for a full critique round.
 
 ## Rubric
 
@@ -79,6 +83,7 @@ Run this after the design scores:
 - **Squint test.** Blur the image. Is there one clear shape or mass that holds the eye?
 - **Template test.** Is the layout a known template? Run the checks in `references/anti-generic.md`.
 - **Mobile first-screen test.** At 390px, is the main action visible without scrolling?
+- **Motif test.** Show one motif alone, with no caption. Can someone name it? If not, see `SKILL.md` step 3.
 
 ## Mobile checks
 
@@ -90,6 +95,8 @@ Look at every 390px capture for these. Each one is a fix, not a taste choice.
 - **Captions and labels.** They wrap, and stay readable. Uppercase, wide-tracked labels that get cut to a few letters in a narrow column need the text face instead. See `references/typography.md`.
 - **Heading size.** The largest heading fits on a few lines at 390px, with no single word broken across lines.
 - **Fixed elements.** Banners and floating bars cover about 15% of the first screen at most (`fixedCover` in `report.json`).
+- **Dead bands.** Look for tall empty stretches between the first screen's content blocks, usually left by a `min-height: 100svh` that the phone layout doesn't fill.
+- **Sticky and fixed elements at every scroll stop.** Check them at every scroll stop, not only at the top. A sticky figure can cover the text it belongs to halfway down the page.
 
 ## Measure, don't guess
 

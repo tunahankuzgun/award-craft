@@ -25,6 +25,7 @@ Use this before calling a site done. Mark each item as passed, failed with a rea
 - [ ] Nothing contradicts the concept.
 - [ ] Each element has a written reason. Elements without a reason were removed.
 - [ ] The anti-generic pass in `references/anti-generic.md` is done. Each failed item was fixed or explained.
+- [ ] Each motif can be named without a caption.
 
 ## Copy
 
@@ -48,7 +49,7 @@ Use this before calling a site done. Mark each item as passed, failed with a rea
 - [ ] Font loading doesn't cause a visible layout jump.
 - [ ] Palette, type, spacing, and motion values live as tokens in `recipes/tokens.css` or an equivalent single source.
 - [ ] The accent keeps its one meaning. Active navigation, selected filters, and the current section use a different treatment, such as an underline, weight, or ink level. See `references/color.md`.
-- [ ] Masked text reveals don't clip descenders, ascenders, or italic overhangs. See `references/typography.md`.
+- [ ] Masked text reveals don't clip descenders, ascenders, or italic overhangs, during the reveal or after it. See `references/typography.md`.
 
 ## Motion and scroll
 
@@ -63,6 +64,7 @@ Use this before calling a site done. Mark each item as passed, failed with a rea
 - [ ] Every element hidden as a start state for a JS reveal has a failsafe, such as a CSS animation that shows it after a delay, so the content appears if the script never runs. See `references/motion.md`.
 - [ ] No CSS transition runs on a property that a JS tween also drives on the same element.
 - [ ] Locking scroll for a menu or dialog doesn't shift the layout behind it (`scrollbar-gutter: stable`, `recipes/scroll-lock.js`).
+- [ ] Every held state (asleep, pressed, selected, finished) looks right as a still.
 
 ## Transitions and navigation
 
@@ -72,6 +74,8 @@ Use this before calling a site done. Mark each item as passed, failed with a rea
 - [ ] Focus is not hidden behind a sticky header or banner (WCAG 2.4.11).
 - [ ] On a site with more than one page, following a link opens the new page at the top: `node <skill-dir>/scripts/route-check.mjs <baseUrl> <path1> <path2> [...]` fails otherwise. Back restores the previous position: check route-check's back warnings. See `references/frameworks.md`.
 - [ ] Existing URLs still work, or redirect.
+- [ ] The page sets up fully from a deep link, a mid-page refresh, a background tab, and with the 3D scene off-screen or lost.
+- [ ] A refresh opens at the top unless the URL has a hash.
 
 ## 3D and visuals
 
@@ -98,6 +102,7 @@ See `references/interaction.md` and DESIGN.md section 14.
 - [ ] Every meaningful secondary-click or long-press action has a visible alternative. Decorative play needs none.
 - [ ] Hints match the input in use (pointer or touch) and say only what actually works. They are hidden when the interaction is off.
 - [ ] Pointer-driven amplitudes were measured from captures and written down. See `references/motion.md`.
+- [ ] State indicators don't change the size of their control.
 
 ## Loader
 
@@ -108,6 +113,7 @@ See `references/interaction.md` and DESIGN.md section 14.
 - [ ] A failed or slow load doesn't trap the visitor.
 - [ ] Return visits get a shorter version.
 - [ ] The loader announces its state to screen readers.
+- [ ] The first paint is the intro or the first screen, never raw HTML, including on the dev server.
 
 ## Accessibility
 
@@ -147,6 +153,8 @@ Check at 390px, in captures and on a real phone. See the mobile checks in `refer
 
 - [ ] Page title, favicon, meta description, and an Open Graph image are set.
 - [ ] A 404 page exists and follows the concept.
+- [ ] The 3D object and its fallback, OG image, favicon, and 404 art show the same subject.
+- [ ] Absolute URLs for `og:image`, `og:url`, and the canonical link point at the production domain.
 - [ ] The text selection color comes from the palette.
 - [ ] Every third-party script that needs consent or notice (ads, analytics, embeds) still has it. A consent banner was not removed while its scripts load, and its accept and reject choices have equal weight. See `references/existing-sites.md`.
 
