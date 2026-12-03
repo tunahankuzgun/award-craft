@@ -34,6 +34,7 @@ Write each answer into DESIGN.md section 13. An item with no answer stays as it 
 - **Fix asset problems before building.** Resize and compress oversized originals. Serve images with `srcset` so high-density screens get sharp files and phones get small ones. Use one shared aspect-ratio rule, so the same image crops the same way on every page.
 - **Consent goes with its scripts.** A consent banner, cookie notice, or privacy page usually exists because a third-party script loads: ads, analytics, or embeds. Do not remove it, or restyle it into something a visitor can't act on, while those scripts still load. In many regions, such as the EU, EEA, and UK, that can have legal consequences. Flag it to the owner. Redesign it to be small and clear: about 15% of the first phone screen at most, with accept and reject given equal weight.
 - **Keep what works.** An existing interaction that already fits the new concept is a head start, not a leftover. Restyle it with the new tokens instead of rebuilding it.
+- **Match the shape to the scope.** A light refresh usually takes the system shape from `SKILL.md` step 4: a stronger rule carried through what exists, not a new set piece. If the current site already has a moment the owner wants to keep, it fills the moment role. Do not add a second one next to it.
 
 ## Before the hand-over
 

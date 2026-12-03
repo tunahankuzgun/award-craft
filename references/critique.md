@@ -55,8 +55,9 @@ Approximate figures, which may have changed: the Awwwards Honorable Mention star
 
 ### Creativity (20%)
 
-- Is there a signature moment someone would describe to a friend?
-- Is that moment tied to the concept, and not added as an effect?
+- Is there something specific someone would describe to a friend? A moment counts. So does a system, such as "the whole site reads like a ship's log."
+- Is it tied to the concept, and not added as an effect?
+- Does it match the shape chosen in DESIGN.md section 6? On a system site that scores low here, strengthen the rule. Do not bolt on a moment.
 - Would a stranger guess the template from one screen? If yes, run `references/anti-generic.md`.
 - Does the site do one thing with confidence, rather than five things lightly?
 

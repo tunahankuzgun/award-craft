@@ -50,18 +50,35 @@ Every section reuses at least one motif. A section that reuses none is a candida
 
 Test each motif alone, without a caption. If a visitor can't name it, give it its source or its context. Light needs the window it comes through. A blink needs a face. A symbol that only the designer can read is decoration.
 
-### 4. Story beats and one signature moment
+### 4. Story beats and where the distinction lives
 
 Map the visitor's journey as beats: first impression, first interaction, main reveal, proof, invitation, and exit. Each beat gets one job. Motion, 3D, and sound are assigned to beats, not sprinkled everywhere.
 
-Pick one signature moment. Add a second only if the story clearly needs it, and never more than two. Write each one with:
+Every site needs something a visitor could describe to a friend. That doesn't have to be an effect. Decide where it lives, from the brief, and choose one shape:
+
+- **Moment.** One set piece at one beat. Add a second only if the story clearly needs it, and never more than two. Fits visitors who come once or rarely to be shown something: launches, campaigns, brand stories, single-page portfolios.
+- **System.** No set piece. The distinction is a rule applied everywhere: how the concept object behaves, a type or layout rule, one motion grammar, a detail that repeats. Fits visitors who come to do a task or come back often: content and multi-page sites, shops, menus, booking, docs, calm or restrained brands, tight budgets, and light refreshes of an existing site.
+- **Sequence.** A chain of moments, one per chapter, all built from one mechanic. Fits interactive stories, explorable scenes, and case studies told in chapters. Rest areas between the moments are part of the design.
+
+Choose from the brief, not from what would look best in a showreel. Ask: does the visitor come to be shown something, or to get something done? How often do they come back? A spectacle the visitor meets on every visit turns into an obstacle. How many pages, and how much budget? What boldness and pace did the owner ask for? When the signals conflict, prefer the system, and keep any moment out of the path of the main action. A system with one moment on top is allowed. Write up both. Write the shape and the reason in DESIGN.md section 6.
+
+For a moment or a sequence, write each moment with:
 
 - what it is, and why it fits the concept
 - its cost in performance and build time
 - its reduced-motion version
 - its mobile version, which is a designed touch equivalent, not a removal
 
-Costs and fallbacks for each technique are in `references/techniques.md`. Forms a signature moment can take are in `references/patterns.md`.
+For a system, write:
+
+- the rule, in one sentence a designer could apply to a new page
+- where it shows: every section and page, with how it shows in each
+- what a visitor would notice after a minute on the site
+- its still version: what the rule looks like with motion off, if the rule involves motion
+
+A system is not the absence of an idea. If the rule can't be stated in one sentence, or a screenshot of any section doesn't show it, it isn't a system yet. Go back to the concept object.
+
+Costs and fallbacks for each technique are in `references/techniques.md`. Forms each shape can take are in `references/patterns.md`.
 
 ### 5. Elements, each with a reason
 
@@ -83,7 +100,7 @@ If an element can't name its reason, remove it. Decoration without a reason make
 
 For each interactive object, write what every input does (hover, click, press-and-hold, secondary click, tap, long-press, keyboard) in DESIGN.md section 14. See `references/interaction.md`.
 
-Some decisions have more than one good answer: the display or wordmark typeface, the signature interaction, the hover style, how a grid enters. Do not settle these in words. Render two to four options side by side with `scripts/compare.mjs` and let the owner choose. On an existing site, the current option is always in the sheet. Never replace an owner's brand mark or wordmark typeface without that side-by-side. Log each choice in DESIGN.md section 15. See `references/feedback.md`.
+Some decisions have more than one good answer: the display or wordmark typeface, the signature interaction or system rule, the hover style, how a grid enters. Do not settle these in words. Render two to four options side by side with `scripts/compare.mjs` and let the owner choose. On an existing site, the current option is always in the sheet. Never replace an owner's brand mark or wordmark typeface without that side-by-side. Log each choice in DESIGN.md section 15. See `references/feedback.md`.
 
 ### 6. Whole-site coherence and anti-generic pass
 
@@ -101,7 +118,7 @@ Then run the template check in `references/anti-generic.md`. Record the results 
 
 Fill in `DESIGN.md` in the project from `templates/DESIGN.md`. Turn its tokens into CSS custom properties, starting from `recipes/tokens.css`. Adapt the values to the concept. Do not keep the starter values.
 
-When the work is for someone else, show the user the concept, the motif ledger, and the signature moment before the full build. Wait for their response before building.
+When the work is for someone else, show the user the concept, the motif ledger, and the chosen shape (moment, system, or sequence) with its details before the full build. Wait for their response before building.
 
 ### 8. Stack
 
@@ -149,7 +166,7 @@ When the build is done, hand over:
 - A filled-in `DESIGN.md` in the project, including the critique log.
 - The screenshot set from the last critique round, or the paths where it is saved.
 - Every line of copy you wrote that the owner has not confirmed, marked `[DRAFT: confirm voice]`.
-- A short list of the choices you made that the user did not specify, such as the stack, the signature moment, or a placeholder, so they can redirect you.
+- A short list of the choices you made that the user did not specify, such as the stack, the choice of moment, system, or sequence, or a placeholder, so they can redirect you.
 - Any checklist failure that remains, with the reason it stayed.
 
 ## Non-negotiable rules
@@ -198,12 +215,12 @@ These apply to every site built with this skill, unless the user explicitly over
 ## Definition of done
 
 - `DESIGN.md` exists in the project and is filled in, with every section that applies and the critique log. Section 13 applies only to existing sites, section 14 only to pages with interactive objects, and section 15 only to work for someone else.
-- The signature moment is built, with its reduced-motion version, its touch version, and its fallbacks.
+- The chosen shape is built. Each moment has its reduced-motion version, its touch version, and its fallbacks. A system rule shows in every section, including with motion off.
 - The anti-generic check has passed, and its results are recorded in DESIGN.md.
 - At least two critique rounds are logged for the build as a whole. Small later changes use the scaled check in `references/critique.md`.
 - `references/checklist.md` passes, with each failure explained.
 - The page works with motion off, with WebGL off, by keyboard alone, and at 390px wide.
-- When the work is for someone else, the user has seen the concept, motif ledger, and signature moment before the full build.
+- When the work is for someone else, the user has seen the concept, the motif ledger, and the chosen shape before the full build.
 - When the work is for someone else, at least one owner review round on a running preview is done, with its decisions logged in DESIGN.md section 15.
 - On an existing site, every item in DESIGN.md section 13 has the owner's answer, or stays as it was.
 - On a site with more than one page, `scripts/route-check.mjs` passes, or each failure is explained.

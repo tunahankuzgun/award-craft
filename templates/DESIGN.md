@@ -64,15 +64,27 @@
 | Invitation | | | | |
 | Exit (footer) | | | | |
 
-**Signature moment** *(one, two at most)*
+**Where the distinction lives**
 
-*What it is, why it fits the concept, what it costs in performance and build time, and how it works with reduced motion and on touch.*
+*Choose one shape from the brief: moment, system, or sequence. See `SKILL.md` step 4. Give the reason in terms of the visitor: are they being shown something or doing a task, and how often do they come back? Fill in the block for the chosen shape and delete the other one.*
+
+- **Shape:** moment / system / sequence
+- **Reason:**
+
+*Moment (one, two at most) or sequence (one per chapter, all built from one mechanic). Repeat this block for each moment.*
 
 - **What:**
 - **Why it fits the concept:**
 - **Cost (performance, build, content):**
 - **Reduced-motion version:**
 - **Mobile version:**
+
+*System.*
+
+- **The rule, in one sentence:**
+- **Where it shows (each section and page):**
+- **What a visitor notices after a minute:**
+- **Still version (with motion off):**
 
 ## 7. Elements and reasons
 
@@ -153,7 +165,7 @@ Use `--space-1` through `--space-10`, from `recipes/tokens.css`. They are fluid.
 
 | Feature | Reduced motion | No WebGL | Touch / mobile | Keyboard |
 |---|---|---|---|---|
-| Signature moment | | | | |
+| Moment, sequence, or system rule | | | | |
 | Loader | | | | |
 | Transitions | | | | |
 | Menu | | | | |

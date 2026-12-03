@@ -8,7 +8,8 @@ Use this before calling a site done. Mark each item as passed, failed with a rea
 - [ ] The concept statement is written, and every section traces back to it.
 - [ ] Someone who sees only one section can still tell what the site is about.
 - [ ] `DESIGN.md` is written, using `templates/DESIGN.md`, and matches the built site.
-- [ ] The signature moment is built, with its reduced-motion and mobile versions.
+- [ ] The shape in DESIGN.md section 6 (moment, system, or sequence) is built. Each moment has its reduced-motion and mobile versions. A system rule shows in every section and page, including with motion off.
+- [ ] The shape fits the brief. No moment sits in the path of a task the visitor repeats.
 
 ## Existing site and owner review
 

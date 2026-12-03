@@ -49,7 +49,7 @@ Run `git pull` in that folder to update it.
 - In OpenCode, mention the skill in a prompt: `@award-craft build a portfolio site for ...`.
 - In Claude Code, run `/award-craft` or describe the task. The agent may also load the skill on its own when the task matches.
 
-The agent starts with one round of brief questions about the visitor, the goal, the content, and the constraints. It chooses the stack after the concept is agreed, not before. When the project already has a site, the agent audits it first and asks what to keep, replace, or remove in the same round.
+The agent starts with one round of brief questions about the visitor, the goal, the content, and the constraints. It chooses the stack after the concept is agreed, not before. It doesn't force a big set piece on every site. From the brief, it decides whether the site stands out through one moment, a sequence of moments, or a system: a rule carried through every page, which suits task-first and content-heavy sites. When the project already has a site, the agent audits it first and asks what to keep, replace, or remove in the same round.
 
 ## Dependencies
 

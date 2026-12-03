@@ -90,9 +90,34 @@ Test: remove any element on the first screen. If nothing is lost, remove it for 
 - A footer that works as a finale.
 - A meta and Open Graph image made from the same concept.
 
-## Signature moments
+## Where the distinction lives
 
-Choose one, or two at most, from this list. Build it from the concept. Do not add one because it is popular.
+`SKILL.md` step 4 asks for one shape: a moment, a system, or a sequence. Award sites often show the moment shape, because it photographs well. That doesn't make it the right shape for every brief.
+
+| Shape | Fits when | Doesn't fit when |
+|---|---|---|
+| Moment | The visitor comes once or rarely, to be shown something. One page, one story. | The visitor comes to do a task, or comes back every week. The moment becomes a toll they pay each visit. |
+| System | Many pages, a lot of content, return visitors, a task-first visitor, a calm brand, a small budget, or a light refresh of an existing site. | The brief asks for one unforgettable first impression, and the site is gone after one visit. |
+| Sequence | The site is a story or a place to explore, and each chapter has something new to show. | The chapters would need different mechanics. Pick one mechanic or pick another shape. |
+
+A site can mix shapes: a system across the site with one moment on the home page. That is a moment plus a system, so write both. Keep the moment out of the path the visitor takes to the main action.
+
+### Systems
+
+A system is quieter than a moment, but no less specific. It is a rule a designer could apply to a page that doesn't exist yet. Forms it can take:
+
+- The concept object behaves the same way everywhere: every list is a log, every image sits on the same line, every link leaves the same trace.
+- A type rule: one face in many widths, where the width carries meaning, or display type that always breaks at the same place.
+- A layout rule: one grid break repeated with variations, or one element that always crosses the grid on purpose.
+- One motion grammar: every element enters along the same axis, with the same ease, for the same reason.
+- A detail that repeats with variation: each project gets its own procedural mark, each page its own favicon state.
+- A material treatment: one grain, crop, and grade on every image, so any image is recognizable as this site's.
+
+Test: show a screenshot of a random section, with the logo cropped out. If someone who has seen the home page can say it's the same site, the system works.
+
+### Moments
+
+Choose one, or two at most, from this list. A sequence uses one mechanic from it across chapters. Build it from the concept. Do not add one because it is popular.
 
 - An object that responds physically to the cursor.
 - A scroll that loops back on itself.
@@ -105,7 +130,7 @@ Choose one, or two at most, from this list. Build it from the concept. Do not ad
 - Text that scrambles or glitches as part of the concept.
 - A pointer-driven fluid used as a mask.
 
-Every signature moment needs a reduced-motion version and a touch version. Costs and fallbacks are in `references/techniques.md`.
+Every moment needs a reduced-motion version and a touch version. Costs and fallbacks are in `references/techniques.md`.
 
 ## Mobile
 
