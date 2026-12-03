@@ -30,6 +30,7 @@
  *     still waits for the tasks or maxMs. This is the reading of "end as soon as
  *     the first content is ready" used here.
  *   - Return visits (sessionStorage flag set by a previous run) use minMs 0.
+ *     Pass storageKey: null to play the full intro on every load.
  *   - After "Ready" the status is final: late task progress is ignored.
  *   - A throwing onProgress is logged and ignored. It never stops the intro from
  *     hiding, and the final reset (hidden, state, aria-busy) always runs.
@@ -99,7 +100,7 @@
  * the cover lifts. Without JS there is no class and no cover.
  *
  * Adapt: minMs (how long the intro may be seen), maxMs (the most a slow network
- * can delay it), storageKey (return visits skip the hold).
+ * can delay it), storageKey (return visits skip the hold; null turns that off).
  *
  * Accessibility: a skip button, a polite status region, aria-busy on the target
  * while loading, focus handed back on hide, and reduced motion in the result.
@@ -148,6 +149,7 @@ export async function imageReady(img) {
 }
 
 function readShortFlag(storageKey) {
+  if (!storageKey) return false;
   try {
     return sessionStorage.getItem(storageKey) === "1";
   } catch {
@@ -156,6 +158,7 @@ function readShortFlag(storageKey) {
 }
 
 function writeShortFlag(storageKey) {
+  if (!storageKey) return;
   try {
     sessionStorage.setItem(storageKey, "1");
   } catch {

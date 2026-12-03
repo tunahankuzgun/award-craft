@@ -20,11 +20,20 @@ Record the three adjectives in DESIGN.md section 4.
 - Write five options for each main headline, then pick one. Say why it fits the concept.
 - Test: could a competitor use this sentence unchanged? If yes, rewrite it.
 
+## Names
+
+If the site has no name yet, the name is a taste choice. Offer three or four with a reason for and against each, and settle it before the share image, the domain, and the metadata.
+
+- It fits the first headline without repeating it, and doesn't give away the main reveal.
+- It isn't confused with a menu label, or with a well-known product or tool.
+- Keep it in as few places as possible. After a rename, search the project for the old one.
+
 ## Body
 
 - Use short paragraphs of two or three sentences.
 - Make real claims, with a detail or a source behind them. No filler.
 - Check every claim against the real content: places, counts, dates, and words like "all" or "every". A caption that says where all the photos were taken is wrong if one was taken elsewhere.
+- Claims about the world (science, history, how things work) need a source, also when the rest of the content is invented. Look them up while writing, and note the source in DESIGN.md. List any you could not check in the hand-over.
 - Invitations do not list who is welcome. "Founders, designers and curious people welcome" reads as a filter on everyone else. Invite with the action instead: "Write to us about a project."
 - One idea per paragraph.
 - Stop when the point is made.

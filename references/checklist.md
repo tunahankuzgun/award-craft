@@ -33,6 +33,7 @@ Use this before calling a site done. Mark each item as passed, failed with a rea
 - [ ] All copy is real and written for this site. No lorem ipsum, no placeholder claims. See `references/copy.md`.
 - [ ] Headings and labels fit the voice in `DESIGN.md`.
 - [ ] Every factual claim (places, counts, "all of these are…") matches the content it describes.
+- [ ] Claims about the world have a source, or are listed in the hand-over as unchecked.
 - [ ] Invitations welcome everyone. They don't list who is welcome.
 - [ ] Copy you wrote is confirmed by the owner, or still marked `[DRAFT: confirm voice]` and listed in the hand-over.
 
@@ -76,7 +77,7 @@ Use this before calling a site done. Mark each item as passed, failed with a rea
 - [ ] On a site with more than one page, following a link opens the new page at the top: `node <skill-dir>/scripts/route-check.mjs <baseUrl> <path1> <path2> [...]` fails otherwise. Back restores the previous position: check route-check's back warnings. See `references/frameworks.md`.
 - [ ] Existing URLs still work, or redirect.
 - [ ] The page sets up fully from a deep link, a mid-page refresh, a background tab, and with the 3D scene off-screen or lost.
-- [ ] A refresh opens at the top unless the URL has a hash.
+- [ ] A refresh opens at the top unless the URL has a hash. On a one-page experience with an intro, a refresh also clears a hash left by a chapter link, and Back still returns to the previous section. See `references/loaders.md`.
 
 ## 3D and visuals
 
@@ -92,6 +93,8 @@ Use this before calling a site done. Mark each item as passed, failed with a rea
 - [ ] Every cursor-only or hover-only interaction has a touch and keyboard equivalent.
 - [ ] No static image stands in for a live element and is then visibly replaced by it. A static version shows only without JS or when the live one fails. See `references/loaders.md`.
 - [ ] The same image crops the same way on every page.
+- [ ] Attached parts of a 3D object meet, close up and in motion.
+- [ ] The object stays clear of the text in short wide and tall narrow windows, and the scene makes no draw calls while nothing changes.
 
 ## Interaction
 
@@ -104,6 +107,8 @@ See `references/interaction.md` and DESIGN.md section 14.
 - [ ] Hints match the input in use (pointer or touch) and say only what actually works. They are hidden when the interaction is off.
 - [ ] Pointer-driven amplitudes were measured from captures and written down. See `references/motion.md`.
 - [ ] State indicators don't change the size of their control.
+- [ ] Anything a visitor can add has an exit as well as an entrance, tested past its limit.
+- [ ] Every preset and both ends of a control look intended.
 
 ## Loader
 
@@ -112,7 +117,8 @@ See `references/interaction.md` and DESIGN.md section 14.
 - [ ] The intro element ships `hidden`. `runLoader` reveals it and hides it again at the end. The status live region is in the initial markup.
 - [ ] It shows real progress where possible.
 - [ ] A failed or slow load doesn't trap the visitor.
-- [ ] Return visits get a shorter version.
+- [ ] It plays as often as suits the brief: shorter or none for people who return, every load only for a one-time experience. The owner knows the rule.
+- [ ] The cases under Break it on purpose in `references/loaders.md` were tried.
 - [ ] The loader announces its state to screen readers.
 - [ ] The first paint is the intro or the first screen, never raw HTML, including on the dev server.
 
@@ -156,6 +162,7 @@ Check at 390px, in captures and on a real phone. See the mobile checks in `refer
 - [ ] A 404 page exists and follows the concept.
 - [ ] The 3D object and its fallback, OG image, favicon, and 404 art show the same subject.
 - [ ] Absolute URLs for `og:image`, `og:url`, and the canonical link point at the production domain.
+- [ ] No old name, placeholder address, or "before deploying" note is left in the project. `.gitignore` covers secrets and the host's local files.
 - [ ] The text selection color comes from the palette.
 - [ ] Every third-party script that needs consent or notice (ads, analytics, embeds) still has it. A consent banner was not removed while its scripts load, and its accept and reject choices have equal weight. See `references/existing-sites.md`.
 

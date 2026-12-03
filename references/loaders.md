@@ -28,9 +28,19 @@ Prefer an intro that runs as the first scene, not as a separate screen in front 
 - Set a minimum duration of about 0.6 seconds, so the intro doesn't flicker when content is already cached. This is a starting point, and `recipes/loader.js` uses `minMs = 600` by default.
 - Reduced motion has no minimum hold. The intro ends when its tasks finish, or at `maxMs`, whichever comes first, so no visitor waits through an animation they turned off.
 - Set a maximum wait of about 3 seconds (`maxMs = 3000` in the recipe). It caps the wait for tasks. Once the tasks finish, or the cap passes, the minimum hold runs, and it is capped at `maxMs` too. An `onExit` animation can add at most 1.2 seconds after that.
-- Return visits get a shorter version of the same beat. The recipe drops the minimum to zero for a return visit, tracked with `sessionStorage`. See below.
+- How often the intro plays comes from the brief. By default the recipe drops the minimum to zero on a return visit, tracked with `sessionStorage`. Pass `storageKey: null` to play it in full on every load. See Repeat visits below.
 
 See `recipes/loader.js` for a working version with these waits.
+
+## While the page is busy
+
+Loading and compiling a heavy scene blocks the main thread, at the moment the intro should look its smoothest.
+
+- Animate the intro with CSS `transform` and `opacity`, with every delay set up front. It then keeps moving while no script can run.
+- When the length is unknown, let the steps arrive more and more slowly. Something should still be changing at the maximum wait. An intro that finishes early and then freezes looks broken.
+- Draw the first scene once under the cover, so its shaders compile before the exit starts and not during it.
+- Give the cover and the scene's entrance separate clocks. They start together when the scene is ready. If the maximum wait passes first, the cover lifts over readable text, and the scene makes its entrance when it arrives.
+- If intro shapes become parts of the scene, place them with the same numbers the scene uses. Overlay a capture of each at several window shapes to check that they line up.
 
 ## No visible stand-in
 
@@ -78,9 +88,31 @@ Pick one based on the concept. Don't combine them unless the combination says so
 
 ## Repeat visits
 
-- On a return visit, shorten or skip the loader. Store that in `sessionStorage` or a similar mechanism, and give the visitor the option to see it again if the design relies on it.
-- Keep the first-visit experience in the story. Repeat visits can start with a shorter version of the same beat.
-- A refresh starts at the top, so the intro and first screen play. Set `history.scrollRestoration = "manual"` and scroll to the top unless the URL has a hash. Reset again after the loader, so a late restore or smooth scroll can't leave the page halfway down.
+- **Decide how often it plays from how often people come.** Visitors who return, or who come to do a task, get a shorter version or none. A site people see once, as an experience, can play it on every load, as long as it stays short and can be skipped. Ask the owner when the brief doesn't say.
+- **Tell the owner which rule applies.** Owners test by refreshing. An intro that plays once per session looks broken to them.
+- **A refresh starts at the top,** so the intro and first screen play. Set `history.scrollRestoration = "manual"` and scroll to the top unless the URL has a hash. Reset again after the loader, so a late restore or smooth scroll can't leave the page halfway down.
+- **A hash can be left over.** On a one-page experience, the chapter links put a hash in the URL, and a later refresh then looks like a deep link and skips the intro. Tell the two apart by the navigation type: a link to a chapter opens there, and a refresh clears the hash and starts over. On reading pages, such as articles and docs, a refresh keeps its hash.
+- **Don't leave restoration on `manual`.** It also stops Back from returning to the previous section. Firefox uses the value that was set before the refresh, so switch it as the page leaves:
+
+```js
+// In <head>, on a one-page experience with an intro
+const reloaded = performance.getEntriesByType("navigation")[0]?.type === "reload";
+if (reloaded && location.hash) history.replaceState(history.state, "", location.pathname + location.search);
+if (!location.hash) history.scrollRestoration = "manual";
+addEventListener("pagehide", () => { history.scrollRestoration = "manual"; });
+addEventListener("pageshow", () => setTimeout(() => { history.scrollRestoration = "auto"; }, 500));
+```
+
+## Break it on purpose
+
+A loader is the one element that can lock everyone out. Before delivery, try each of these and check that the page ends up complete: nothing covered, no heading missing, no half-finished scene.
+
+- The main script blocked, and arriving just before and just after the failsafe timer.
+- The scene's script slow, failing, and never arriving. WebGL off, and the context lost during the exit.
+- Skipping at every stage, including before the main script has run.
+- Scrolling a little while the scene is still loading. Entrance code often assumes the page is at the very top.
+- The tab in the background, the phone rotated, and reduced motion switched on, each during the intro.
+- A refresh at the top, halfway down, and after a chapter link. Back and forward.
 
 ## Accessibility
 
@@ -95,7 +127,7 @@ Pick one based on the concept. Don't combine them unless the combination says so
 - Does it end where the first scene begins?
 - Does it wait only for first real content, within a minimum and a maximum?
 - What happens on a slow connection and a failed load?
-- Does a return visitor get a shorter version?
+- Does it play as often as suits how often visitors come, and does the owner know the rule?
 - Does it work with reduced motion and screen readers?
 - Does the intro ship `hidden`, and does reduced motion skip the minimum hold?
 - Is any static stand-in shown only without JavaScript or after a failure, never before the live version?

@@ -77,7 +77,7 @@ Test: remove any element on the first screen. If nothing is lost, remove it for 
 
 - The intro is part of the experience. It renders live and flows into the first scene.
 - Wait only for the first real content: fonts, and the first image or video frame. Do not wait for the whole site.
-- Return visits get a shorter intro. See `references/loaders.md`.
+- How often the intro plays depends on how often visitors come. See Repeat visits in `references/loaders.md`.
 
 ## Details judges notice
 

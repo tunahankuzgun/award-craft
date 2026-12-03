@@ -38,6 +38,7 @@ The object borrows input from the page. It must give back everything it does not
 - **Native targets stay native.** A press that starts on a link, button, input, textarea, select, summary, label, or editable text gets no hold, no tap, and no menu override. The recipe's `ignore` selector does this.
 - **Secondary click is overridden only inside the object's area,** only while the interaction is live, and never on a native target or while text is selected. Never on `body`, never site-wide, and never on other pages. Release the handler when the object unmounts.
 - **Keyboard-opened menus stay native.** Handle `contextmenu` only when a mouse or pen right press started inside the area just before it. The Menu key and Shift+F10 then always open the browser's menu.
+- **A drag also ends in a click.** On a large clickable area, remember where the press began. Ignore the click if the pointer moved more than about 10 px, if the press began on text, or if text is selected.
 - **Touch long-press uses its own timer.** Android Chrome fires `contextmenu` on a touch long-press; iOS Safari does not reliably. Build the touch hold from pointer events and a timer, and ignore a `contextmenu` that follows a touch.
 - **Selection and callout are off only during a hold.** Set `user-select: none` and `-webkit-touch-callout: none` on the object when the hold latches, and restore the previous inline values when it ends. They remove copy, save, and preview, so never set them on body text or links. iOS long-press behaviour varies by version: test on the target devices, and if the callout still appears over an image, draw the object on a canvas or set the style on the object for as long as the interaction is live.
 
@@ -59,6 +60,22 @@ A stroke is a deliberate movement across an object: stroking a surface, wiping, 
 - On touch, count only horizontal travel per move, with `touch-action: pan-y`, so vertical scrolling still works.
 - The hit area follows the visible silhouette. Check with `document.elementFromPoint` at several points on the object, so a heading or overlay on top doesn't swallow the input.
 - Give a button the same effect, for keyboard and switch users.
+
+## Things the visitor makes
+
+Some pages let visitors add something: place, draw, stamp, or build.
+
+- **Land it under the pointer.** The part people look at goes where they clicked, not the object's origin or base.
+- **Design the exit with the entrance.** If there is a limit, the oldest item leaves in a way that fits the concept. An item that vanishes reads as a bug. Keep some spare room for items that are still leaving.
+- **Go past the limit when testing.** Add twice as many as allowed, quickly, and watch what leaves, the frame rate, and any counter.
+- **Offer a button** that adds one in a sensible free spot, for keyboard users and for anyone who doesn't think to click the scene.
+
+## Controls that change a form
+
+Sliders, dials, and presets that rebuild a shape or an arrangement.
+
+- **Look at every preset, both ends, and the way between.** Interpolating between two good states often passes through a mess. Rebuilding once, in an order that makes sense, can read better than a morph.
+- **When a correct result looks broken, the visitor sees broken.** Some settings are meant to look empty, uneven, or wrong. Make that clear in the picture or with a short line beside it. An explanation in the code or the hand-over doesn't reach the visitor.
 
 ## Amplitude and feel
 
@@ -93,3 +110,5 @@ A stroke is a deliberate movement across an object: stroking a surface, wiping, 
 - After alt-tab mid-hold, is the hold released and text selection back?
 - With reduced motion on, is everything native and the hint gone?
 - Is every meaningful action reachable by keyboard through a visible control?
+- Does everything a visitor can add also leave well, past the limit?
+- Does every setting of a control look intended?

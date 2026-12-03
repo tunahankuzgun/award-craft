@@ -7,6 +7,8 @@ Screenshots show what a page looks like. Only the owner, using it, shows whether
 - After the first working build, give the owner a URL they can open: a local network address, a tunnel, or a preview deploy. Do not wait for the critique loop to finish.
 - Ask them to use it on their own phone as well as a desktop. Hands-on use finds what screenshots miss: hover effects nobody sees on touch, a gesture that fights scrolling, a banner that covers the first screen, text too small to read in a hand.
 - Say what is unfinished, so the round is spent on what is ready.
+- Serve the preview from a finished build, not from the dev server you are editing. The owner then never meets a half-made change. Update it after each checked fix, and say what to do to see it: refresh, or open a new tab.
+- Mention anything that is meant to look or behave in an unexpected way. If the owner still reports it, treat the design as unclear and change it. Don't only explain it again.
 - Screenshot scores from `references/critique.md` do not replace this round. Run both.
 
 ## Sort every piece of feedback

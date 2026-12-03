@@ -27,6 +27,15 @@ Do at least two rounds. Stop when no category scores below 7 and the last round'
 
 The full loop is for the build as a whole and for broad changes. A small change gets a small check: the capture that shows it, the test that covers it, and the build. Run the full screenshot set, all browsers, and a fresh review when a change touches layout, loading, input, or state logic, and before delivery. An owner waiting on a one-line fix should not wait for a full critique round.
 
+An independent review needs a limit too. Name the two or three failures that would hurt visitors most, ask for those first, and ask for findings as soon as there are any. A long list of cases in every browser takes a long time, and the serious ones may come last.
+
+## When a test result surprises you
+
+- Run it again alone. Several browsers at once, or a browser without the graphics card, can be slow enough to fail a working page.
+- Run the same test on the previous build. If it fails there too, the latest change didn't cause it.
+- A screenshot can time out while a page loads or animates. Record frame times inside the page, or capture a screencast, before you call it a freeze.
+- For motion, judge a contact sheet of frames at fixed steps, not one capture.
+
 ## Rubric
 
 Weights follow the Awwwards structure: Design 40%, Usability 30%, Creativity 20%, Content 10%. Score each category from 1 to 10. These are self-assessments. This skill is not affiliated with or endorsed by Awwwards.
