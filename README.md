@@ -33,16 +33,10 @@ Update it later with `npx skills update award-craft`, and remove it with `npx sk
 
 ### Manually
 
-This repository is the skill folder itself. Its folder name, `award-craft`, is the skill's ID, so keep that name. Clone it into one of these locations:
+This repository is the skill folder itself. Its folder name, `award-craft`, is the skill's ID, so keep that name. Download it and put it in one of these locations:
 
 - `~/.agents/skills/award-craft/` for OpenCode and other tools that read that folder.
 - `~/.claude/skills/award-craft/` for Claude Code.
-
-```sh
-git clone https://github.com/tunahankuzgun/award-craft ~/.agents/skills/award-craft
-```
-
-Run `git pull` in that folder to update it.
 
 ## Use
 
