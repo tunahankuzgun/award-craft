@@ -20,6 +20,8 @@ Judge the page by looking at it, not by reading the code. Visual problems hide i
 6. Fix the top three problems. Keep each fix small and specific.
 7. Repeat.
 
+After fixing a round, send the screenshots and the list of fixes to a reviewer who did not build the page. Ask for a score per discipline, the top eight problems ranked by impact, and what still looks generated. Do not mark a round done on your own review alone.
+
 Do at least two rounds. Stop when no category scores below 7 and the last round's fixes were small, such as timing, spacing, or copy. If the last round still needed large changes, run another round.
 
 ## Rubric
@@ -29,6 +31,14 @@ Weights follow the Awwwards structure: Design 40%, Usability 30%, Creativity 20%
 Weighted total = 0.4 x Design + 0.3 x Usability + 0.2 x Creativity + 0.1 x Content.
 
 Approximate figures, which may have changed: the Awwwards Honorable Mention starts around 6.5, and the Developer Award goes to Site of the Day winners that score above about 7 on developer criteria. Check the current Awwwards rules before quoting them.
+
+### Score caps
+
+- Any headline over two lines at a tested width: Design max 7.
+- Scrolling changes nothing on screen after the first screen: Creativity max 7.
+- Every screen shares one composition: Creativity max 7.
+- A live readout (score, counter, progress) gives a wrong result in any mode: Usability max 6 until fixed.
+- Body text under 16px after any scaling: Usability max 7.
 
 ### Design (40%)
 

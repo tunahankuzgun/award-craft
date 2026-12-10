@@ -60,6 +60,17 @@ Use `<picture>` with AVIF and WebP sources, and a fallback `<img>`. Export at th
 - Give moving parts a clear origin and direction. Random motion looks unfinished.
 - Keep a still version for reduced motion. The static version should still show the full idea.
 
+## Aligned image sets
+
+When two or more images must share one coordinate system (an A/B pair under a cut, lit and unlit states, overlay crops of windows):
+
+- Make each extra state as an edit of the first image, with the first image attached as the reference. Never generate it from scratch.
+- Make every follow-up edit from the same base image, not from each other, so errors don't compound.
+- After each image, run an edge-mask shift search (±8px) against the base, and overlay any crop rectangles the code uses. Accept 0 px shift.
+- If an image drifts, regenerate it. Do not patch the drift in code.
+- Repeated miniatures of earlier props (a building that shows every scene in its windows) match the originals in colour, material and form. A mismatch breaks continuity on the payoff screen.
+- When a generator returns a smaller image than the display needs, upscale it (Real-ESRGAN class) to the display width before making follow-up edits, so all states share one pixel grid.
+
 ## Checks
 
 - Can you say what the visual is about in one sentence, tied to the concept?

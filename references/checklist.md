@@ -23,6 +23,8 @@ Use this before calling a site done. Mark each item as passed, failed with a rea
 
 - [ ] All copy is real and written for this site. No lorem ipsum, no placeholder claims. See `references/copy.md`.
 - [ ] Headings and labels fit the voice in `DESIGN.md`.
+- [ ] The copy audit in `references/copy.md` ran, and every high-severity finding is fixed.
+- [ ] Every claim the page makes about itself (storage, privacy, counting) matches the code.
 
 ## Critique
 
@@ -37,6 +39,9 @@ Use this before calling a site done. Mark each item as passed, failed with a rea
 - [ ] Focus states are visible on every background.
 - [ ] Font loading doesn't cause a visible layout jump.
 - [ ] Palette, type, spacing, and motion values live as tokens in `recipes/tokens.css` or an equivalent single source.
+- [ ] No text overlaps the subject image at 1280x720, 1366x768, 1440x900, 1920x1080 and one ultrawide short size (about 2000x815). `scripts/overlap.mjs` reports 0.
+- [ ] Body text is 16px or larger at every tested size after any scaling.
+- [ ] A fixed header stays readable on every section's ground colour, and never covers a headline.
 
 ## Motion and scroll
 
@@ -48,6 +53,14 @@ Use this before calling a site done. Mark each item as passed, failed with a rea
 - [ ] The reduced-motion version keeps the meaning and removes travel, spin, parallax, and loops.
 - [ ] No content flashes more than three times per second.
 - [ ] Scroll-driven CSS is wrapped in `@supports`, and content is visible without it.
+- [ ] No image, mask or clip edge moves horizontally during vertical scroll.
+- [ ] One-shot scene animations reverse on scroll back and replay on re-entry.
+
+## Modes
+
+- [ ] Each mode control switches the whole page in one click, both ways.
+- [ ] The mode survives in the URL, and opening that URL shows no frames of the other mode.
+- [ ] Scores and counters count by the chosen mode.
 
 ## Transitions and navigation
 

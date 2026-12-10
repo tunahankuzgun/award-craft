@@ -148,6 +148,15 @@ mm.add({
 - Keep the main thread free. Heavy work during an animation causes jank.
 - Test on a mid-range phone. Smooth on a laptop doesn't mean smooth everywhere.
 
+## Scroll must not move the picture sideways
+
+Visitors read any horizontal movement of an image, a clip edge or a mask during vertical scroll as the page breaking ("the filter slides left and right"). This includes a cut line or clip-path driven by scroll progress inside a pinned section.
+
+- Scroll may drive vertical travel, opacity, scale, and text rolling inside a pinned stage.
+- A horizontal reveal (cut line, wipe, clip edge) is driven by the visitor's drag, a key, a button, or a one-time play on entry. Never by scroll position.
+- A one-time play on entry stops when the visitor has interacted or has chosen a mode, and never plays when the page opens in a non-default mode (for example from a `?mode=` URL).
+- Scene animations that "close" something (a clapper, a door, a lid) reverse when the visitor scrolls back up past the scene, and play again on re-entry. A one-shot that stays closed reads as stuck.
+
 ## Generic motion to avoid
 
 Every element that fades up on scroll is the most common generic tell. The same motion on every heading, card, and image says nothing about the concept. Let each element's motion come from its job and its motif. See `references/anti-generic.md`.
