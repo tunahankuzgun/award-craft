@@ -14,6 +14,10 @@ Strong sites turn one brand idea into a single physical object or system, then b
 
 Each project or item gets its own variation of the object, not one repeated asset. Every later decision is tested against the object: does this belong to it?
 
+On a multi-page site the object can persist across pages. It forms the mark on the home page and becomes a quiet ambient field on the others, so the visitor never loses it. Use one canvas or scene for every route, not one per page. See `references/frameworks.md` for keeping it mounted across a client-side router.
+
+On a site that already exists, the object grows from what is there: the current mark, fonts, and interactions the owner wants to keep. Start with `references/existing-sites.md`.
+
 - **Fits when:** the brand has a strong idea that can become a thing.
 - **Doesn't fit:** the content is a dense reference or catalog where the visitor needs speed above all.
 
@@ -73,13 +77,13 @@ Test: remove any element on the first screen. If nothing is lost, remove it for 
 
 - The intro is part of the experience. It renders live and flows into the first scene.
 - Wait only for the first real content: fonts, and the first image or video frame. Do not wait for the whole site.
-- Return visits get a shorter intro. See `references/loaders.md`.
+- How often the intro plays depends on how often visitors come. See Repeat visits in `references/loaders.md`.
 
 ## Details judges notice
 
 - A focus style that matches the palette and is visible on every background.
 - A selection color taken from the palette.
-- Cursor states that change meaning: link, drag, loading, text. The state change is never the only signal.
+- Cursor states that add information: drag, loading, text input, a direction. The state change is never the only signal.
 - A favicon and page title that change per page.
 - A designed 404 page in the same voice, with a way back.
 - A sound toggle, off by default, that is easy to find.
@@ -101,9 +105,34 @@ When the concept has two versions of the site (CV and story, day and night, data
 
 On a portfolio or personal site, the person's name is visible at statement size or larger on the first screen in every mode. A joke headline can stay if the name sits right under it.
 
-## Signature moments
+## Where the distinction lives
 
-Choose one, or two at most, from this list. Build it from the concept. Do not add one because it is popular.
+`SKILL.md` step 4 asks for one shape: a moment, a system, or a sequence. Award sites often show the moment shape, because it photographs well. That doesn't make it the right shape for every brief.
+
+| Shape | Fits when | Doesn't fit when |
+|---|---|---|
+| Moment | The visitor comes once or rarely, to be shown something. One page, one story. | The visitor comes to do a task, or comes back every week. The moment becomes a toll they pay each visit. |
+| System | Many pages, a lot of content, return visitors, a task-first visitor, a calm brand, a small budget, or a light refresh of an existing site. | The brief asks for one unforgettable first impression, and the site is gone after one visit. |
+| Sequence | The site is a story or a place to explore, and each chapter has something new to show. | The chapters would need different mechanics. Pick one mechanic or pick another shape. |
+
+A site can mix shapes: a system across the site with one moment on the home page. That is a moment plus a system, so write both. Keep the moment out of the path the visitor takes to the main action.
+
+### Systems
+
+A system is quieter than a moment, but no less specific. It is a rule a designer could apply to a page that doesn't exist yet. Forms it can take:
+
+- The concept object behaves the same way everywhere: every list is a log, every image sits on the same line, every link leaves the same trace.
+- A type rule: one face in many widths, where the width carries meaning, or display type that always breaks at the same place.
+- A layout rule: one grid break repeated with variations, or one element that always crosses the grid on purpose.
+- One motion grammar: every element enters along the same axis, with the same ease, for the same reason.
+- A detail that repeats with variation: each project gets its own procedural mark, each page its own favicon state.
+- A material treatment: one grain, crop, and grade on every image, so any image is recognizable as this site's.
+
+Test: show a screenshot of a random section, with the logo cropped out. If someone who has seen the home page can say it's the same site, the system works.
+
+### Moments
+
+Choose one, or two at most, from this list. A sequence uses one mechanic from it across chapters. Build it from the concept. Do not add one because it is popular.
 
 - An object that responds physically to the cursor.
 - A scroll that loops back on itself.
@@ -116,7 +145,7 @@ Choose one, or two at most, from this list. Build it from the concept. Do not ad
 - Text that scrambles or glitches as part of the concept.
 - A pointer-driven fluid used as a mask.
 
-Every signature moment needs a reduced-motion version and a touch version. Costs and fallbacks are in `references/techniques.md`.
+Every moment needs a reduced-motion version and a touch version. Costs and fallbacks are in `references/techniques.md`.
 
 ## Mobile
 

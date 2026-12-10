@@ -13,9 +13,10 @@ Judge the page by looking at it, not by reading the code. Visual problems hide i
    node <skill-dir>/scripts/screenshot.mjs <url> [outDir=./screenshots] [--wait=4500] [--browser=chromium|firefox|webkit]
    ```
 
-   `<skill-dir>` is this skill's folder. Or copy the script into the project and run the same command from there, with `./scripts/` in place of `<skill-dir>/scripts/`. Use `--browser=webkit` and `--browser=firefox` to check Safari-like and Firefox rendering.
+   `<skill-dir>` is this skill's folder. Or copy the script into the project and run the same command from there, with `./scripts/` in place of `<skill-dir>/scripts/`. Use `--browser=webkit` and `--browser=firefox` to check Safari-like and Firefox rendering. If you add a check of your own, wait for the state you need rather than for time: headless browsers can drop to a few frames per second, so fixed sleeps make timing checks flaky. Poll for a data attribute, a class, or a settled scroll position.
 3. The script writes captures at 1440x900 and 390x844, reduced-motion captures, and scroll-position captures. The WebGL-off variant is Chromium-only. Errors go into `report.json`: `consoleErrors`, `consoleWarnings`, and `pageErrors` for each variant under `variants`, and a top-level `warnings` array.
-4. Open and look at every image. Do not skip the mobile captures or the WebGL-off captures.
+   Each variant also reports `overflowX` (sideways overflow in px) and `fixedCover` (the share of the first screen covered by fixed or sticky elements other than the header). An `overflowX` warning is a fix. For a `fixedCover` warning, check the capture: a banner, bar, or dialog covering the first screen is a fix; a deliberate full-screen layer behind the content is not.
+4. Open and look at every image. Do not skip the mobile captures or the WebGL-off captures. On pinned or smooth-scroll sites, the full-page captures can be stale: reveals may not have run, and pinned sections may repeat. Judge layout from the viewport captures.
 5. Score the page against the rubric below.
 6. Fix the top three problems. Keep each fix small and specific.
 7. Repeat.
@@ -23,6 +24,19 @@ Judge the page by looking at it, not by reading the code. Visual problems hide i
 After fixing a round, send the screenshots and the list of fixes to a reviewer who did not build the page. Ask for a score per discipline, the top eight problems ranked by impact, and what still looks generated. Do not mark a round done on your own review alone.
 
 Do at least two rounds. Stop when no category scores below 7 and the last round's fixes were small, such as timing, spacing, or copy. If the last round still needed large changes, run another round.
+
+## Scale the check to the change
+
+The full loop is for the build as a whole and for broad changes. A small change gets a small check: the capture that shows it, the test that covers it, and the build. Run the full screenshot set, all browsers, and a fresh review when a change touches layout, loading, input, or state logic, and before delivery. An owner waiting on a one-line fix should not wait for a full critique round.
+
+An independent review needs a limit too. Name the two or three failures that would hurt visitors most, ask for those first, and ask for findings as soon as there are any. A long list of cases in every browser takes a long time, and the serious ones may come last.
+
+## When a test result surprises you
+
+- Run it again alone. Several browsers at once, or a browser without the graphics card, can be slow enough to fail a working page.
+- Run the same test on the previous build. If it fails there too, the latest change didn't cause it.
+- A screenshot can time out while a page loads or animates. Record frame times inside the page, or capture a screencast, before you call it a freeze.
+- For motion, judge a contact sheet of frames at fixed steps, not one capture.
 
 ## Rubric
 
@@ -60,8 +74,9 @@ Approximate figures, which may have changed: the Awwwards Honorable Mention star
 
 ### Creativity (20%)
 
-- Is there a signature moment someone would describe to a friend?
-- Is that moment tied to the concept, and not added as an effect?
+- Is there something specific someone would describe to a friend? A moment counts. So does a system, such as "the whole site reads like a ship's log."
+- Is it tied to the concept, and not added as an effect?
+- Does it match the shape chosen in DESIGN.md section 6? On a system site that scores low here, strengthen the rule. Do not bolt on a moment.
 - Would a stranger guess the template from one screen? If yes, run `references/anti-generic.md`.
 - Does the site do one thing with confidence, rather than five things lightly?
 
@@ -88,6 +103,32 @@ Run this after the design scores:
 - **Squint test.** Blur the image. Is there one clear shape or mass that holds the eye?
 - **Template test.** Is the layout a known template? Run the checks in `references/anti-generic.md`.
 - **Mobile first-screen test.** At 390px, is the main action visible without scrolling?
+- **Motif test.** Show one motif alone, with no caption. Can someone name it? If not, see `SKILL.md` step 3.
+
+## Mobile checks
+
+Look at every 390px capture for these. Each one is a fix, not a taste choice.
+
+- **Page length.** A grid that drops to one column can make a page several times longer than the desktop one. Small items such as photos and thumbnails usually work in two columns.
+- **Rows of controls.** Filters and tabs stay on one line, or scroll sideways inside their own row. They don't wrap into two ragged lines.
+- **Dialogs and lightboxes.** Full screen on a phone, with the image as large as the screen allows, controls that don't box it in, and nothing from the page showing through, such as the header.
+- **Captions and labels.** They wrap, and stay readable. Uppercase, wide-tracked labels that get cut to a few letters in a narrow column need the text face instead. See `references/typography.md`.
+- **Heading size.** The largest heading fits on a few lines at 390px, with no single word broken across lines.
+- **Fixed elements.** Banners and floating bars cover about 15% of the first screen at most (`fixedCover` in `report.json`).
+- **Dead bands.** Look for tall empty stretches between the first screen's content blocks, usually left by a `min-height: 100svh` that the phone layout doesn't fill.
+- **Sticky and fixed elements at every scroll stop.** Check them at every scroll stop, not only at the top. A sticky figure can cover the text it belongs to halfway down the page.
+
+## Measure, don't guess
+
+For motion amplitude and position, numbers beat impressions. "It moves too much" and "I can't see it move" can both be true of the same build, on different parts of it.
+
+- Capture the element at rest and at its full response, for example with the pointer at the far edge of the object. Compare its position or angle across the two captures, and write down the difference in px or degrees.
+- Measure the large shape and the small focal detail separately. A large shape usually wants far less travel than a small detail.
+- Record the numbers in DESIGN.md next to the motion decision, so the next change is a step from a known value. Starting amplitudes and how to tune them are in `references/motion.md`.
+
+## Owner review
+
+Screenshots do not show how a page feels in the hand. When the work is for someone else, run owner review rounds on a running preview alongside this loop. See `references/feedback.md`.
 
 ## Logging
 

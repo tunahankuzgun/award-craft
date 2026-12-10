@@ -33,13 +33,29 @@
  * aria-hidden and pointer-events:none. The module tears down and rebuilds when
  * the visitor changes the motion setting.
  *
+ * Loading: the WebGL2 check runs before three is loaded. The capability check
+ * is a small standalone module; three itself is loaded with a dynamic import()
+ * only when the check passes and motion is allowed, so a visitor without
+ * WebGL2, or with reduced motion on, never downloads it. Bundlers put three in
+ * its own chunk.
+ *
+ * Context loss: if the GPU drops the context, the loop stops and stays stopped,
+ * the canvas hides, and the DOM images come back. Nothing restarts it.
+ *
+ * Usage:
+ *   initGLImages({ getVelocity: getScrollVelocity }).then((cleanup) => {
+ *     // keep cleanup for teardown
+ *   });
+ *   // The page should not wait on it: the rest of setup runs meanwhile.
+ *   // The promise resolves once three has loaded and the canvas is set up,
+ *   // or at once when WebGL2 is missing or motion is reduced.
+ *
  * WebGPU: three/webgpu (WebGPURenderer, TSL) also falls back to WebGL2. This
  * recipe uses WebGLRenderer and ShaderMaterial to stay simple.
  *
  * Dependencies: three, ./damp.js, ./motion-preference.js
  * Install: npm i three
  */
-import * as THREE from "three";
 import WebGL from "three/addons/capabilities/WebGL.js";
 import { clamp, createTicker, damp } from "./damp.js";
 import { isReducedMotion, onMotionPreferenceChange } from "./motion-preference.js";
@@ -84,9 +100,13 @@ const FRAG = /* glsl */ `
   }
 `;
 
+// three is loaded once, on first need, and shared by every later start().
+let threePromise = null;
+const loadThree = () => (threePromise ??= import("three"));
+
 /**
- * Upgrades [data-gl-image] elements to WebGL. Async so callers can await it.
- * Setup itself is synchronous. Returns a cleanup function.
+ * Upgrades [data-gl-image] elements to WebGL. Resolves with a cleanup function
+ * once three has loaded and setup is done, or at once when it does not apply.
  */
 export async function initGLImages({
   selector = "[data-gl-image]",
@@ -94,31 +114,52 @@ export async function initGLImages({
   getVelocity = () => 0,
 } = {}) {
   const imgs = [...document.querySelectorAll(selector)];
+  // Check WebGL2 before loading three, so visitors without it never download it.
   if (imgs.length === 0 || !WebGL.isWebGL2Available()) return () => {};
 
   let stop = null;
-  const sync = () => {
+  let disposed = false;
+  let starting = null; // the pending start, so overlapping syncs do not start twice
+
+  const sync = async () => {
     const off = isReducedMotion();
-    if (off && stop) {
-      stop();
+    if (off) {
+      stop?.();
       stop = null;
-    } else if (!off && !stop) {
-      stop = start(imgs, canvasParent, getVelocity);
+      return;
     }
+    if (stop || starting) return starting;
+    starting = loadThree()
+      .then((THREE) => {
+        // The visitor may have turned motion off, or cleaned up, while three loaded.
+        if (!disposed && !isReducedMotion() && !stop) stop = start(THREE, imgs, canvasParent, getVelocity);
+      })
+      .catch((err) => {
+        console.warn("[dom-gl-sync] could not start; keeping the DOM images", err);
+      })
+      .finally(() => {
+        starting = null;
+      });
+    return starting;
   };
 
-  sync();
-  const unsubscribe = onMotionPreferenceChange(sync);
+  await sync();
+  const unsubscribe = onMotionPreferenceChange(() => {
+    sync();
+  });
 
   return () => {
+    disposed = true;
     unsubscribe();
     stop?.();
     stop = null;
   };
 }
 
-function start(imgs, canvasParent, getVelocity) {
+function start(THREE, imgs, canvasParent, getVelocity) {
   let alive = true;
+  let lost = false; // set on context loss; the loop never restarts after it
+  let released = false; // GPU objects are disposed once: on loss, or in cleanup
   const listeners = [];
 
   const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: false });
@@ -158,7 +199,7 @@ function start(imgs, canvasParent, getVelocity) {
     loader.load(
       el.currentSrc || el.src,
       (tex) => {
-        if (!alive) {
+        if (!alive || released) {
           tex.dispose();
           return;
         }
@@ -166,7 +207,7 @@ function start(imgs, canvasParent, getVelocity) {
         uniforms.uTexture.value = tex;
         uniforms.uImageSize.value.set(tex.image.width, tex.image.height);
         entry.ready = true;
-        el.classList.add("gl-ready");
+        if (!lost) el.classList.add("gl-ready");
       },
       undefined,
       () => {}
@@ -259,15 +300,48 @@ function start(imgs, canvasParent, getVelocity) {
         if (rec.isIntersecting) near.add(e);
         else near.delete(e);
       }
-      if (near.size > 0) ticker.start();
+      if (near.size > 0) startLoop();
     },
     { rootMargin: "20% 0px" }
   );
   entries.forEach((e) => observer.observe(e.el));
 
+  // Every restart goes through here, so a lost context can never restart the loop.
+  function startLoop() {
+    if (alive && !lost) ticker.start();
+  }
+
+  // Disposes the GPU objects. Runs once: on context loss, or in cleanup.
+  function releaseGPU() {
+    if (released) return;
+    released = true;
+    entries.forEach((e) => {
+      scene.remove(e.mesh);
+      e.material.dispose();
+      e.texture?.dispose();
+    });
+    geometry.dispose();
+    renderer.dispose();
+  }
+
+  // Context loss: stop for good, hide the canvas, and give the page its DOM
+  // images back. three's own handler calls preventDefault(), so the browser may
+  // restore the context, but this module never restarts after a loss. The GPU
+  // objects are released now, because calls into a lost context fail.
+  const onContextLost = () => {
+    lost = true;
+    ticker.stop();
+    renderer.domElement.style.display = "none";
+    entries.forEach((e) => e.el.classList.remove("gl-ready"));
+    releaseGPU();
+  };
+  renderer.domElement.addEventListener("webglcontextlost", onContextLost);
+  listeners.push([renderer.domElement, "webglcontextlost", onContextLost]);
+
   const onResize = () => {
+    if (lost) return;
     forceRender = true;
-    ticker.start(); // layout moved: re-measure once (the loop stops again if nothing is near)
+    startLoop(); // layout moved: re-measure once (the loop stops again if nothing is near)
     const w = window.innerWidth;
     const h = window.innerHeight;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, DPR_CAP));
@@ -281,7 +355,7 @@ function start(imgs, canvasParent, getVelocity) {
   };
   window.addEventListener("resize", onResize);
   onResize();
-  ticker.start();
+  startLoop();
 
   return () => {
     alive = false;
@@ -291,15 +365,11 @@ function start(imgs, canvasParent, getVelocity) {
     window.removeEventListener("resize", onResize);
     listeners.forEach(([el, type, fn]) => el.removeEventListener(type, fn));
 
-    entries.forEach((e) => {
-      e.el.classList.remove("gl-ready");
-      scene.remove(e.mesh);
-      e.material.dispose();
-      e.texture?.dispose();
-    });
-    geometry.dispose();
-    renderer.dispose();
-    renderer.forceContextLoss(); // release the GPU context now, not at GC
+    entries.forEach((e) => e.el.classList.remove("gl-ready"));
+    releaseGPU(); // a no-op after a context loss, which already released them
+    // Release the GPU context now, not at GC. After a loss there is nothing to
+    // release, and three would warn that the extension is missing.
+    if (!lost) renderer.forceContextLoss();
     renderer.domElement.remove();
   };
 }

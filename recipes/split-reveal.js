@@ -12,6 +12,33 @@
  * tokens (typical: 0.8 to 1.2s duration, 0.05 to 0.12s stagger).
  * Usage: <h1 data-reveal-lines>Headline text</h1>
  *
+ * Clipped glyphs: each mask clips its line, so descenders, tall ascenders and
+ * italic overhangs can be cut at tight line-height. The module pads every
+ * mask by `pad` em top and bottom, then pulls the masks back with negative
+ * margins: the first mask up by `pad`, each later mask up by `2 * pad`, and the
+ * last mask down by `pad`. The text and the content after the heading do not
+ * move, whether or not the margins collapse. In block flow, collapsed margins
+ * make the heading's own box start `pad` higher and grow by `2 * pad`; add
+ * `display: flow-root` to the heading if that box matters. The glyphs fit from
+ * the first frame. The padding is in em of the heading's own font size: the
+ * masks are direct children of the heading, so em resolves to its size. If
+ * you add a wrapper with a different font-size, the padding shrinks or grows
+ * with it.
+ * Tune `pad` by eye per face (0.15 is a starting value). Check italics, heavy
+ * display faces and lines with descenders at 390px.
+ *
+ * Each line starts below its own height plus the pad, so nothing peeks out of
+ * the taller mask before its turn. `pad: 0` restores the unpadded mask and the
+ * yPercent: 105 start.
+ *
+ * Do not fix clipping by turning the mask off after the reveal. The glyphs
+ * stay cut while the line rises, then pop whole at the end. Pad the mask from
+ * the first frame.
+ *
+ * Italic overhangs at the line ends need the same pair on the inline axis
+ * (paddingInline and marginInline). More line-height also works, if the
+ * design allows it.
+ *
  * Accessibility and reduced motion: the element keeps its text and is visible
  * without JS. SplitText uses aria="auto", so the parent gets the full label
  * and the split pieces are hidden from assistive tech. In reduced-motion mode
@@ -37,7 +64,7 @@ const FULL = "(prefers-reduced-motion: no-preference)";
  */
 export function initLineReveals(
   selector = "[data-reveal-lines]",
-  { duration = 1, stagger = 0.08, ease = "expo.out", start = "top 85%" } = {}
+  { duration = 1, stagger = 0.08, ease = "expo.out", start = "top 85%", pad = 0.15 } = {}
 ) {
   const targets = [...document.querySelectorAll(selector)];
   if (targets.length === 0) return () => {};
@@ -64,9 +91,29 @@ export function initLineReveals(
         aria: "auto",
         autoSplit: true, // re-splits on width change; animation is re-synced below
         onSplit(self) {
+          // Pad each mask through the instance (autoSplit creates new masks on
+          // every re-split, so this runs each time). The margins cancel the pad:
+          // the first mask pulls up by pad, each later one by 2 * pad (its own
+          // pad plus the one above it), and the last pulls down by pad. Every gap
+          // nets to zero, so the margins may collapse or not.
+          const padPx = pad * parseFloat(getComputedStyle(el).fontSize);
+          if (pad > 0) {
+            const last = self.masks.length - 1;
+            self.masks.forEach((m, i) => {
+              m.style.paddingBlock = `${pad}em`;
+              m.style.marginTop = `-${i === 0 ? pad : 2 * pad}em`;
+              m.style.marginBottom = i === last ? `-${pad}em` : "0";
+            });
+          }
+          // Start below the line's own height plus the pad, in one unit (px),
+          // so no part of the line shows inside the padded mask early.
+          const from =
+            pad > 0
+              ? { y: (i, line) => line.offsetHeight + padPx + 2 }
+              : { yPercent: 105 };
           // Returning the tween lets autoSplit revert and rebuild it.
           return gsap.from(self.lines, {
-            yPercent: 105,
+            ...from,
             duration,
             stagger,
             ease,

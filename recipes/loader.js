@@ -21,10 +21,16 @@
  *   - Focus: if focus is inside the intro when it hides (for example on the Skip
  *     button), focus moves to `target` (default: main), so keyboard users are not
  *     left on a hidden element.
+ *   - onBeforeHide(el) runs once, right before the focus hand-off and the hide,
+ *     on every path (done, timeout, skip, error). Use it to lift a page cover
+ *     (see "Before the module loads"). Focus cannot land on an element under
+ *     visibility: hidden, and the call fails silently, so the cover must go
+ *     first. A throwing onBeforeHide is logged and ignored.
  *   - Under reduced motion, minMs is 0: there is no decorative hold. Completion
  *     still waits for the tasks or maxMs. This is the reading of "end as soon as
  *     the first content is ready" used here.
  *   - Return visits (sessionStorage flag set by a previous run) use minMs 0.
+ *     Pass storageKey: null to play the full intro on every load.
  *   - After "Ready" the status is final: late task progress is ignored.
  *   - A throwing onProgress is logged and ignored. It never stops the intro from
  *     hiding, and the final reset (hidden, state, aria-busy) always runs.
@@ -49,8 +55,52 @@
  * is written, and writes the first message on the next frame. That message is
  * skipped if a task has already reported progress.
  *
+ * Before the module loads: when styles or this module arrive through JS (a dev
+ * server that injects CSS from a module, or a slow network), the browser can
+ * paint the raw page before runLoader() runs. Cover the first paint from <head>,
+ * before any module script. Add the few rules the intro needs to look right
+ * before the main CSS arrives:
+ *
+ *   <style>
+ *     html.intro-active #intro[hidden] { display: block !important; }
+ *     html.intro-active body > *:not(#intro) { visibility: hidden; }
+ *   </style>
+ *   <script>
+ *     (function () {
+ *       var root = document.documentElement;
+ *       root.classList.add("intro-active");
+ *       function lift() {
+ *         if (window.__introStarted) return; // the loader owns skip and hide now
+ *         window.__introFallback = true; // tells the module not to run the loader
+ *         root.classList.remove("intro-active"); // lift the cover first, so focus can land
+ *         var el = document.getElementById("intro");
+ *         if (el && el.contains(document.activeElement)) {
+ *           var main = document.querySelector("main") || document.body;
+ *           if (!main.hasAttribute("tabindex") && !main.matches("a[href],button,input,select,textarea,[tabindex]")) {
+ *             main.setAttribute("tabindex", "-1");
+ *           }
+ *           main.focus({ preventScroll: true });
+ *         }
+ *         if (el) el.hidden = true;
+ *       }
+ *       setTimeout(lift, 6000); // a blocked or failed module must not trap anyone
+ *       document.addEventListener("click", function (e) {
+ *         if (e.target.closest && e.target.closest("[data-loader-skip]")) lift();
+ *       });
+ *     })();
+ *   </script>
+ *
+ * Then, in the module: skip runLoader() when window.__introFallback is set, so
+ * a module that arrives late does not bring the cover back. Otherwise set
+ * window.__introStarted = true right before runLoader(). The head script then
+ * leaves the intro alone: its timer and skip handler do nothing once
+ * __introStarted is set, so a late timer cannot hide the intro mid-run. Pass
+ * onBeforeHide: () => document.documentElement.classList.remove("intro-active").
+ * visibility: hidden keeps the page laid out, so measurements are right when
+ * the cover lifts. Without JS there is no class and no cover.
+ *
  * Adapt: minMs (how long the intro may be seen), maxMs (the most a slow network
- * can delay it), storageKey (return visits skip the hold).
+ * can delay it), storageKey (return visits skip the hold; null turns that off).
  *
  * Accessibility: a skip button, a polite status region, aria-busy on the target
  * while loading, focus handed back on hide, and reduced motion in the result.
@@ -99,6 +149,7 @@ export async function imageReady(img) {
 }
 
 function readShortFlag(storageKey) {
+  if (!storageKey) return false;
   try {
     return sessionStorage.getItem(storageKey) === "1";
   } catch {
@@ -107,6 +158,7 @@ function readShortFlag(storageKey) {
 }
 
 function writeShortFlag(storageKey) {
+  if (!storageKey) return;
   try {
     sessionStorage.setItem(storageKey, "1");
   } catch {
@@ -162,6 +214,7 @@ export function runLoader({
   maxMs = 3000,
   onProgress,
   onExit,
+  onBeforeHide,
   statusEl,
   storageKey = "intro-seen",
   target = document.querySelector("main"),
@@ -269,6 +322,12 @@ export function runLoader({
       clearTimeout(cap);
       skipBtn?.removeEventListener("click", onSkip);
       settled = true;
+      // Lift any page cover first, so the focus hand-off below can land.
+      try {
+        onBeforeHide?.(el);
+      } catch (err) {
+        console.warn("[loader] onBeforeHide failed", err);
+      }
       if (el.contains(document.activeElement)) focusTargetOnHide(target);
       el.hidden = true;
       el.dataset.loaderState = "done";

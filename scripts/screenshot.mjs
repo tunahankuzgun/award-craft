@@ -11,9 +11,24 @@
  * live in the skill folder. Alternatively, copy it into the project.
  *
  * Output: <variant>-<pct>.png for scroll stops 0, 25, 50, 75, 100 percent,
- * <variant>-full.png, and report.json (browser, variants, skipped, warnings).
+ * <variant>-full.png, and report.json (browser, variants, skipped, warnings;
+ * each variant also has overflowX and fixedCover).
  * Variants: desktop, mobile, desktop-reduced, mobile-reduced, and (Chromium only)
  * desktop-nowebgl, which launches with WebGL disabled.
+ *
+ * Layout checks: each variant also records two numbers at scroll 0 in report.json
+ * and adds a warning when they are over the limit:
+ *   overflowX   document scrollWidth minus the viewport width, in px. Warns when > 0.
+ *   fixedCover  share (0 to 1) of the first viewport covered by visible
+ *               position:fixed or sticky elements, overlaps counted once. The
+ *               header (the topmost bar touching y<=0 and under 120 px tall),
+ *               pointer-events:none layers, sticky sections covering about 90%
+ *               or more of the viewport, and elements behind content (a
+ *               persistent background canvas; found by sampling
+ *               elementFromPoint) are ignored. Banners, bars, dialogs and
+ *               full-screen walls on top count. Warns when > 0.15, which
+ *               catches consent banners and floating bars that eat the first
+ *               screen.
  *
  * Caveat: full-page shots can mislead on pinned or smooth-scroll sites. Pinned
  * sections may repeat or stack, and scroll-triggered reveals may not have run.
@@ -112,6 +127,66 @@ if (!ENGINES.includes(browserName)) {
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+const FIXED_COVER_LIMIT = 0.15;
+
+// Runs in the page. overflowX: document scrollWidth minus the viewport width.
+// fixedCover: share of the viewport covered by visible position:fixed/sticky
+// elements, as a union of their rectangles (overlaps count once). Ignored: the
+// topmost bar touching y<=0 that is under 120 px tall (the header), elements with
+// pointer-events:none, elements covering about 90% or more of the viewport, and
+// elements behind content (not the topmost hit at most of 9 sampled points).
+function measureLayout() {
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  const overflowX = Math.max(
+    0,
+    Math.round(Math.max(document.documentElement.scrollWidth, document.body?.scrollWidth ?? 0) - vw),
+  );
+  const found = [];
+  for (const el of document.querySelectorAll("body *")) {
+    const cs = getComputedStyle(el);
+    if (cs.position !== "fixed" && cs.position !== "sticky") continue;
+    if (cs.display === "none" || cs.visibility === "hidden" || Number(cs.opacity) === 0) continue;
+    if (cs.pointerEvents === "none") continue;
+    const r = el.getBoundingClientRect();
+    const left = Math.max(0, r.left);
+    const top = Math.max(0, r.top);
+    const right = Math.min(vw, r.right);
+    const bottom = Math.min(vh, r.bottom);
+    if (right <= left || bottom <= top) continue;
+    // A sticky full-height section is page content, not an overlay. A fixed
+    // full-screen layer still counts if it is on top (consent wall, modal); a
+    // fixed background layer is skipped by the behind-content test below.
+    if (cs.position === "sticky" && (right - left) * (bottom - top) >= 0.9 * vw * vh) continue;
+    // Behind content: the element is not the topmost hit at most of 9 sampled points.
+    let hits = 0;
+    for (const fx of [0.1, 0.5, 0.9]) {
+      for (const fy of [0.1, 0.5, 0.9]) {
+        const hit = document.elementFromPoint(left + (right - left) * fx, top + (bottom - top) * fy);
+        if (hit && (hit === el || el.contains(hit))) hits++;
+      }
+    }
+    if (hits < 5) continue;
+    found.push({ rawTop: r.top, height: r.height, left, top, right, bottom });
+  }
+  const bars = found.filter((f) => f.rawTop <= 0 && f.height < 120).sort((a, b) => a.rawTop - b.rawTop);
+  const header = bars[0];
+  const rects = found.filter((f) => f !== header);
+  // Union area on a coarse grid (8 px cells) so overlapping elements count once.
+  const cell = 8;
+  const cols = Math.ceil(vw / cell);
+  const rows = Math.ceil(vh / cell);
+  const grid = new Uint8Array(cols * rows);
+  for (const f of rects) {
+    for (let y = Math.floor(f.top / cell); y < Math.ceil(f.bottom / cell); y++) {
+      for (let x = Math.floor(f.left / cell); x < Math.ceil(f.right / cell); x++) grid[y * cols + x] = 1;
+    }
+  }
+  let covered = 0;
+  for (let i = 0; i < grid.length; i++) covered += grid[i];
+  return { overflowX, fixedCover: Math.round((covered / grid.length) * 1000) / 1000 };
+}
+
 async function captureVariant(browser, variant, warnings) {
   const result = { files: [], consoleErrors: [], consoleWarnings: [], pageErrors: [], webgl2Available: null };
   const contextOptions = { viewport: variant.viewport, ...variant.context };
@@ -137,6 +212,21 @@ async function captureVariant(browser, variant, warnings) {
     );
     if (variant.webglOff && result.webgl2Available === true) {
       const msg = `${variant.name}: WebGL2 is still available with --disable-webgl; the WebGL-off check did not take effect.`;
+      warnings.push(msg);
+      console.warn(`WARNING: ${msg}`);
+    }
+
+    // Layout measurements at scroll 0, before any scrolling.
+    const layout = await page.evaluate(measureLayout);
+    result.overflowX = layout.overflowX;
+    result.fixedCover = layout.fixedCover;
+    if (layout.overflowX > 0) {
+      const msg = `${variant.name}: horizontal overflow of ${layout.overflowX}px (scrollWidth exceeds the viewport).`;
+      warnings.push(msg);
+      console.warn(`WARNING: ${msg}`);
+    }
+    if (layout.fixedCover > FIXED_COVER_LIMIT) {
+      const msg = `${variant.name}: fixed/sticky elements cover ${(layout.fixedCover * 100).toFixed(0)}% of the first viewport (limit ${FIXED_COVER_LIMIT * 100}%).`;
       warnings.push(msg);
       console.warn(`WARNING: ${msg}`);
     }
@@ -232,7 +322,8 @@ for (const [name, v] of Object.entries(report.variants)) {
   console.log(
     `${name.padEnd(17)} files=${v.files.length} consoleErrors=${v.consoleErrors.length} ` +
       `consoleWarnings=${v.consoleWarnings.length} ` +
-      `pageErrors=${v.pageErrors.length} webgl2=${v.webgl2Available} ${status}`,
+      `pageErrors=${v.pageErrors.length} webgl2=${v.webgl2Available} ` +
+      `overflowX=${v.overflowX ?? "n/a"} fixedCover=${v.fixedCover ?? "n/a"} ${status}`,
   );
 }
 for (const w of report.warnings) console.log(`WARNING: ${w}`);

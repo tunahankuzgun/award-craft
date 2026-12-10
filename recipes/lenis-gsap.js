@@ -18,6 +18,13 @@
  * reader scrolling are unaffected. The module reacts when the visitor changes
  * the setting at runtime.
  *
+ * Routers: with a client-side router, call resetScroll() after each push
+ * navigation that has no hash, once the new page is in the DOM. Smooth scroll
+ * can otherwise keep the old position. Leave back and forward to the browser,
+ * which restores the saved position: set a flag in a popstate listener and skip
+ * the reset while it is set. Hash links scroll to their target, not the top.
+ * See references/frameworks.md.
+ *
  * Dependencies: gsap, lenis, ./motion-preference.js
  * Install: npm i gsap lenis
  */
@@ -93,4 +100,13 @@ export function initSmoothScroll(options = {}) {
 /** Current scroll velocity from Lenis, or 0 when native scrolling is in use. */
 export function getScrollVelocity() {
   return current ? current.instance.velocity : 0;
+}
+
+/**
+ * Jumps to the top at once, with or without Lenis. Use it on push navigation
+ * in a client-side router. `force` scrolls even while Lenis is stopped.
+ */
+export function resetScroll() {
+  if (current) current.instance.scrollTo(0, { immediate: true, force: true });
+  window.scrollTo(0, 0);
 }

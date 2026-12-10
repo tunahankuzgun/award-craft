@@ -44,7 +44,7 @@ Test: a designer could build the whole site from this. The waterline, the ticks,
 | Motif | Represents | Appears in |
 |---|---|---|
 | Waterline: a 1px horizontal rule across the full width | The crossing, and the boundary between two shores | Hero, between every chapter, footer; vertical on phones |
-| Lantern: a small amber dot that sits on the waterline | The one light on the water, and the visitor's place in the night | Live intro, signature moment, selected timetable row, footer |
+| Lantern: a small amber dot that sits on the waterline | The one light on the water, and the visitor's place in the night | Live intro, the Lantern Crossing moment, selected timetable row, footer |
 | Tick: a short vertical mark on the waterline, with its time in mono beneath | Time passing, and each departure as a logged event | Timetable rows and the fares list |
 
 Every section sits on the waterline. The lantern appears only where the visitor is, or where a boat is, so the amber always means one of those two things.
@@ -54,13 +54,18 @@ Every section sits on the waterline. The lantern appears only where the visitor 
 | Beat | Job | Content | Motion/3D/sound | Pace |
 |---|---|---|---|---|
 | First impression | Set the water and the line | Headline "The last boat leaves at 23:40.", one line of copy, the lantern at the Slip end | Live intro: the waterline draws left to right in 0.9s and the lantern lights. No 3D. No sound. | Slow |
-| First interaction | Scroll carries the lantern across | Tonight's first crossing and what the ride is like | Signature moment (below) | Slow |
+| First interaction | Scroll carries the lantern across | Tonight's first crossing and what the ride is like | The Lantern Crossing moment (below) | Slow |
 | Main reveal | Show all six crossings clearly | Timetable rows: time, boat, seats left, status | Rows stagger 80ms apart. No 3D. | Quick |
 | Proof | Show that the crew is real | Three copy items, each under 25 words: two crew quotes (`[TODO: client quote 1]`, `[TODO: client quote 2]`) and one fleet line, "Three boats: Wren, Heron and Tern. Seat counts: `[TODO: client]`." The four crew photos are illustration, with alt text. | Photos reveal once. Nothing moves after that. | Still |
 | Invitation | Make booking easy | Date, crossing, seat count, name, contact | Micro motion on the selected row only | Rest |
 | Exit (footer) | Leave the next crossing visible | One line: "Next crossing 23:40 from the Slip." One contact route: "Call `[TODO: client phone]`", as a `tel:` link. One link: "Reserve a seat." | Lantern rests at the Far Shore | Still |
 
-**Signature moment**
+**Where the distinction lives**
+
+- **Shape:** Moment, on top of a system. The system is the crossing log: every section sits on the waterline, and every list is a row of ticks with times. The moment is the Lantern Crossing.
+- **Reason:** The two visitor groups pull in opposite directions. Late workers come back every week to check one time, so for them the log system is the distinction, and nothing should stand between them and the timetable. First-time riders come once, to be shown the night boat, and the moment is for them. So the moment stays cheap and stays out of the regulars' way. It uses native scroll only, it is never a gate, and the header's Timetable link jumps past it.
+
+**Moment**
 
 - **What:** The Lantern Crossing. During the first interaction, the visitor scrolls, and the lantern moves along the waterline from the Slip on the left to the Far Shore on the right. It stops at each of the night's six departures, and the ticks appear with their times. Scroll is the only input.
 - **Why it fits the concept:** The concept is one night's log. The lantern is the single lit thing, and the stops are the log's rows drawn as a line. Nothing else on the site travels this far.
@@ -126,7 +131,7 @@ Use `--space-1` through `--space-10`, from `recipes/tokens.css`. They are fluid.
 | intro-settle | `--dur-scene` | 0.9s (the starter value is 1400ms) | `--ease-out-expo` | Waterline draw and lantern light in the live intro |
 | reveal-slow | `--dur-reveal` | 1.0s, once | `--ease-out-expo` | Crew photos |
 | micro | `--dur-micro` | 0.2s | `--ease-out-quart` | Hover and focus on buttons and the selected row |
-| lantern-travel | none (scroll-driven) | Scrubbed, damped at lambda 6 | Linear, with damping | Signature moment |
+| lantern-travel | none (scroll-driven) | Scrubbed, damped at lambda 6 | Linear, with damping | The Lantern Crossing moment |
 | stagger | `--stagger` | 80ms between rows, each row 1.0s (`--dur-reveal`) | `--ease-out-expo` | Timetable rows |
 
 `lantern-travel` has no token, because it is driven by scroll position rather than time. Its damping constant lives in the code. Named moments map onto the canonical tokens. A project that needs a new timing adds a token in `recipes/tokens.css` rather than a one-off value in code.
@@ -141,7 +146,7 @@ Use `--space-1` through `--space-10`, from `recipes/tokens.css`. They are fluid.
 
 | Feature | Reduced motion | No WebGL | Touch / mobile | Keyboard |
 |---|---|---|---|---|
-| Signature moment | The lantern rests at the Far Shore. The six stops show as a static list with the same times. No travel. | Not applicable. The moment is SVG and uses no WebGL. | The waterline turns vertical. The lantern moves with scroll. No drag. | Scroll-driven and decorative. The static stop list is ordinary text, reachable in tab order. |
+| Moment: the Lantern Crossing | The lantern rests at the Far Shore. The six stops show as a static list with the same times. No travel. | Not applicable. The moment is SVG and uses no WebGL. | The waterline turns vertical. The lantern moves with scroll. No drag. | Scroll-driven and decorative. The static stop list is ordinary text, reachable in tab order. |
 | Loader | No minimum hold. The intro ends when its tasks finish or at `maxMs`, whichever comes first. It shows its final frame with no fade, and `onExit` is skipped. The setting is read through `recipes/motion-preference.js`. | Not applicable. The loader uses no WebGL. | Waits for fonts and the first photo only, the same as desktop. | A skip control (`data-loader-skip`) is visible from the first frame. It ends the intro at once at any point until the intro hides: while tasks load, during the minimum hold, and during the exit, which is cut short. If focus was inside the intro, it moves to `main` before the intro hides. |
 | Transitions | Not applicable, since the site is one page. Chapter dividers are static. | Not applicable. | Same as desktop. | Focus stays where the visitor left it. No route changes. |
 | Menu | The header hides without a slide. | Not applicable. | Four links in one row, with 44px tap targets. No hamburger. | All four links are in tab order. `scroll-padding-top` keeps a focused link from hiding behind the sticky header. |

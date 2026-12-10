@@ -9,6 +9,12 @@ Type carries most of the tone of a site before any motion starts. Choose it from
 - A third family is acceptable for one job: a monospace face for labels, metadata, timestamps, and numbers. Keep it out of headings and body text.
 - Check the license. Commercial faces need a license the site owner holds. Free options with good licenses are available from open font libraries such as Google Fonts and Fontshare.
 - Test the face at the sizes you'll use: a headline at 120px, body text at 16px, and a small label at 12 to 14px. A face that looks striking large can fail as body text.
+- Font choices described in words rarely land. When there is more than one good answer, render the candidates side by side with real text and let the owner pick. See `scripts/compare.mjs`.
+
+## Brand wordmarks
+
+- An existing wordmark typeface is a brand asset, not a styling choice. Keep it unless the owner decides to change it after seeing it side by side with the alternatives. Always include the current face in that comparison. See `references/existing-sites.md`.
+- A wider or heavier face can overflow at 390px. Check the wordmark and the main headings there before choosing.
 
 ## Scale and hierarchy
 
@@ -30,7 +36,7 @@ h1 { font-size: clamp(2.75rem, 1.2rem + 6vw, 9rem); }
 | Display, large sizes | -0.02em to -0.05em | Tighten as size grows. Check for letters that collide. |
 | Headings, mid sizes | -0.01em to 0 | Loosen if the heading is set in all caps. |
 | Body | 0 | Don't track body text. |
-| Small uppercase or mono labels | +0.04em to +0.1em | Short labels only. |
+| Small uppercase or mono labels | +0.04em to +0.1em | Short labels only, a few words. Set titles and captions in the text face, so they wrap instead of truncating in narrow columns. |
 
 These are starting points. Adjust by eye at the sizes the site actually uses.
 
@@ -48,6 +54,13 @@ Large type can be the main visual. When it is, decide:
 - Use `text-wrap: balance` on headings. It evens out line lengths in short, multi-line text. It is widely available, but it is limited to a few lines, so use it for headings, not paragraphs.
 - Don't apply `text-wrap: balance` to text split by SplitText. Splitting into words or characters breaks the line wrapping it computed. See `recipes/split-reveal.js`.
 - Use `text-wrap: pretty` as an enhancement to avoid one-word last lines in paragraphs. It is not supported in Firefox, so the page must read well without it.
+- Size headings for 390px on purpose. A `clamp()` minimum that looks fine on desktop can still break a two-word heading into one word per line on a phone. Lower the minimum until the longest heading wraps cleanly.
+
+## Masked reveals and clipped glyphs
+
+- A mask clips everything outside its box. At tight display line-height it can cut descenders, tall ascenders, accents, and italic overhangs.
+- Pad the mask and cancel the padding with a matching negative margin, so the layout does not move. Size the padding in `em` of the text's own font size. If the mask sits in an element with a smaller font size, the padding shrinks and the clip comes back. `recipes/split-reveal.js` shows the snippet.
+- Check italics, heavy display faces, and lines with descenders at 390px, where line-height and wrapping change.
 
 ## Loading fonts without layout jumps
 
