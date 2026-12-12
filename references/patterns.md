@@ -97,7 +97,7 @@ When the concept has two versions of the site (CV and story, day and night, data
 - One click on either control switches the whole page to that mode, fully. No half state after a click. The split view is the starting state, not a mode.
 - Both controls are real buttons with `aria-pressed`. A control that looks like a mode button never scrolls instead.
 - Show each control once per screen. If the hero has the pair, hide the header pair while the hero is on screen.
-- The mode changes content, not only colour. In the plain mode, the first screen holds the name, role and an index of the content, each item linked to its section.
+- The mode changes content, not only color. In the plain mode, the first screen holds the name, role and an index of the content, each item linked to its section.
 - The mode survives in the URL (`?mode=plain`), and opening that URL suppresses intro animations that would show the other mode.
 - Every counter and score that measures mode use counts by the mode the visitor chose. Count by visual position only after the visitor has dragged the control themselves.
 

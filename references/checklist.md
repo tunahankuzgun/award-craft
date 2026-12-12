@@ -54,9 +54,9 @@ Use this before calling a site done. Mark each item as passed, failed with a rea
 - [ ] Palette, type, spacing, and motion values live as tokens in `recipes/tokens.css` or an equivalent single source.
 - [ ] The accent keeps its one meaning. Active navigation, selected filters, and the current section use a different treatment, such as an underline, weight, or ink level. See `references/color.md`.
 - [ ] Masked text reveals don't clip descenders, ascenders, or italic overhangs, during the reveal or after it. See `references/typography.md`.
-- [ ] No text overlaps the subject image at 1280x720, 1366x768, 1440x900, 1920x1080 and one ultrawide short size (about 2000x815). `scripts/overlap.mjs` reports 0.
+- [ ] `scripts/overlap.mjs` reports 0 overlaps, with every image-and-copy section checked, at 1280x720, 1366x768, 1440x900, 1920x1080 and one ultrawide short size (about 2000x815). See "Overlap check" in `references/critique.md`. Not applicable when no section places copy on or beside a subject image.
 - [ ] Body text is 16px or larger at every tested size after any scaling.
-- [ ] A fixed header stays readable on every section's ground colour, and never covers a headline.
+- [ ] A fixed header stays readable on every section's ground color, and never covers a headline.
 
 ## Motion and scroll
 
@@ -72,8 +72,8 @@ Use this before calling a site done. Mark each item as passed, failed with a rea
 - [ ] No CSS transition runs on a property that a JS tween also drives on the same element.
 - [ ] Locking scroll for a menu or dialog doesn't shift the layout behind it (`scrollbar-gutter: stable`, `recipes/scroll-lock.js`).
 - [ ] Every held state (asleep, pressed, selected, finished) looks right as a still.
-- [ ] No image, mask or clip edge moves horizontally during vertical scroll.
-- [ ] One-shot scene animations reverse on scroll back and replay on re-entry.
+- [ ] No clip edge, wipe, cut line or mask edge moves sideways across an image during vertical scroll. Whole panels in a pinned horizontal section may move.
+- [ ] Scene animations that close or cover something (a door, a lid, a clapper) reverse on scroll back and replay on re-entry. Simple reveals still play once.
 
 ## Modes
 

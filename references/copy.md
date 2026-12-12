@@ -86,9 +86,9 @@ Each of these passed a quick read and failed a review:
 - **The person is missing.** The subject is a club, a price or a form, not the person who did the work. On a portfolio, every story line names what the person did.
 - **Ramp sentences.** "The data taught me one thing clearly." Cut them and state the thing.
 - **Fortune-cookie closers.** "One pause can change a whole line." Replace with what they made or did.
-- **Calques.** Phrases translated word for word from the writer's language ("a moment from Turkey"). Name the real thing.
-- **Missing context for a foreign reader.** "Lira vs dollar" means nothing until the reader knows the videos are finance videos for a Turkish audience.
-- **Facts that drift.** "30K+ viewers" when the source says views. Check every number against the brief.
+- **Calques.** Phrases translated word for word from the writer's language, such as "take a decision" or "do a survey" in English. Name the real thing: "decide" or "run a survey".
+- **Missing context for a foreign reader.** A local reference the reader can't decode, such as a price in a local currency or a local institution's name with no line to explain it. Add the one line of context the reader needs.
+- **Facts that drift.** "10K+ viewers" when the source says views. Check every number against the brief.
 
 ## Claims about the site itself
 
@@ -96,7 +96,7 @@ Privacy, storage and counting lines must match the code. If the page writes to `
 
 ## Copy audit
 
-Before delivery, run a copy council separate from the design critique. Use hook, copywriting, copy-editing and humanizing skills where available. Audit every string: title tag, meta description, nav labels, button labels, aria labels, script-written strings and headlines. Record each finding as location, current text, problem, severity and rewrite.
+Before delivery, run a copy audit: a copy-only review, separate from the design critique. Give it to a fresh subagent that did not write the copy, or to the user if the user wrote it. Audit every string: title tag, meta description, nav labels, button labels, aria labels, script-written strings and headlines. Record each finding as location, current text, problem, severity and rewrite.
 
 ## Words to avoid
 

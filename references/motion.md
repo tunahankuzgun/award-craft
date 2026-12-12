@@ -216,9 +216,11 @@ The visitor override is not a media query, so `matchMedia` alone misses it. Also
 
 ## Scroll must not move the picture sideways
 
-Visitors read any horizontal movement of an image, a clip edge or a mask during vertical scroll as the page breaking ("the filter slides left and right"). This includes a cut line or clip-path driven by scroll progress inside a pinned section.
+Visitors read a clip edge, wipe, cut line or mask edge that moves sideways with scroll as the page breaking ("the filter slides left and right"). Scroll position must never drive such an edge sideways across an image.
 
 - Scroll may drive vertical travel, opacity, scale, and text rolling inside a pinned stage.
+- Moving whole panels sideways in a pinned horizontal section (`recipes/horizontal-pin.js`) is allowed. The panels move as units. No clip edge slides across an image.
+- An image that opens evenly from the center or from a vertical slit (`.reveal-clip` in `recipes/scroll-reveals.css`) is allowed. No single edge travels across the picture. A one-sided horizontal wipe is not.
 - A horizontal reveal (cut line, wipe, clip edge) is driven by the visitor's drag, a key, a button, or a one-time play on entry. Never by scroll position.
 - A one-time play on entry stops when the visitor has interacted or has chosen a mode, and never plays when the page opens in a non-default mode (for example from a `?mode=` URL).
 - Scene animations that "close" something (a clapper, a door, a lid) reverse when the visitor scrolls back up past the scene, and play again on re-entry. A one-shot that stays closed reads as stuck.

@@ -21,9 +21,45 @@ Judge the page by looking at it, not by reading the code. Visual problems hide i
 6. Fix the top three problems. Keep each fix small and specific.
 7. Repeat.
 
-After fixing a round, send the screenshots and the list of fixes to a reviewer who did not build the page. Ask for a score per discipline, the top eight problems ranked by impact, and what still looks generated. Do not mark a round done on your own review alone.
+After fixing a round, send the screenshots, the URL and the list of fixes to an outside reviewer (see "Outside reviewer" below). Do not mark a round done on your own review alone.
 
 Do at least two rounds. Stop when no category scores below 7 and the last round's fixes were small, such as timing, spacing, or copy. If the last round still needed large changes, run another round.
+
+## Overlap check
+
+`scripts/overlap.mjs` checks that copy does not sit on the subject of an image. Run it from the project root, with the same Playwright install as the screenshot step:
+
+```
+node <skill-dir>/scripts/overlap.mjs <url> [--sizes=1280x720,1366x768,1440x900,1920x1080,2000x815] [--wait=4500]
+```
+
+Each section with a subject image must carry this markup:
+
+- `data-obj="x0,y0,x1,y1"` on the section: the subject's box, in percent of the image frame (left, top, right, bottom; 0 to 100).
+- A `.frame` or `[data-frame]` element inside the section: the image frame.
+- A `.copy` or `[data-copy]` element inside the section: the text block.
+
+Sections without `data-obj` are not checked. The script prints how many sections it checked at each size. Exit codes:
+
+- 0: every section was checked, and none overlaps.
+- 1: at least one overlap. Skipped sections are listed too.
+- 2: the check is incomplete. No `[data-obj]` sections were found, or one or more were skipped: the `.frame` or `.copy` element is missing, `data-obj` is not four numbers with 0 <= x0 < x1 <= 100 and 0 <= y0 < y1 <= 100, or the frame or copy is not rendered at that size. The skipped sections are printed.
+- 3: setup error. Playwright is missing, the browser failed to launch, the arguments are bad, or the page failed to load. Anything found before the error is still printed.
+
+Only exit 0 counts as a pass. If no section places copy over or beside a subject image, skip the check and write "overlap check: not applicable" in the critique log.
+
+Limits. The check measures one still frame per section, 600 ms after it scrolls into view, so confirm with the screenshots:
+
+- A frame that is scaled or rotated with CSS transforms maps the subject box only approximately.
+- With `object-fit: cover`, the image is cropped differently at each size. Set `data-obj` in percent of the visible frame, and check it at the extreme sizes.
+- A reveal that takes longer than 600 ms may be measured mid-animation.
+- A pinned section is measured at one scroll position only.
+
+## Outside reviewer
+
+The reviewer is a fresh subagent that did not build the page. Give it only the screenshot paths, the URL, and the list of fixes from this round. Do not give it the brief, the code, or your own scores. Ask for a score per discipline (Design, Usability, Creativity, Content), the top eight problems ranked by impact, and what still looks generated.
+
+If subagents are not available, ask the user to review the screenshots and the fix list instead. Never send screenshots or the site to an outside service without the user's permission.
 
 ## Scale the check to the change
 
@@ -48,8 +84,7 @@ Approximate figures, which may have changed: the Awwwards Honorable Mention star
 
 ### Score caps
 
-- Any headline over two lines at a tested width: Design max 7.
-- Scrolling changes nothing on screen after the first screen: Creativity max 7.
+- At desktop widths (1280px and wider), any headline over two lines: Design max 7.
 - Every screen shares one composition: Creativity max 7.
 - A live readout (score, counter, progress) gives a wrong result in any mode: Usability max 6 until fixed.
 - Body text under 16px after any scaling: Usability max 7.

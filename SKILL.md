@@ -154,7 +154,7 @@ On Windows PowerShell, use `npm.cmd` and `npx.cmd` if script execution is blocke
 
 `<skill-dir>` is this skill's folder. Run from the project root so Playwright resolves from the project, or copy the script into the project. Look at every image. Score the page, fix the top three problems, and repeat. Do at least two rounds, and log each one in DESIGN.md section 12. The method and rubric are in `references/critique.md`. For a small change, run only the check that shows it, as described under Scale the check to the change in that file.
 
-In each round, also run `node <skill-dir>/scripts/overlap.mjs <url>` for copy and subject collisions, then send the result to an outside reviewer (`references/critique.md`). Before delivery, run the copy audit in `references/copy.md`.
+In each round, also run `node <skill-dir>/scripts/overlap.mjs <url>` to check copy against subject images. Every image-and-copy section must carry the markup the script reads: `data-obj`, a frame, and a copy block (see "Overlap check" in `references/critique.md`). Skip it when no section places copy on or beside a subject image. Then send the screenshots, the URL and the fix list to a fresh outside reviewer (`references/critique.md`, "Outside reviewer"). Before delivery, run the copy audit in `references/copy.md`.
 
 ### 11. Verify
 
@@ -183,7 +183,7 @@ These apply to every site built with this skill, unless the user explicitly over
 - **Non-WebGL fallback.** If a 3D scene can't run, the same content and story still reach the visitor, through images, video, or simpler motion. Show a clear message, not a blank screen.
 - **No flashing.** No content flashes more than three times per second (WCAG 2.3.1).
 - **Auto-moving content.** Any auto-moving content that lasts more than 5 seconds has a pause, stop, or hide control (WCAG 2.2.2).
-- **Scroll never moves the picture sideways.** A horizontal reveal is driven by the visitor, never by scroll position. See `references/motion.md`.
+- **Scroll never moves the picture sideways.** Scroll position never drives a clip edge, wipe, cut line or mask edge sideways across an image. Moving whole panels in a pinned horizontal section is allowed. See `references/motion.md`.
 - **Performance.** Keep the first load small. Defer heavy scenes. Pause off-screen animation and rendering. Cap pixel density. Compress models and textures. Check image and video weights before building, and never serve full-size originals. Target 60fps on a mid-range phone.
 - **Contrast, size, and targets.** Body text meets WCAG AA contrast: 4.5:1 for normal text, 3:1 for large text. Body text is 16px or larger. Small labels and captions may be smaller when contrast is met and the reason is written down. Targets are at least 24 by 24 CSS px (WCAG 2.5.8). Aim for 44 by 44 (WCAG 2.5.5).
 - **Focus.** Focus is not hidden behind sticky headers or overlays (WCAG 2.4.11). Aim for the enhanced focus appearance (WCAG 2.4.13, AAA).
@@ -207,7 +207,7 @@ These apply to every site built with this skill, unless the user explicitly over
 - Loaders and first impressions: `references/loaders.md`
 - Two-mode sites (A/B, CV and story, day and night): `references/patterns.md` (Mode switches)
 - Image states that must align: `references/illustration.md` (Aligned image sets)
-- Copy and subject collision check: `node <skill-dir>/scripts/overlap.mjs <url>`
+- Copy and subject collision check: `node <skill-dir>/scripts/overlap.mjs <url>` (markup in `references/critique.md`, "Overlap check")
 - Final check before delivery: `references/checklist.md`
 - Redesigning a site that already exists: `references/existing-sites.md`
 - Hover, click, press-and-hold, secondary click, tap, and long-press on interactive objects, things visitors add, and controls that change a form: `references/interaction.md`
