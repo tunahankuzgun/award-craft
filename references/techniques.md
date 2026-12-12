@@ -31,7 +31,7 @@ Costs are rough guides for planning. Measure on a mid-range phone.
 - **Cost:** Low to medium. Clip-path animation repaints, so keep few on screen at once.
 - **Reduced motion:** Show the image in its final frame.
 - **Touch/mobile:** Same. Trigger on section entry.
-- **Avoid when:** Many images in a grid. The effect becomes noise.
+- **Avoid when:** Many images in a grid. The effect becomes noise. Never drive a one-sided horizontal wipe from scroll; open evenly from the center, or vertically (`references/motion.md`, "Scroll must not move the picture sideways").
 - **Recipe:** `recipes/scroll-reveals.css`
 
 ## Scroll-driven CSS reveals
@@ -263,9 +263,9 @@ Give the first screen one entrance moment, such as every visible image going fro
 
 - **Job:** Give one image, usually a portrait or a product, a physical presence: it tilts toward the pointer and catches light.
 - **Fits concepts like:** personal, tactile, print, collectible.
-- **Cost:** Low. Map the pointer to a tilt of about 8° or less, damp it, and move a soft highlight with the pointer. Optional: grayscale to colour on hover. Run the loop only while the pointer is over the card or still settling.
-- **Reduced motion:** No tilt and no moving sheen. The colour change may stay as a short fade.
-- **Touch/mobile:** No tilt. Show the image flat, in colour if the colour change carries meaning.
+- **Cost:** Low. Map the pointer to a tilt of about 8° or less, damp it, and move a soft highlight with the pointer. Optional: grayscale to color on hover. Run the loop only while the pointer is over the card or still settling.
+- **Reduced motion:** No tilt and no moving sheen. The color change may stay as a short fade.
+- **Touch/mobile:** No tilt. Show the image flat, in color if the color change carries meaning.
 - **Avoid when:** The card holds text that must be read while it moves, or there are many of them on one screen.
 - **Recipe:** None. `recipes/damp.js` for the smoothing, gated by `recipes/motion-preference.js`.
 

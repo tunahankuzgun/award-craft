@@ -36,6 +36,8 @@ Use this before calling a site done. Mark each item as passed, failed with a rea
 - [ ] Claims about the world have a source, or are listed in the hand-over as unchecked.
 - [ ] Invitations welcome everyone. They don't list who is welcome.
 - [ ] Copy you wrote is confirmed by the owner, or still marked `[DRAFT: confirm voice]` and listed in the hand-over.
+- [ ] The copy audit in `references/copy.md` ran, and every high-severity finding is fixed.
+- [ ] Every claim the page makes about itself (storage, privacy, counting) matches the code.
 
 ## Critique
 
@@ -52,6 +54,9 @@ Use this before calling a site done. Mark each item as passed, failed with a rea
 - [ ] Palette, type, spacing, and motion values live as tokens in `recipes/tokens.css` or an equivalent single source.
 - [ ] The accent keeps its one meaning. Active navigation, selected filters, and the current section use a different treatment, such as an underline, weight, or ink level. See `references/color.md`.
 - [ ] Masked text reveals don't clip descenders, ascenders, or italic overhangs, during the reveal or after it. See `references/typography.md`.
+- [ ] `scripts/overlap.mjs` reports 0 overlaps, with every image-and-copy section checked, at 1280x720, 1366x768, 1440x900, 1920x1080 and one ultrawide short size (about 2000x815). See "Overlap check" in `references/critique.md`. Not applicable when no section places copy on or beside a subject image.
+- [ ] Body text is 16px or larger at every tested size after any scaling.
+- [ ] A fixed header stays readable on every section's ground color, and never covers a headline.
 
 ## Motion and scroll
 
@@ -67,6 +72,14 @@ Use this before calling a site done. Mark each item as passed, failed with a rea
 - [ ] No CSS transition runs on a property that a JS tween also drives on the same element.
 - [ ] Locking scroll for a menu or dialog doesn't shift the layout behind it (`scrollbar-gutter: stable`, `recipes/scroll-lock.js`).
 - [ ] Every held state (asleep, pressed, selected, finished) looks right as a still.
+- [ ] No clip edge, wipe, cut line or mask edge moves sideways across an image during vertical scroll. Whole panels in a pinned horizontal section may move.
+- [ ] Scene animations that close or cover something (a door, a lid, a clapper) reverse on scroll back and replay on re-entry. Simple reveals still play once.
+
+## Modes
+
+- [ ] Each mode control switches the whole page in one click, both ways.
+- [ ] The mode survives in the URL, and opening that URL shows no frames of the other mode.
+- [ ] Scores and counters count by the chosen mode.
 
 ## Transitions and navigation
 

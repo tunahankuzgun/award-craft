@@ -90,6 +90,21 @@ Test: remove any element on the first screen. If nothing is lost, remove it for 
 - A footer that works as a finale.
 - A meta and Open Graph image made from the same concept.
 
+## Mode switches
+
+When the concept has two versions of the site (CV and story, day and night, data and feeling):
+
+- One click on either control switches the whole page to that mode, fully. No half state after a click. The split view is the starting state, not a mode.
+- Both controls are real buttons with `aria-pressed`. A control that looks like a mode button never scrolls instead.
+- Show each control once per screen. If the hero has the pair, hide the header pair while the hero is on screen.
+- The mode changes content, not only color. In the plain mode, the first screen holds the name, role and an index of the content, each item linked to its section.
+- The mode survives in the URL (`?mode=plain`), and opening that URL suppresses intro animations that would show the other mode.
+- Every counter and score that measures mode use counts by the mode the visitor chose. Count by visual position only after the visitor has dragged the control themselves.
+
+## First screen for a person
+
+On a portfolio or personal site, the person's name is visible at statement size or larger on the first screen in every mode. A joke headline can stay if the name sits right under it.
+
 ## Where the distinction lives
 
 `SKILL.md` step 4 asks for one shape: a moment, a system, or a sequence. Award sites often show the moment shape, because it photographs well. That doesn't make it the right shape for every brief.
