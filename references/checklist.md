@@ -101,6 +101,7 @@ Use this before calling a site done. Mark each item as passed, failed with a rea
 - [ ] The page works with WebGL turned off, with the same content and story beats.
 - [ ] WebGL2 is checked before a scene starts. No WebGL1 fallback is planned.
 - [ ] Frame rate is acceptable on a mid-range phone, with the budget written down.
+- [ ] `scripts/frame-metrics.mjs` shows 0 draw calls at rest (or a loop that is meant to move and pauses off-screen) and a canvas pixel ratio of 2 or less, including at 390x844@3. See "Measuring a 3D scene" in `references/critique.md`.
 - [ ] Pixel density is capped at 2. Off-screen WebGL images are not drawn (`dom-gl-sync.js`), and any other canvas pauses itself when it is off-screen.
 - [ ] One renderer per page. Geometries, materials, and textures are disposed when removed.
 - [ ] Models and textures are compressed (Draco or Meshopt, KTX2).

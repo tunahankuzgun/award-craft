@@ -129,6 +129,7 @@ Run this after the design scores:
 - **Semantics.** Landmarks, one `h1`, logical heading order, real links and real buttons.
 - **Console and page errors.** In `report.json`, each variant under `variants` has `consoleErrors` (console errors), `consoleWarnings` (console warnings), and `pageErrors` (uncaught page exceptions). Resolve every entry in each. The top-level `warnings` array holds notices from the run, so read it too. The top-level `skipped` array lists variants that did not run, such as the WebGL-off capture on Firefox or WebKit, with the reason.
 - **Performance.** Frame rate on a mid-range phone, first-load weight, and the pixel density cap.
+- **Canvas rest and pixel ratio.** On a page with a WebGL scene, `frame-metrics.mjs` reports 0 draw calls at rest (or the loop is meant to move and pauses off-screen), and a canvas pixel ratio of 2 or less at 390x844@3. See "Measuring a 3D scene".
 - **Accessibility.** Contrast, focus, alt text, reduced motion, and 200% text size.
 - **Responsive.** 390px and 1440px both work, and nothing overflows.
 
@@ -160,6 +161,73 @@ For motion amplitude and position, numbers beat impressions. "It moves too much"
 - Capture the element at rest and at its full response, for example with the pointer at the far edge of the object. Compare its position or angle across the two captures, and write down the difference in px or degrees.
 - Measure the large shape and the small focal detail separately. A large shape usually wants far less travel than a small detail.
 - Record the numbers in DESIGN.md next to the motion decision, so the next change is a step from a known value. Starting amplitudes and how to tune them are in `references/motion.md`.
+
+## Measuring a 3D scene
+
+Eyes judge a canvas scene well, but they miss draw calls at rest, a missing pixel ratio cap, and flat frames with fine averages. Run `scripts/frame-metrics.mjs` each round on any page with a WebGL canvas. Use the project root, with the same Playwright install as the screenshot step:
+
+```
+node <skill-dir>/scripts/frame-metrics.mjs <url> [--selector=canvas] [--sizes=1440x900,390x844] [--wait=4500] [--out=./screenshots/metrics] [--rest=1000] [--browser=chromium] [--regions=name:x0,y0,x1,y1;...] [--time=1] [--ablate] [--flicker]
+```
+
+It measures each size, and adds 390x844 at pixel ratio 3. It writes `metrics.json` and the screenshots it used. Exit codes: 0 measured with no warnings, 1 measured with warnings, 2 nothing to measure (no canvas matched, or no WebGL context), 3 setup error. The thresholds sit at the top of the script. They are starting points, so tune them for the brief.
+
+How to read the numbers:
+
+- **Rest draws.** Draw calls during `--rest` ms with no input. A scene that renders on demand shows 0. A warning means a loop keeps drawing: a render loop that never stops, a damping or idle animation that never settles, or an effect that marks itself dirty every frame. It is fine for a scene meant to move. Then check that the loop pauses off-screen and under reduced motion. Look at the render loop first.
+- **Frames with draws.** Frames that drew at least once. Many draw calls in few frames is a heavy frame. Few calls in every frame is a light loop that never rests.
+- **Pixel ratio.** Backing width over CSS width. Above 2 at the 390x844@3 size means the cap is missing or set on the wrong object. Fix it where the renderer is created and where it resizes.
+- **Frame timing.** Median, 95th percentile, and long frames over 50 ms during a small scroll. Headless timing, often on software rendering, is indicative only. It is not a device test. Use it to compare two builds, and confirm speed on a real phone. A few long frames with a fine median are a note, not a warning: headless rendering stalls now and then. A warning means the median is slow too. It usually points to a shader compile, a texture upload, or a post pass that is too heavy. Look at the post-processing and the first-frame work.
+- **Luminance percentiles.** p1, p5, p50, p95 and p99 in linear light, decoded from sRGB. A p50 near zero is a dark frame. A p99 near 1 is a bright one.
+- **Tonal range in stops.** log2(p99 / p1). A very low value looks flat or muddy. A very high one may crush or clip. Compare it with a frame you like, since the right range depends on the concept. Look at the key light, the environment, and the tone mapping.
+- **Clipped highlights.** Pixels with any channel at 254 or above. A warning means blown highlights: too much light, no tone mapping, or an emissive layer that is too strong. A saturated brand color can raise it too, so look at a crop.
+- **Crushed shadows.** Pixels near black. High values mean no fill or bounce light, or a background that is too dark for the object.
+- **Local contrast.** Median standard deviation in 8x8 blocks, over the blocks that aren't flat, with the share of flat blocks next to it. A low value means the detailed parts of the frame are soft: missing texture, normal detail, or shape-defining light. A high share of flat blocks is fine for a plain background. If the whole canvas box is one flat tone, the script warns: the canvas is hidden behind a page background, or it draws nothing.
+- **Mean saturation.** A frame that looks gray when the palette is colorful usually has the wrong color space, an overexposed key light, or heavy grading.
+- **Banding.** A heuristic share of pixels in long runs of identical values with a one-level step at each end. It rises on dark smooth gradients and soft glows. Add fine grain or dither before the output, and render the gradient at a higher precision.
+
+The numbers describe the composed page, with DOM overlays and CSS on top of the canvas. They include a shade layer, an opacity change, and a gradient mask. `--regions` adds named boxes in percent of the canvas box, for example the area behind the headline.
+
+### Look at one layer at a time
+
+A frame hides which layer owns a problem. Judge the layers in order, and fix each problem in the layer that owns it:
+
+1. Albedo only: unlit colors and textures. Wrong hues and muddy textures belong here.
+2. Gray clay with the key light only: one matte gray material, one light. Form, shadow shape, and light direction belong here.
+3. All lights, without post. Fill, rim, environment, and exposure belong here.
+4. The final frame, with post. Bloom, grain, vignette, and grading belong here, and only here.
+
+Never fix lighting with grading. A grade pushed to rescue a bad light moves every pixel, and it breaks as soon as the scene changes.
+
+### Ablation
+
+Turn each layer off once and compare. With the scene hook below, run `--ablate`. The script reports the share of pixels that changed and the metric deltas for each layer. A layer whose removal does not hurt the frame, or improves it, is wrong or not worth its cost. Remove it or fix it. A layer that changes almost nothing is flagged in the notes.
+
+### When numbers and eyes disagree
+
+- After every change made to raise a number, look at a 2x crop of the area. If the number rose and the crop looks worse, the metric is blind there. Keep what looks right.
+- A metric can be gamed. Grain raises local contrast and hides banding. Extra light raises the median and clips the highlights. Judge the change, not the score.
+- When your own score and the outside reviewer's differ, keep the lower.
+
+### Freeze before you compare
+
+Compare captures only when the conditions match: the same time, the same size, and the same pixel ratio. With `freeze(t)` from the hook, the script renders one fixed moment. The reduced-motion still can serve as the baseline when there is no hook. Write the freeze time, the size, and the ratio in the critique log, next to the numbers.
+
+### Judge the composed page
+
+A canvas that looks right alone can vanish on the page. Check the canvas under CSS opacity, a shade layer, a gradient over it, and the text on top. Measure the composed page, as the script does, and use `--regions` for the area under text. If the numbers are fine alone and poor on the page, fix the page layers, not the scene.
+
+### The scene hook
+
+The script works without it. It reads `window.__scene` when it exists, and every member is optional:
+
+- `ready`: a promise that resolves when the scene is drawn. The script waits for it, with a timeout.
+- `freeze(timeSeconds)`: stop time-based animation and render that time.
+- `layers`: an array of layer names, such as `["environment", "key", "grain"]`.
+- `setLayer(name, on)`: show or hide one layer and render.
+- `nudge(dxPx, dyPx)`: shift the camera by a fraction of a pixel, relative to the current offset, and render. `--flicker` captures before and after a 0.5 px nudge and writes a difference image. Edges change by design. Speckle away from edges is shimmer or z-fighting. Look at depth precision, the near and far planes, and normal maps.
+
+Ship the hook only in development, or behind a query flag such as `?debug`. It is a test tool, never a visible feature, and it must not change what a visitor sees.
 
 ## Owner review
 

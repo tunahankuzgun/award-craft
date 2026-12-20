@@ -156,6 +156,8 @@ On Windows PowerShell, use `npm.cmd` and `npx.cmd` if script execution is blocke
 
 In each round, also run `node <skill-dir>/scripts/overlap.mjs <url>` to check copy against subject images. Every image-and-copy section must carry the markup the script reads: `data-obj`, a frame, and a copy block (see "Overlap check" in `references/critique.md`). Skip it when no section places copy on or beside a subject image. Then send the screenshots, the URL and the fix list to a fresh outside reviewer (`references/critique.md`, "Outside reviewer"). Before delivery, run the copy audit in `references/copy.md`.
 
+For a page with a canvas scene, also run `node <skill-dir>/scripts/frame-metrics.mjs <url>` each round. Fix each warning, or write in DESIGN.md why it stays, such as a scene that is meant to move. The method is in `references/critique.md`, "Measuring a 3D scene".
+
 ### 11. Verify
 
 Work through `references/checklist.md` before calling the page done. Test in a real browser at desktop and phone sizes, with reduced motion turned on and WebGL turned off. For a site with more than one page, run `node <skill-dir>/scripts/route-check.mjs <baseUrl> <path1> <path2> [...]`: each new page should open at the top, back should restore the old position, and no route should scroll sideways at 390px.
@@ -217,6 +219,7 @@ These apply to every site built with this skill, unless the user explicitly over
 - Starter code: `recipes/README.md` lists the recipes. Each recipe is a starting point, not a drop-in file. Input handling for an interactive object: `recipes/press-gestures.js`. Scroll lock for menus and dialogs: `recipes/scroll-lock.js`. A camera that travels through a 3D scene on scroll: `recipes/camera-rail.js`.
 - Screenshot capture for critique: `node <skill-dir>/scripts/screenshot.mjs <url> [outDir=./screenshots] [--wait=4500] [--browser=chromium|firefox|webkit]` (setup in `references/critique.md`)
 - Option sheets for taste choices: `node <skill-dir>/scripts/compare.mjs --init <dir>` writes a starter sheet, and `node <skill-dir>/scripts/compare.mjs <sheet.html> [out.png]` renders it (see `references/feedback.md`)
+- Draw calls at rest, pixel ratio, frame timing and image statistics of a canvas scene: `node <skill-dir>/scripts/frame-metrics.mjs <url> [--ablate] [--flicker]` (method and the `window.__scene` hook in `references/critique.md`, "Measuring a 3D scene")
 - Scroll and overflow checks across routes: `node <skill-dir>/scripts/route-check.mjs <baseUrl> <path1> <path2> [...]`
 
 ## Definition of done
