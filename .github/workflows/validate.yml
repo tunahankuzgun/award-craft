@@ -21,5 +21,3 @@ jobs:
           node-version: ${{ matrix.node }}
       - name: Validate structure, cross-references and syntax
         run: node dev/validate-skill.mjs
-      - name: Validate eval fixtures
-        run: node dev/check-evals.mjs

@@ -4,7 +4,7 @@ An agent skill for designing and building original, accessible, award-level webs
 
 Not affiliated with Awwwards. The skill uses Awwwards' public scoring weights as a self-assessment rubric.
 
-Current version: 1.0.0. See `CHANGELOG.md`.
+Current version: 1.0.1. See `CHANGELOG.md`.
 
 ## What's inside
 
@@ -72,9 +72,7 @@ The recipes and the scripts need Node.js 18 or later.
 node dev/validate-skill.mjs
 ```
 
-It checks that every file the skill names exists, that every reference and script is reachable from `SKILL.md`, that every recipe has a row in `recipes/README.md`, that every DESIGN.md section number and quoted heading points at something real, and that every script parses. CI runs it on each push and pull request, together with `node dev/check-evals.mjs`.
-
-`evals/` holds the evals: trigger prompts, scenario briefs with the properties a good result must have, and a judge prompt for comparing runs with and without the skill. `dev/eval-probes.mjs` checks a built site for scroll hijacking, keyboard scrolling, sideways overflow, and text that only exists with WebGL. See `evals/README.md`.
+It checks that every file the skill names exists, that every reference and script is reachable from `SKILL.md`, that every recipe has a row in `recipes/README.md`, that every DESIGN.md section number and quoted heading points at something real, and that every script parses. CI runs it on each push and pull request.
 
 ## License
 

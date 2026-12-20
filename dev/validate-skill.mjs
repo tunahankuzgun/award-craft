@@ -9,7 +9,7 @@
  *   1. Frontmatter: name and description exist, name is a lowercase slug,
  *      description fits the 1024-character limit and has no angle brackets.
  *   2. Paths: every `references/…`, `recipes/…`, `scripts/…`, `templates/…`,
- *      `examples/…`, `evals/…` and `dev/…` path named in any text file exists.
+ *      `examples/…` and `dev/…` path named in any text file exists.
  *   3. Reachability: every reference file is named in SKILL.md, every script in
  *      scripts/ is named in SKILL.md, and every recipe has a row in the
  *      recipes/README.md index (and every row has a file).
@@ -114,9 +114,9 @@ const norm = (s) => s.toLowerCase().replace(/[`*_]/g, "").replace(/\s+/g, " ").t
 }
 
 // 2. Paths named in text exist ------------------------------------------------
-const PATH_RE = /\b((?:references|recipes|scripts|templates|examples|evals|dev)\/[A-Za-z0-9._\/-]*[A-Za-z0-9_-]\.[A-Za-z0-9]+)/g;
+const PATH_RE = /\b((?:references|recipes|scripts|templates|examples|dev)\/[A-Za-z0-9._\/-]*[A-Za-z0-9_-]\.[A-Za-z0-9]+)/g;
 for (const [file, src] of text) {
-  if (file.startsWith("evals/results/") || file === "dev/validate-skill.mjs") continue;
+  if (file === "dev/validate-skill.mjs") continue;
   for (const m of src.matchAll(PATH_RE)) {
     const target = m[1];
     if (!existsSync(join(root, target)))
@@ -188,7 +188,7 @@ for (const [file, src] of text) {
 
 // 6. Markdown structure and relative links ----------------------------------
 for (const [file, src] of text) {
-  if (!file.endsWith(".md") || file.startsWith("evals/results/")) continue;
+  if (!file.endsWith(".md")) continue;
   const h1 = headings(src).filter((h) => h.level === 1).length;
   if (h1 !== 1) fail("markdown", file, `has ${h1} H1 headings (expected 1)`);
   for (const m of src.matchAll(/\[[^\]]*\]\(([^)\s]+)\)/g)) {

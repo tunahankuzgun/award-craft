@@ -2,6 +2,10 @@
 
 The version is in `SKILL.md`, under `metadata.version`. Each release is a git tag.
 
+## 1.0.1
+
+- Removed the maintainer evals and their probes. An installed copy no longer ships test scenarios with expected answers.
+
 ## 1.0.0
 
 First tagged release.
