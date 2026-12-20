@@ -52,8 +52,10 @@ function walk(dir) {
   for (const name of readdirSync(dir)) {
     if (SKIP_DIRS.has(name)) continue;
     const p = join(dir, name);
-    if (statSync(p).isDirectory()) out.push(...walk(p));
-    else out.push(p);
+    // Skip dot-folders (.git, .github, local worktrees and tool caches).
+    if (statSync(p).isDirectory()) {
+      if (!name.startsWith(".")) out.push(...walk(p));
+    } else out.push(p);
   }
   return out;
 }
