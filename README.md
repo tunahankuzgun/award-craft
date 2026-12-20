@@ -62,6 +62,16 @@ npx playwright install chromium        # add firefox webkit to check other engin
 
 The recipes and the scripts need Node.js 18 or later.
 
+## Development
+
+`dev/` holds tools for maintaining the skill. The agent that uses the skill never runs them. Before you commit, run:
+
+```sh
+node dev/validate-skill.mjs
+```
+
+It checks that every file the skill names exists, that every reference and script is reachable from `SKILL.md`, that every recipe has a row in `recipes/README.md`, that every DESIGN.md section number and quoted heading points at something real, and that every script parses. CI runs it on each push and pull request.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
