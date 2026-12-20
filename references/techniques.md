@@ -225,6 +225,28 @@ Keep the final text available to screen readers, either as an `aria-label` or as
 - **Avoid when:** The scene doesn't carry a story beat. Don't add 3D to decorate a hero.
 - **Recipe:** None. See `references/3d.md`.
 
+## Camera path through a 3D scene on scroll
+
+- **Job:** Move the visitor through a space, one chapter per shot, while the text stays real HTML and scroll stays native.
+- **Fits concepts like:** places, buildings, products shown from several sides, explorable stories told in chapters.
+- **Cost:** High. A live scene, plus a measured loop that must rest when nothing changes. Author each shot and test the path between them, not only the keys.
+- **Reduced motion:** No travel. Each chapter shows its authored shot as a still. The camera cuts when the active chapter changes, or the canvas crossfades in opacity.
+- **Touch/mobile:** Give each chapter a mobile override. A portrait window usually needs the camera further back or a wider FOV. Test on a real phone, with the browser bar showing and hidden.
+- **Avoid when:** The chapters differ only by copy: six dolly-ins aren't six scenes. Also avoid it when the visitor must read along with fast movement, or when the scene can't hold 60 fps on a mid-range phone.
+- **Recipe:** `recipes/camera-rail.js`. Principles are in `references/3d.md`, "Scroll-driven camera", and `references/motion.md`, "Scroll stories".
+
+Choose one renderer per scroll story: scrubbed video, image sequence, live 3D, or HTML and CSS layers. Don't mix them in one story. The seams show and the costs add up.
+
+## Scrubbed video or image sequence
+
+- **Job:** Let scroll play a rendered film. The picture can have a quality that live 3D can't reach on a phone: heavy lighting, simulation, a finished render.
+- **Fits concepts like:** product reveals, a made object turning, a fixed film-like sequence with one authored route.
+- **Cost:** Medium to high, mostly in weight. For video, encode with frequent keyframes (a short GOP) and fast-start, so seeking is instant. Coalesce seeks into one per animation frame. Show a poster frame first. Cap the resolution for phones. For an image sequence, use a sprite sheet or numbered frames drawn to a canvas. Preload the first frames near the start, and budget the total weight.
+- **Reduced motion:** No scrubbing. Show the key stills, one per chapter, with the same text.
+- **Touch/mobile:** Serve a smaller file or fewer frames. Test seek speed on a real phone, since seeking in long video is often where it stutters.
+- **Avoid when:** The visitor needs to read along with the movement, or the weight is over the budget. Never drive a sideways wipe or mask edge across the picture with scroll. See `references/motion.md`, "Scroll must not move the picture sideways".
+- **Recipe:** None. Use the same scroll-position-only rule as the camera path: the frame is a pure function of scroll, whatever the entry point.
+
 ## Particle shape that forms a mark
 
 - **Job:** A field of points settles into a logo, glyph, or emblem, so the mark feels made of the concept's material rather than placed on the page.

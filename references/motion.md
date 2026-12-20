@@ -129,7 +129,19 @@ gsap.registerPlugin(ScrollTrigger);
 - Use `IntersectionObserver` or GSAP ScrollTrigger to trigger reveals. Trigger once for simple reveals, and scrub only when the motion should follow the scroll.
 - Map scroll progress to a timeline, then give each timeline segment a story beat.
 - Smooth the input. Raw scroll values jump, and smoothing makes motion feel intentional. Use frame-rate-independent smoothing (see above) so the motion behaves the same at 60Hz and 120Hz.
-- Let the page settle. When the user stops scrolling, snap or ease to the nearest meaningful point, but only if it doesn't fight the visitor.
+- Let the visuals settle, not the page. When scrolling stops, a scroll-linked value may ease to its nearest meaningful state. Never move the page itself for the visitor: no scroll snapping on the vertical page, not even `proximity`. Proximity snapping can pull a short scroll back to where it started. To make a section feel like it arrives, pin it or settle its visuals instead.
+
+### Scroll stories
+
+A scroll story is a scene that changes as the visitor moves through chapters, such as a camera that travels through a room. Build it so that scroll position is the only state.
+
+- **Derive, don't accumulate.** Compute the visible state from the current scroll position with a pure function. Never add up scroll deltas. A frame reached by scrolling forward, backward, by a deep link, or after a reload is then the same frame.
+- **Two progress values.** The exact value, read straight from scroll, drives what a visitor or assistive technology relies on: the active chapter, `aria-current`, the URL hash, and which controls are live. A smoothed copy drives only the visuals.
+- **One smoother.** If Lenis already smooths the page, don't damp the visuals again. Two smoothers stacked cause lag and a stall mid-move. With native scroll, damp once, in the visual controller (`recipes/camera-rail.js` does this).
+- **Rest.** Snap the smoothed value to the exact one when they are close, so the loop stops.
+- **State signature check.** Capture the visible state (a screenshot, or the camera pose and active chapter) at several scroll positions going forward. Capture the same positions going backward, by a direct jump, and after a reload at that depth. All four must match. A mismatch means some state came from history, not from position.
+
+For the camera version, see `references/3d.md`, "Scroll-driven camera".
 
 ### CSS scroll-driven animations
 
@@ -165,7 +177,7 @@ Lenis facts to build on (see `recipes/lenis-gsap.js` for a working setup):
 - Add `data-lenis-prevent` to nested scroll areas, such as menus, code blocks, and long text panels.
 - Safari caps smooth scrolling at 60fps. Test the feel there, not only on Chromium.
 - Smooth scrolling does not work over iframes, such as embedded maps and video players.
-- CSS scroll-snap is not supported by Lenis. Use the `lenis/snap` module for snap points.
+- CSS scroll-snap is not supported by Lenis. Lenis also smooths only the page, where snapping is off-limits. A sideways gallery in its own scroll container may use CSS snap, so give it `data-lenis-prevent`.
 
 ## Faces and held states
 

@@ -214,7 +214,7 @@ These apply to every site built with this skill, unless the user explicitly over
 - Hover, click, press-and-hold, secondary click, tap, and long-press on interactive objects, things visitors add, and controls that change a form: `references/interaction.md`
 - React, Next.js, Vue, Svelte, Astro, client-side routing, static export, and dev servers: `references/frameworks.md`
 - Owner review rounds, option sheets, and logging decisions: `references/feedback.md`
-- Starter code: `recipes/README.md` lists the recipes. Each recipe is a starting point, not a drop-in file. Input handling for an interactive object: `recipes/press-gestures.js`. Scroll lock for menus and dialogs: `recipes/scroll-lock.js`.
+- Starter code: `recipes/README.md` lists the recipes. Each recipe is a starting point, not a drop-in file. Input handling for an interactive object: `recipes/press-gestures.js`. Scroll lock for menus and dialogs: `recipes/scroll-lock.js`. A camera that travels through a 3D scene on scroll: `recipes/camera-rail.js`.
 - Screenshot capture for critique: `node <skill-dir>/scripts/screenshot.mjs <url> [outDir=./screenshots] [--wait=4500] [--browser=chromium|firefox|webkit]` (setup in `references/critique.md`)
 - Option sheets for taste choices: `node <skill-dir>/scripts/compare.mjs --init <dir>` writes a starter sheet, and `node <skill-dir>/scripts/compare.mjs <sheet.html> [out.png]` renders it (see `references/feedback.md`)
 - Scroll and overflow checks across routes: `node <skill-dir>/scripts/route-check.mjs <baseUrl> <path1> <path2> [...]`

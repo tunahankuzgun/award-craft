@@ -73,6 +73,9 @@ Use this before calling a site done. Mark each item as passed, failed with a rea
 - [ ] Locking scroll for a menu or dialog doesn't shift the layout behind it (`scrollbar-gutter: stable`, `recipes/scroll-lock.js`).
 - [ ] Every held state (asleep, pressed, selected, finished) looks right as a still.
 - [ ] No clip edge, wipe, cut line or mask edge moves sideways across an image during vertical scroll. Whole panels in a pinned horizontal section may move.
+- [ ] In a scroll story, the state signature matches going forward, going backward, by a jump, and after a reload at the same depth. See `references/motion.md`, "Scroll stories".
+- [ ] Exact scroll progress drives navigation and ARIA. Smoothed progress drives only visuals, and only one smoother runs.
+- [ ] Chapters hidden while inactive are `inert` and `visibility: hidden`, not only `opacity: 0`.
 - [ ] Scene animations that close or cover something (a door, a lid, a clapper) reverse on scroll back and replay on re-entry. Simple reveals still play once.
 
 ## Modes

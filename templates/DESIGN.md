@@ -86,6 +86,12 @@
 - **What a visitor notices after a minute:**
 - **Still version (with motion off):**
 
+*Chapter ledger. Optional: fill in for a scroll story, where the camera or scene changes per chapter. Reject chapters that differ only by copy: six dolly-ins aren't six scenes. See `references/techniques.md`.*
+
+| Chapter | Section id | Scroll weight | Camera position | Target | FOV | Mobile override | World state | Reduced-motion still |
+|---|---|---|---|---|---|---|---|---|
+| | | | | | | | | |
+
 ## 7. Elements and reasons
 
 *One line per element. If an element can't name its reason, remove it.*

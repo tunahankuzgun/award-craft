@@ -27,6 +27,7 @@ The default state of every recipe is the readable one: content is visible and us
 | `scroll-lock.js` | `lockScroll({ lenis })` returns a release function; `unlockScroll()`, `isScrollLocked()`. Nesting-safe. Saves and restores the inline `overflow` of `html` and `body`, and stops and restarts a smooth-scroll instance (pass a getter so a replaced instance is followed). | Holds the page still behind a menu, dialog or lightbox. Pair with `scrollbar-gutter: stable` so the layout does not shift. | `motion-preference.js` |
 | `dom-gl-sync.js` | `initGLImages()`: WebGL ripple and scroll-bend on `<img data-gl-image>`. It checks WebGL2 first, and loads three with a dynamic `import()` only when the check passes and motion is allowed. It resolves once setup is done. On context loss it stops for good and restores the DOM images. Progressive: the DOM image stays if WebGL2 or motion is unavailable. Measures and draws only images near the viewport, and the loop stops when none are. | A hero or feature image with material depth. | `three` (loaded on demand, after the WebGL2 check), `damp.js`, `motion-preference.js` |
 | `token-color.js` | `tokenColor(name, element)`: reads a CSS color token (including `oklch()`) as `{ r, g, b }` in 0 to 1 sRGB, through a 1-pixel canvas. Pass the result to `Color.setRGB(r, g, b, SRGBColorSpace)`. Imports nothing. Throws on an empty, invalid or translucent value. | Brand colors on 3D surfaces that match the DOM tokens. See `references/3d-look.md`. | none |
+| `camera-rail.js` | `initCameraRail()`: a 3D camera that follows a curve through authored shots as native scroll moves through `[data-chapter]` sections. The camera is a pure function of scroll position. Exact progress drives `onChange` (nav, ARIA); a smoothed copy drives only the camera, and is skipped when `lenis` is passed. Mobile overrides by window aspect. Reduced motion cuts between shots. Renders on demand and rests. Takes three's classes as a parameter. | A scroll story where the camera travels through a 3D space, one chapter per shot. See `references/techniques.md`, "Camera path through a 3D scene on scroll". | `damp.js`, `motion-preference.js`, `three` (passed in by the caller, loaded after a WebGL2 check) |
 
 ## Token names
 
@@ -63,7 +64,7 @@ This section follows `loader.js` as it is now. The file header lists the same co
 npm i gsap lenis three
 ```
 
-Install only what the chosen recipes use. The CSS recipes, `press-gestures.js` and `scroll-lock.js` need no packages. `gsap` covers ScrollTrigger and SplitText. `lenis` is needed only for `lenis-gsap.js`. `three` is needed only for `dom-gl-sync.js`.
+Install only what the chosen recipes use. The CSS recipes, `press-gestures.js` and `scroll-lock.js` need no packages. `gsap` covers ScrollTrigger and SplitText. `lenis` is needed only for `lenis-gsap.js`. `three` is needed only for `dom-gl-sync.js` and the scene that `camera-rail.js` moves.
 
 ## Rules for using recipes
 
@@ -161,4 +162,5 @@ Notes on the example:
 - `initPressGestures` and `lockScroll` are not in the example either. Call `initPressGestures` in step 4, once the signature object is drawn, and keep its cleanup. Call `lockScroll({ lenis: () => smooth.lenis })` when an overlay opens, where `smooth` is the return value of `initSmoothScroll` (a getter, because the instance is replaced when the motion setting changes), and call the release function when it closes.
 - `initSmoothScroll` returns `{ lenis, destroy }`. Keep the return value if other code needs to stop or read the scroll.
 - `initSmoothScroll` sets `gsap.ticker.lagSmoothing(0)` while Lenis runs and restores GSAP's defaults when it stops. The example does not set it again.
+- `initCameraRail` is not in the example either. Call it after the 3D scene exists, and pass `lenis` only if `initSmoothScroll` created an instance, so the page has one smoother.
 - `initHorizontalPin` leaves the section stacked unless JS can pin it (wide screen, full motion). Its CSS is in its header. `#chapters` is a placeholder id for your pinned section.
