@@ -4,6 +4,8 @@ An agent skill for designing and building original, accessible, award-level webs
 
 Not affiliated with Awwwards. The skill uses Awwwards' public scoring weights as a self-assessment rubric.
 
+Current version: 1.0.0. See `CHANGELOG.md`.
+
 ## What's inside
 
 | Path | Contents |

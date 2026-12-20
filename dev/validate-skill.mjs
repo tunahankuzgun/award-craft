@@ -105,6 +105,11 @@ const norm = (s) => s.toLowerCase().replace(/[`*_]/g, "").replace(/\s+/g, " ").t
       if (/[<>]/.test(desc)) fail("frontmatter", "SKILL.md", "description contains < or >");
       notes.push(`description: ${desc.length}/1024 characters`);
     }
+    // metadata.version is optional, but must be semver when present.
+    const ver = /^[ \t]*version:[ \t]*["']?([^"'\s]+)["']?[ \t]*$/m.exec(fm[1]);
+    if (ver && !/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/.test(ver[1]))
+      fail("frontmatter", "SKILL.md", `metadata.version "${ver[1]}" must be semver, such as 1.0.0`);
+    else if (ver) notes.push(`version: ${ver[1]}`);
   }
 }
 

@@ -1,6 +1,8 @@
 ---
 name: award-craft
 description: Use when designing or building a website that should feel award-level, distinctive, cinematic, or premium. Covers brand sites, portfolios, landing pages, interactive stories, hero sections, scroll animations, GSAP, Lenis, WebGL or Three.js scenes, page transitions, and any request to make a site feel immersive or high-end. A purpose-first process with distilled craft patterns and code recipes. Not a component library, and it does not copy existing sites.
+metadata:
+  version: "1.0.0"
 ---
 
 # Award Craft
