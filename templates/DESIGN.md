@@ -150,6 +150,18 @@ Use `--space-1` through `--space-10`, from `recipes/tokens.css`. They are fluid.
 | micro | `--dur-micro`, `--ease-out-quart` | | | |
 | stagger | `--stagger` | | | |
 
+### 3D look
+
+*Delete if the site has no 3D. See `references/3d-look.md`. Write observable statements, not adjectives.*
+
+- **Visual contract (3 to 6 statements a screenshot can confirm or refute):**
+- **Key light direction, and what motivates it:**
+- **Tone mapping and exposure, and why:**
+- **Vertical FOV in degrees (and the portrait override), and camera envelope (closest, design, farthest, smallest window):**
+- **Environment:**
+- **Post-processing passes, with cost:**
+- **What is faked, and how:**
+
 ## 9. Stack
 
 *The recommended stack, the reason for it, and whether the user confirmed it.*

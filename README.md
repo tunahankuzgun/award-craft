@@ -9,7 +9,7 @@ Not affiliated with Awwwards. The skill uses Awwwards' public scoring weights as
 | Path | Contents |
 | --- | --- |
 | `SKILL.md` | The entry point: the step-by-step process, non-negotiable accessibility and performance rules, and the definition of done. |
-| `references/` | Eighteen topic guides: patterns, techniques, color, typography, spacing, motion, 3D, transitions, loaders, illustration, copy, critique, a final checklist, generic defaults to avoid, redesigning an existing site, pointer and touch interaction, component frameworks and routers, and owner review rounds. |
+| `references/` | Nineteen topic guides: patterns, techniques, color, typography, spacing, motion, 3D, 3D look, transitions, loaders, illustration, copy, critique, a final checklist, generic defaults to avoid, redesigning an existing site, pointer and touch interaction, component frameworks and routers, and owner review rounds. |
 | `recipes/` | Starter JavaScript and CSS files, such as smooth scroll, line reveals, page loaders, marquees, WebGL image effects, press-and-hold and long-press gestures (`press-gestures.js`), and scroll lock for menus and dialogs (`scroll-lock.js`). Each is a starting point, with its reduced-motion path kept in place. |
 | `templates/` | `DESIGN.md`, the design document the agent fills in for each project. |
 | `examples/` | A filled-in example brief. |

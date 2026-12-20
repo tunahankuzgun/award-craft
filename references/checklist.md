@@ -108,6 +108,11 @@ Use this before calling a site done. Mark each item as passed, failed with a rea
 - [ ] The same image crops the same way on every page.
 - [ ] Attached parts of a 3D object meet, close up and in motion.
 - [ ] The object stays clear of the text in short wide and tall narrow windows, and the scene makes no draw calls while nothing changes.
+- [ ] The visual contract in DESIGN.md is confirmed from screenshots with post-processing off. See `references/3d-look.md`.
+- [ ] The tone curve is set on `renderer.toneMapping` and applied once: by the renderer, or by the final `OutputPass` when there is a composer. No second curve in a pass or shader.
+- [ ] Brand colors on 3D surfaces match the DOM tokens in a screenshot.
+- [ ] The scene rests: it makes no draw calls after the camera settles.
+- [ ] Shaders are compiled before the scene is revealed, so the first frame doesn't hitch.
 
 ## Interaction
 

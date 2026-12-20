@@ -95,6 +95,13 @@ const FRAG = /* glsl */ `
     vec2 uv = coverUv(vUv, uPlaneSize, uImageSize);
     // Subtle wave on hover, so the image seems to ripple under the pointer.
     uv.x += sin(vUv.y * 6.2831 + uTime * 2.0) * 0.01 * uHover;
+    // Color pipeline: the texture has no color space set (see the loader below),
+    // so the sampler returns the sRGB bytes unchanged. This shader adds no
+    // tonemapping or colorspace include, so those values go straight to the
+    // canvas and match the DOM <img>. Change only one of the two and every image
+    // shifts: an sRGB color space on the texture alone makes them darker, and a
+    // colorspace include here alone makes them washed out. Change both or neither.
+    // Keep tone mapping off for image planes.
     // texture2D and gl_FragColor are remapped by three for ShaderMaterial.
     gl_FragColor = texture2D(uTexture, uv);
   }
@@ -176,6 +183,9 @@ function start(THREE, imgs, canvasParent, getVelocity) {
 
   // One quad is shared by every mesh; each mesh scales it to its image.
   const geometry = new THREE.PlaneGeometry(1, 1, 32, 32);
+  // Color pipeline: textures from this loader are left without a color space
+  // on purpose. Do not set SRGBColorSpace here unless the shader also converts
+  // back to sRGB. The shader passes the sampled bytes through, like the DOM image.
   const loader = new THREE.TextureLoader();
 
   const entries = imgs.map((el) => {

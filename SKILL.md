@@ -91,7 +91,7 @@ For every element on the page, write one line: what it is and why it exists. Cov
 - **Spacing**: gaps and empty areas, and what pace they set. See `references/spacing.md`.
 - **Loader**: what the first seconds communicate. See `references/loaders.md`.
 - **Motion**: each animation's job: direct attention, show a relationship, set pace, reward an action. See `references/motion.md`.
-- **3D**: what it shows that flat layout can't, and what happens without it. See `references/3d.md`.
+- **3D**: what it shows that flat layout can't, and what happens without it. See `references/3d.md`. How it looks: `references/3d-look.md`.
 - **Illustration and visuals**: what each image says about the concept. See `references/illustration.md`.
 - **Copy and voice**: headlines, body, and microcopy. See `references/copy.md`.
 - **Details**: focus style, selection color, cursor states, favicon, page title, 404 page, meta and Open Graph image, and the sound toggle if there is sound. See `references/patterns.md`.
@@ -203,6 +203,7 @@ These apply to every site built with this skill, unless the user explicitly over
 - Gaps, rhythm, and empty space: `references/spacing.md`
 - Animation, scroll, and smooth scrolling: `references/motion.md`
 - 3D scenes, WebGL, and interactive models: `references/3d.md`
+- 3D look: light, color pipeline, materials, lens, and post-processing: `references/3d-look.md`
 - Custom visuals and SVG illustration: `references/illustration.md`
 - Loaders and first impressions: `references/loaders.md`
 - Two-mode sites (A/B, CV and story, day and night): `references/patterns.md` (Mode switches)
