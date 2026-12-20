@@ -118,6 +118,8 @@ Then run the template check in `references/anti-generic.md`. Record the results 
 
 Fill in `DESIGN.md` in the project from `templates/DESIGN.md`. Turn its tokens into CSS custom properties, starting from `recipes/tokens.css`. Adapt the values to the concept. Do not keep the starter values.
 
+Before you show the concept or start the build, run `node <skill-dir>/scripts/check-design.mjs DESIGN.md --stage=concept`. It reports empty answers, a purpose with three "and"s, a missing concept object, the wrong number of motifs, and a shape that wasn't chosen. Fix every failure.
+
 When the work is for someone else, show the user the concept, the motif ledger, and the chosen shape (moment, system, or sequence) with its details before the full build. Wait for their response before building.
 
 ### 8. Stack
@@ -160,7 +162,7 @@ For a page with a canvas scene, also run `node <skill-dir>/scripts/frame-metrics
 
 ### 11. Verify
 
-Work through `references/checklist.md` before calling the page done. Test in a real browser at desktop and phone sizes, with reduced motion turned on and WebGL turned off. For a site with more than one page, run `node <skill-dir>/scripts/route-check.mjs <baseUrl> <path1> <path2> [...]`: each new page should open at the top, back should restore the old position, and no route should scroll sideways at 390px.
+Work through `references/checklist.md` before calling the page done. Test in a real browser at desktop and phone sizes, with reduced motion turned on and WebGL turned off. For a site with more than one page, run `node <skill-dir>/scripts/route-check.mjs <baseUrl> <path1> <path2> [...]`: each new page should open at the top, back should restore the old position, and no route should scroll sideways at 390px. For a page with a scroll story or a scroll-driven scene, run `node <skill-dir>/scripts/scroll-signature.mjs <url>`: the same depth must look the same whether reached forward, backward, by a jump, or after a reload.
 
 ## What to deliver
 
@@ -193,7 +195,7 @@ These apply to every site built with this skill, unless the user explicitly over
 
 ## When to load the references
 
-- Process and design document: `templates/DESIGN.md`, and `examples/worked-brief.md` for a filled-in example
+- Process and design document: `templates/DESIGN.md`, and `examples/worked-brief.md` for a filled-in example. Check a filled DESIGN.md with `node <skill-dir>/scripts/check-design.mjs DESIGN.md [--stage=concept|build|done]`
 - Concept, concept object, and patterns: `references/patterns.md`
 - Choosing techniques, costs, and fallbacks: `references/techniques.md`
 - Generic defaults to avoid, and how to judge them as clusters: `references/anti-generic.md`
@@ -220,11 +222,12 @@ These apply to every site built with this skill, unless the user explicitly over
 - Screenshot capture for critique: `node <skill-dir>/scripts/screenshot.mjs <url> [outDir=./screenshots] [--wait=4500] [--browser=chromium|firefox|webkit]` (setup in `references/critique.md`)
 - Option sheets for taste choices: `node <skill-dir>/scripts/compare.mjs --init <dir>` writes a starter sheet, and `node <skill-dir>/scripts/compare.mjs <sheet.html> [out.png]` renders it (see `references/feedback.md`)
 - Draw calls at rest, pixel ratio, frame timing and image statistics of a canvas scene: `node <skill-dir>/scripts/frame-metrics.mjs <url> [--ablate] [--flicker]` (method and the `window.__scene` hook in `references/critique.md`, "Measuring a 3D scene")
+- Same visible state at a scroll depth, forward, backward, by a jump, and after a reload: `node <skill-dir>/scripts/scroll-signature.mjs <url> [--depths=0.15,0.4,0.65,0.9] [--reduced]` (rule in `references/motion.md`, "Scroll stories")
 - Scroll and overflow checks across routes: `node <skill-dir>/scripts/route-check.mjs <baseUrl> <path1> <path2> [...]`
 
 ## Definition of done
 
-- `DESIGN.md` exists in the project and is filled in, with every section that applies and the critique log. Section 13 applies only to existing sites, section 14 only to pages with interactive objects, and section 15 only to work for someone else.
+- `DESIGN.md` exists in the project and is filled in, with every section that applies and the critique log. `node <skill-dir>/scripts/check-design.mjs DESIGN.md` passes. Section 13 applies only to existing sites, section 14 only to pages with interactive objects, and section 15 only to work for someone else.
 - The chosen shape is built. Each moment has its reduced-motion version, its touch version, and its fallbacks. A system rule shows in every section, including with motion off.
 - The anti-generic check has passed, and its results are recorded in DESIGN.md.
 - At least two critique rounds are logged for the build as a whole. Small later changes use the scaled check in `references/critique.md`.

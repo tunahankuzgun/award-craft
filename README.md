@@ -13,7 +13,7 @@ Not affiliated with Awwwards. The skill uses Awwwards' public scoring weights as
 | `recipes/` | Starter JavaScript and CSS files, such as smooth scroll, line reveals, page loaders, marquees, WebGL image effects, press-and-hold and long-press gestures (`press-gestures.js`), and scroll lock for menus and dialogs (`scroll-lock.js`). Each is a starting point, with its reduced-motion path kept in place. |
 | `templates/` | `DESIGN.md`, the design document the agent fills in for each project. |
 | `examples/` | A filled-in example brief. |
-| `scripts/` | `screenshot.mjs`, which captures a page at several scroll stops and widths for review. `compare.mjs`, which renders labelled options side by side, so the owner can choose a typeface or a hover style by looking. `route-check.mjs`, which checks scroll position after navigation and sideways overflow on each route. `frame-metrics.mjs`, which measures a canvas scene: draw calls at rest, pixel ratio, frame timing, and image statistics, with optional layer ablation. |
+| `scripts/` | `screenshot.mjs`, which captures a page at several scroll stops and widths for review. `compare.mjs`, which renders labelled options side by side, so the owner can choose a typeface or a hover style by looking. `route-check.mjs`, which checks scroll position after navigation and sideways overflow on each route. `frame-metrics.mjs`, which measures a canvas scene: draw calls at rest, pixel ratio, frame timing, and image statistics, with optional layer ablation. `scroll-signature.mjs`, which checks that a scroll depth looks the same forward, backward, by a jump, and after a reload. `check-design.mjs`, which checks a filled-in DESIGN.md against the process. |
 
 ## Install
 

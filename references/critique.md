@@ -145,6 +145,7 @@ Run this after the design scores:
 - **Console and page errors.** In `report.json`, each variant under `variants` has `consoleErrors` (console errors), `consoleWarnings` (console warnings), and `pageErrors` (uncaught page exceptions). Resolve every entry in each. The top-level `warnings` array holds notices from the run, so read it too. The top-level `skipped` array lists variants that did not run, such as the WebGL-off capture on Firefox or WebKit, with the reason.
 - **Performance.** Frame rate on a mid-range phone, first-load weight, and the pixel density cap.
 - **Canvas rest and pixel ratio.** On a page with a WebGL scene, `frame-metrics.mjs` reports 0 draw calls at rest (or the loop is meant to move and pauses off-screen), and a canvas pixel ratio of 2 or less at 390x844@3. See "Measuring a 3D scene".
+- **Work that runs off-screen.** Scroll a looping section, a marquee, or a canvas out of view, then count what still runs: `document.getAnimations().filter(a => a.playState === "running").length` covers CSS and Web Animations, pseudo-elements included. Off-screen work should be zero, or paused. For a multi-page site, visit several routes and come back: the count of canvases, media elements, and running animations should return to where it started. A rising count is a leak in some cleanup.
 - **Accessibility.** Contrast, focus, alt text, reduced motion, and 200% text size.
 - **Responsive.** 390px and 1440px both work, and nothing overflows.
 
@@ -223,7 +224,7 @@ Turn each layer off once and compare. With the scene hook below, run `--ablate`.
 
 - After every change made to raise a number, look at a 2x crop of the area. If the number rose and the crop looks worse, the metric is blind there. Keep what looks right.
 - A metric can be gamed. Grain raises local contrast and hides banding. Extra light raises the median and clips the highlights. Judge the change, not the score.
-- When your own score and the outside reviewer's differ, keep the lower.
+- The scoring rules in "What the scores mean" apply here too: round down, and keep the lower of two scores.
 
 ### Freeze before you compare
 
@@ -242,6 +243,8 @@ The script works without it. It reads `window.__scene` when it exists, and every
 - `layers`: an array of layer names, such as `["environment", "key", "grain"]`.
 - `setLayer(name, on)`: show or hide one layer and render.
 - `nudge(dxPx, dyPx)`: shift the camera by a fraction of a pixel, relative to the current offset, and render. `--flicker` captures before and after a 0.5 px nudge and writes a difference image. Edges change by design. Speckle away from edges is shimmer or z-fighting. Look at depth precision, the near and far planes, and normal maps.
+
+- `state()`: returns JSON of what is visible, such as the camera pose and the active chapter. It may be async. Only `scripts/scroll-signature.mjs` reads it: it compares the result across forward, backward, jump, and reload. It catches a mismatch that the pixels hide, such as a shape that rotated a quarter turn too far. With `recipes/camera-rail.js`, report what is drawn, not the target: `state: () => ({ chapter: rail.activeIndex, position: camera.position.toArray(), fov: camera.fov })`.
 
 Ship the hook only in development, or behind a query flag such as `?debug`. It is a test tool, never a visible feature, and it must not change what a visitor sees.
 

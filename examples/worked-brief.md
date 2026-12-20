@@ -13,6 +13,7 @@ Kestle Night Ferry is an invented client. The name, the river, the boats, the co
 | Feeling | Calm, trusting, a little lonely in a good way. The visitor believes the boat will go. |
 | Purpose | Fill seats on the last crossings, and make a small night service visible to people who don't know it exists. |
 | Content available | Six crossings a night with times, three fare tiers, four crew photos taken at dusk, two crew quotes supplied by the client, safety notes, and a phone number. Tonight's times come from a JSON file the crew edits each afternoon. |
+| Hosting and domain | A static host, at `[TODO: client domain]`. The owner confirms the domain before launch, so the social preview tags can use the absolute URL. |
 | Constraints | Static site, no login, three weeks. Only photos the owner supplies. Open-licensed fonts only. Most visitors arrive on a phone, often at a slip with weak signal, so the phone version is the main version. |
 
 ## 2. Purpose sentence
@@ -160,6 +161,7 @@ Use `--space-1` through `--space-10`, from `recipes/tokens.css`. They are fluid.
 | Template test (one screenshot) | Round 1 failed. The 390px hero looked like the default: a centred headline and a button. Round 2 passes. | The hero became a left-aligned headline on the waterline, with no button. |
 | Generic defaults table | Round 1 failed on two rows. Every heading and row faded up on one 0.5s ease. The proof was three equal cards. Round 2 passes. | The fade-up was removed. Rows stagger, photos reveal once, and headings don't animate. The proof became four photos at uneven sizes along the waterline. |
 | One-change rule applied | Round 1: the proof still felt generic after the card fix. One strong change was made, with no effect added. Round 2 passes. | The largest photo runs the full width across the waterline. The other three stay small. |
+| Originality check (`references/checklist.md`, "Originality check") | Passes. The build started from the skill's recipes and tokens, with no outside template or reference code. The photos are the client's own, and their hashes match the client's delivery. No run of eight or more words in the copy matches any page the owner named as a liking. | None needed. |
 
 ## 12. Critique log
 
