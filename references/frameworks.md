@@ -25,6 +25,20 @@ useEffect(() => {
 
 Recipes that take an element, such as `initPressGestures`, `initMarquee`, and `initHorizontalPin`, can be passed a ref directly. Recipes that query the whole document from a selector, such as `initLineReveals`, `initMagnetic`, and `initGLImages`, need adapting first: change them to accept an element or a list of elements, so they only touch the component's own markup.
 
+### React Three Fiber
+
+R3F's defaults suit a demo, not a page with a concept. Check each one. The current docs describe them; check again after a major version.
+
+- **Tone mapping is on.** `<Canvas>` sets ACES Filmic, which shifts brand colors away from the CSS tokens. Choose on purpose (`references/3d-look.md`, "Color pipeline"). `flat` turns tone mapping off.
+- **The default camera is a demo camera.** It has a 75° vertical field of view. Set the lens from the concept.
+- **`shadows` asks for a removed shadow type.** `shadows={true}` requests `PCFSoftShadowMap`, which current three.js has removed. It logs a warning and falls back to `PCFShadowMap`. So does `shadows="soft"`. Pass `shadows="percentage"` (PCF, softened by the light's `shadow.radius`) or `"variance"`, or fake the shadow.
+- **Pixel ratio.** The default `dpr` is `[1, 2]`, which already caps it. Lower it from measured frame time. drei's `PerformanceMonitor` reports a falling or rising frame rate. Change `dpr` in steps, with a gap between the down and up thresholds, so quality doesn't flip back and forth.
+- **Render on demand.** With `frameloop="demand"`, R3F renders when React props change. Code that mutates the camera or objects directly must call `invalidate()`. A scene that animates in `useFrame` never rests: end the animation, then stop requesting frames.
+- **Never store scroll or pointer values in React state.** A state update per frame re-renders the tree. Keep them in a ref, read them in `useFrame`, and call `invalidate()`.
+- **Canvas behind the page.** When DOM content sits on top of a fixed canvas, the canvas gets no pointer events. Set `eventSource` to an element that holds both, such as the root, and `eventPrefix="client"`, so pointer positions are read from the viewport.
+- **Fallbacks.** The `fallback` prop renders DOM content when WebGL is missing. Make it the same content as the scene, as for any 3D (`references/3d.md`). An error boundary catches thrown errors only. A lost context is an event: listen for `webglcontextlost` on the canvas and show the fallback.
+- **Cleanup.** R3F disposes what it creates in JSX. It does not dispose objects you create yourself and pass in with `primitive` or `args`. Dispose those in the effect cleanup.
+
 ## Client-side routing
 
 A router that swaps pages without a full load takes over three things the browser normally handles: the scroll position, setup per page, and which elements survive a page change.
@@ -85,6 +99,7 @@ A router that swaps pages without a full load takes over three things the browse
 ## Checks
 
 - Each component that uses a recipe calls its cleanup on unmount. Strict Mode in development shows no doubled listeners, loops, or canvases.
+- With R3F, tone mapping, the camera lens, and the shadow type are set on purpose, not left at their defaults. Scroll and pointer values live in refs, not state.
 - Every push navigation opens at the top. Back and forward restore the previous position.
 - Reveals run on every page, not only the first one loaded.
 - Persistent elements stay mounted across routes and never flash out and back.

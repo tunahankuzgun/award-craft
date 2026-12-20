@@ -38,7 +38,8 @@ Loading and compiling a heavy scene blocks the main thread, at the moment the in
 
 - Animate the intro with CSS `transform` and `opacity`, with every delay set up front. It then keeps moving while no script can run.
 - When the length is unknown, let the steps arrive more and more slowly. Something should still be changing at the maximum wait. An intro that finishes early and then freezes looks broken.
-- Draw the first scene once under the cover, so its shaders compile before the exit starts and not during it.
+- Draw the first scene once under the cover, so its shaders compile before the exit starts and not during it. With three.js, `await renderer.compileAsync(scene, camera)` compiles without stalling where the browser supports parallel compiling. Compile every material and lighting state the story will show, not only the first: the first frame of a later beat hitches too.
+- If the intro itself draws to a canvas, it stops when the main thread blocks. Move its drawing to a worker with `canvas.transferControlToOffscreen()`, and keep a CSS version where that isn't supported. Keep the worker and its context alive until the exit has finished.
 - Give the cover and the scene's entrance separate clocks. They start together when the scene is ready. If the maximum wait passes first, the cover lifts over readable text, and the scene makes its entrance when it arrives.
 - If intro shapes become parts of the scene, place them with the same numbers the scene uses. Overlay a capture of each at several window shapes to check that they line up.
 

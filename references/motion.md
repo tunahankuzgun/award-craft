@@ -164,7 +164,9 @@ See `recipes/scroll-reveals.css` for the full set.
 ## Smooth scrolling
 
 - Smooth scrolling changes how the page feels. Use it when it supports the concept, and make sure it doesn't break native behavior.
-- Options: CSS `scroll-behavior: smooth` for simple cases, or a library such as Lenis for inertia-based scrolling.
+- Options: smooth in-page links only, or a library such as Lenis for inertia-based scrolling.
+- Don't set `scroll-behavior: smooth` on `html`. It animates every scripted `scrollTo` too: the reset to the top after a route change, the refresh-to-top rule in `references/loaders.md`, per-frame glides, and the capture scripts, which then shoot mid-scroll. For smooth anchor links, pass `behavior: "smooth"` in the click handler, only when motion is allowed. Code that must land at once passes `behavior: "instant"`. Never combine it with Lenis.
+- A link to a far chapter should not replay every chapter on the way. Cut to just before the target and glide the last stretch, or cut straight there. Any wheel, touch, or key input during a glide cancels it, and the visitor's scroll wins.
 - Keep native scroll for text-heavy pages, search, and accessibility tools. Don't hijack scroll on forms or long reading areas.
 - Make sure keyboard scrolling, page-up and page-down, and the scrollbar still work.
 - Don't block the visitor from scrolling back up to content they missed.
