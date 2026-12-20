@@ -196,7 +196,7 @@ These apply to every site built with this skill, unless the user explicitly over
 - Process and design document: `templates/DESIGN.md`, and `examples/worked-brief.md` for a filled-in example
 - Concept, concept object, and patterns: `references/patterns.md`
 - Choosing techniques, costs, and fallbacks: `references/techniques.md`
-- Generic defaults to avoid: `references/anti-generic.md`
+- Generic defaults to avoid, and how to judge them as clusters: `references/anti-generic.md`
 - Copy, voice, and microcopy: `references/copy.md`
 - Page transitions and full-screen menus: `references/transitions.md`
 - Screenshot critique, rubric, and logging: `references/critique.md`

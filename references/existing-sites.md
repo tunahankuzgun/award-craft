@@ -40,3 +40,4 @@ Write each answer into DESIGN.md section 13. An item with no answer stays as it 
 
 - Compare the new build with the "before" captures. Every item in section 13 is kept, or replaced or removed with the owner's agreement.
 - List every `[DRAFT: confirm voice]` line and every changed URL in the hand-over.
+- If the redesign started from someone else's code or assets, run the "Originality check" in `references/checklist.md`, git history included.

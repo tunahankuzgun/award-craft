@@ -26,6 +26,8 @@ A comment can be both. "The title looks cramped on my phone" is a fix (it must f
 
 - Words don't settle taste. "A heavier serif" means different things to two people. A rendered sheet settles it in one look.
 - Render two to four options with `scripts/compare.mjs`: `node <skill-dir>/scripts/compare.mjs --init <dir>` writes a starter sheet; fill one labelled cell per option, then render it with `node <skill-dir>/scripts/compare.mjs <dir>/options.html`. Label every cell with a letter, so the owner can answer "B".
+- Options must differ in something material: ground, material, light, composition, or type. Three accent colors on one layout is one option, not three.
+- Before you make the options, write a short list of three clichés to exclude for this project (see `references/anti-generic.md`). Check each option against it.
 - Always include the current option. On an existing site, include the original as well, if it differs from the current one. The owner often picks it, or a mix of it and something new.
 - Use the real content in every cell: the real wordmark, the real headline, the real photo. Placeholder text hides how a face handles the actual letters.
 - For motion and interaction, a still sheet isn't enough. Put the options behind a temporary switch in the preview (a query parameter such as `?hover=b` works), and remove the switch once the owner chooses.

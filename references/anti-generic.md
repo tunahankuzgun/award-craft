@@ -33,6 +33,15 @@ Run this check in step 6 of the process, and again in each critique round. Each 
 | Two typefaces welded across a reveal or cut line | Glyph widths differ, so the line splits mid-letter and reads as a rendering glitch. | Keep the same family, width and metrics on both sides. Change only color, weight or fill. | The mismatch is the joke, and the cut falls between words. |
 | AI-generated props that are too clean (perfect symmetry, icon-like silhouettes) | Reads as an AI miniature. | Give each prop one honest imperfection, and make repeated props match the originals in color and material. | A deliberately clean, toy-like look is the concept. Not for hero props. |
 | Bold slogan sentences in body copy | Reads as an ad, not a person. | See `references/copy.md`, "Patterns to rewrite". | A one-line hero statement. |
+| A small tracked uppercase "eyebrow" label above every heading | The label repeats the heading or says nothing. It is a template habit that adds a second line to read. | Cut it. Keep a label only where it names a real category the visitor can use, and set it from the concept's own vocabulary. | The concept is a catalog or an index, and each label carries real information. See `references/typography.md`. |
+| Small monospace labels, fake system IDs, coordinates, or version numbers to look technical | Fakes technical depth. The numbers mean nothing and nobody can check them. | Show a real value the site owns: a date, a place, a count from the content. Or drop the label. | The site is about instruments or a log, and the value is real. |
+| Decorative 01 / 02 / 03 numbering on sections with no order | Implies a sequence that does not exist. It reads as a template slot. | Number only when order matters, such as steps or chapters. Otherwise name the section by what it holds. | The content is a true sequence, or the numbering is a motif in the ledger. |
+| A pulsing "live" dot or a blinking cursor on content that is not live | A false signal. It also adds motion with no job. | Show a dot only for a real live state, with a timestamp. Otherwise remove it. | The data is live, and the dot has a still version for reduced motion. |
+| Corner brackets, crosshairs, or registration marks as decoration | Borrowed from interface mockups. They frame nothing. | Frame with the concept's own edge: a rule, a crop, a mat, a margin. | The concept is a viewfinder, a print proof, or a drawing, and the marks do a job. |
+| An accent stripe on the edge of a rounded card | A component-kit callout. The stripe stands in for a hierarchy decision. | Mark importance with scale, ink level, or position. Square the edge if the card stays. | The stripe is a system-wide rule with one meaning. See `references/color.md`. |
+| A warm cream or beige ground chosen as the default "tasteful" color | A common generated palette. It signals taste without a reason. | Derive the ground from the concept's material: paper, stone, film, night. Test it next to the accent. | The concept names that material, and the ground comes from it. |
+| Glass blur panels on everything | The glassmorphism row, spread to every layer. It costs frame time and lowers contrast. | Use one solid surface, a line, or a texture. Keep blur to one place at most. | One panel sits over a changing image, and the blur keeps text readable. |
+| A faint decorative grid or dot pattern behind sections | Fills empty space with a texture that belongs to no concept. | Let the space stay empty, or use a texture from the motif ledger. | The grid is the concept, such as a drafting sheet, and aligns with the real layout. |
 
 ## How to run the check
 
@@ -40,6 +49,23 @@ Run this check in step 6 of the process, and again in each critique round. Each 
 2. Mark each row that appears on the page.
 3. For each mark, change the element, or record why the exception applies.
 4. Write the results in DESIGN.md section 11.
+
+## Judge clusters, not single tells
+
+One tell alone is rarely the problem. A choice is suspect when several of these hold at once:
+
+- It could be pasted into any product unchanged.
+- It is a familiar pattern from templates and generated sites.
+- It clashes with this site's concept or motif ledger.
+- It carries no information.
+- It makes the page harder to use.
+
+Work through the findings in this order:
+
+- **Group by root cause**, not as a flat list. Examples: "faking technical depth" (IDs, coordinates, version labels), "decoration standing in for a concept" (grids, brackets, blobs), "borrowed SaaS structure" (centered hero, three cards, eyebrows). One fix at the root clears several rows.
+- **Fix by removing first.** Ask what job the thing had. If it had none, delete it. If it had one, replace it with something from the concept or the motif ledger, not with another default.
+- **Rank by impact.** P0 breaks use or trust (fake proof, unreadable text). P1 makes the site read as a template. P2 weakens the concept. P3 is polish. Fix in that order. Never compute a single "generic score": a number hides which finding matters.
+- **Do not flag these alone:** a dark background, a large sans-serif, a fade-in, a grid. They are generic only when nothing in the concept chose them. Write the choice down, and the flag goes away.
 
 ## The one-change rule
 

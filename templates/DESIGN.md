@@ -199,6 +199,7 @@ Use `--space-1` through `--space-10`, from `recipes/tokens.css`. They are fluid.
 | Template test (one screenshot) | | |
 | Generic defaults table | | |
 | One-change rule applied | | |
+| Originality check (`references/checklist.md`, "Originality check") | | |
 
 ## 12. Critique log
 

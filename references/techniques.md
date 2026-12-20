@@ -279,7 +279,7 @@ Without JS, show a static image of the mark in `<noscript>`. With JS, the partic
 - **Avoid when:** There are fewer than about eight items, or the order is the story. Use a sequence instead.
 - **Recipe:** None. Use `recipes/scroll-lock.js` for the lightbox.
 
-Give the first screen one entrance moment, such as every visible image going from slightly dim and soft to sharp together, not a separate wipe or rise on every tile. On hover, mark only the hovered item (a frame, corner marks, a zoom of about 1.04 or less); do not dim every other item as a default. Without JS, the grid is visible in DOM order (a simple CSS grid is fine), and any hidden start state has a CSS failsafe so images appear if JS never runs.
+Give the first screen one entrance moment, such as every visible image going from slightly dim and soft to sharp together, not a separate wipe or rise on every tile. On hover, mark only the hovered item (a frame, a zoom of about 1.04 or less, or corner marks when the concept supplies them, such as a viewfinder; see the corner brackets row in `references/anti-generic.md`); do not dim every other item as a default. Without JS, the grid is visible in DOM order (a simple CSS grid is fine), and any hidden start state has a CSS failsafe so images appear if JS never runs.
 
 ## Tilt card with sheen
 

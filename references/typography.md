@@ -36,7 +36,7 @@ h1 { font-size: clamp(2.75rem, 1.2rem + 6vw, 9rem); }
 | Display, large sizes | -0.02em to -0.05em | Tighten as size grows. Check for letters that collide. |
 | Headings, mid sizes | -0.01em to 0 | Loosen if the heading is set in all caps. |
 | Body | 0 | Don't track body text. |
-| Small uppercase or mono labels | +0.04em to +0.1em | Short labels only, a few words. Set titles and captions in the text face, so they wrap instead of truncating in narrow columns. |
+| Small uppercase or mono labels | +0.04em to +0.1em | Short labels only, a few words, and only where the label carries real information (see the eyebrow row in `references/anti-generic.md`). Set titles and captions in the text face, so they wrap instead of truncating in narrow columns. |
 
 These are starting points. Adjust by eye at the sizes the site actually uses.
 

@@ -82,6 +82,21 @@ Weighted total = 0.4 x Design + 0.3 x Usability + 0.2 x Creativity + 0.1 x Conte
 
 Approximate figures, which may have changed: the Awwwards Honorable Mention starts around 6.5, and the Developer Award goes to Site of the Day winners that score above about 7 on developer criteria. Check the current Awwwards rules before quoting them.
 
+### What the scores mean
+
+- **4:** Visible defects. Broken at 390px, unreadable text, or a missing fallback.
+- **6:** Competent and clean. It could belong to many brands.
+- **7:** Specific to this concept, with a few generic seams.
+- **8:** Every screen is specific. Motion and type carry the concept, and a reviewer can't name a seam.
+- **9:** A trained reviewer finds almost nothing to fix.
+
+Rules for using the numbers:
+
+- Score the baseline before you change anything. Without it, a rise has no meaning.
+- A 7.5 is a 7. Round down.
+- When your score and the outside reviewer's differ, keep the lower one.
+- Once a bar can be checked by a script, make it a check, so it can't quietly slip back.
+
 ### Score caps
 
 - At desktop widths (1280px and wider), any headline over two lines: Design max 7.
@@ -137,6 +152,7 @@ Run this after the design scores:
 
 - **One-screenshot test.** Look at one screen. Can you tell what the site is about and which concept it belongs to?
 - **Squint test.** Blur the image. Is there one clear shape or mass that holds the eye?
+- **Three-second test.** Look at the first screen for three seconds, then look away. Can you say what the site offers and who it is for? If not, the first screen needs a clearer subject or headline.
 - **Template test.** Is the layout a known template? Run the checks in `references/anti-generic.md`.
 - **Mobile first-screen test.** At 390px, is the main action visible without scrolling?
 - **Motif test.** Show one motif alone, with no caption. Can someone name it? If not, see `SKILL.md` step 3.

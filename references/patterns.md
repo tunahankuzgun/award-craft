@@ -35,7 +35,7 @@ Test: remove any element on the first screen. If nothing is lost, remove it for 
 ## Typography
 
 - Oversized display type with tight negative tracking at large sizes, around -0.02em to -0.05em.
-- Small uppercase or monospace labels with positive tracking, around +0.04em to +0.1em.
+- Small uppercase or monospace labels with positive tracking, around +0.04em to +0.1em. Use them only where the concept calls for labels (a catalog, an index, instruments, a log) and the label carries real information. Never put one above every heading as a default. See the eyebrow row in `references/anti-generic.md`.
 - Extreme scale contrast between display and text. A headline many times the size of body text is a feature, not an error.
 - Pairings: a serif with a grotesk, or one family used across many weights and widths.
 - These values are starting points. Check them in the screenshot critique.

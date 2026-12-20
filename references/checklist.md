@@ -194,3 +194,26 @@ Check at 390px, in captures and on a real phone. See the mobile checks in `refer
 - [ ] The build used the concept and this skill's patterns. No reference site was used as a source for code, layout, or assets.
 - [ ] No markup, styles, scripts, or images were copied from another site.
 - [ ] Fonts and models have licenses that cover the site's use.
+- [ ] The originality check below ran, and its result is in DESIGN.md section 11.
+
+## Originality check
+
+Run it before delivery, and whenever reference sites, a template, a starter, or generated code fed the build. For a redesign that began from someone else's code, also see `references/existing-sites.md`.
+
+Evidence, strongest first. Only the first few are proof. Style alone is not.
+
+1. Identical files or assets: a hash match.
+2. Identical text runs: eight or more words in a row, outside common phrases.
+3. The same brand names, numbers, or unusual values.
+4. Cropped or recolored copies of images.
+5. Several distinctive elements from one source in combination.
+6. General style.
+
+Method:
+
+- Hash the project's assets and compare them with the source, where you have it. Search the copy for long word runs.
+- Look in git history too. An asset copied and later renamed or deleted still counts.
+- Not red flags on their own: common layouts, a black background, big type, fade-ins, a standard library's default API usage.
+- Recoloring or renaming a copied asset is never a fix. Replace it with original work.
+- Missing evidence is not a pass. If you couldn't check something, such as a reference you can't access, say so in the report.
+- Record the result as the "Originality check" row in DESIGN.md section 11.
