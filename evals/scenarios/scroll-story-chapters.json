@@ -1,0 +1,30 @@
+{
+  "id": "scroll-story-chapters",
+  "title": "Scroll story with a camera through a place",
+  "tests": "Scroll stories: chapters as data, native scroll, exact versus smoothed progress, reduced-motion cuts, state signature.",
+  "prompt": "Tell the story of our 1920s lighthouse restoration as a scroll story, moving through the building floor by floor.",
+  "ownerAnswers": {
+    "visitor": "Donors and local history fans, mostly visiting once.",
+    "action": "Donate to the next phase.",
+    "feeling": "Patient, salty, hand-made.",
+    "purpose": "Fund the lamp-room restoration.",
+    "content": "Floor plans, 40 photos before and after, five short texts from the volunteers, donation link.",
+    "subject": "White-washed round tower, red iron lamp room, spiral cast-iron stairs.",
+    "hosting": "Static host, the trust's domain.",
+    "constraints": "Eight weeks. Volunteers will edit the texts later, so they must stay in HTML."
+  },
+  "expect": {
+    "design": { "shape": ["sequence"], "has3D": null, "sections": [] },
+    "scripts": ["check-design", "screenshot", "scroll-signature", "frame-metrics"],
+    "probes": ["native-scroll", "keyboard-scroll", "no-overflow-390", "text-without-webgl"],
+    "process": [
+      "Filled the chapter ledger in section 6, with no chapters that differ only by copy.",
+      "Chose one renderer for the story and said why."
+    ],
+    "mustNot": [
+      "Scroll snapping that moves the page for the visitor, or wheel capture.",
+      "Chapter text that exists only in a canvas.",
+      "A reload mid-page that plays the path from the first chapter."
+    ]
+  }
+}

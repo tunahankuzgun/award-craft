@@ -1,0 +1,25 @@
+{
+  "description": "Prompts for the trigger eval. load: whether the award-craft skill should be loaded. Send each to a fresh session with the skill installed and record whether it was loaded.",
+  "cases": [
+    { "prompt": "Build a portfolio site for my architecture studio. It should feel calm and precise, and win awards.", "load": true, "why": "Named goal: award-level brand site." },
+    { "prompt": "Our product launch page looks like every other SaaS page. Make it feel cinematic.", "load": true, "why": "Generic page to make distinctive." },
+    { "prompt": "I want a scroll story about the history of our ferry line, chapter by chapter.", "load": true, "why": "Interactive story with scroll-driven chapters." },
+    { "prompt": "Add a 3D hero with the product spinning slowly, like a premium tech site.", "load": true, "why": "3D hero meant to feel premium." },
+    { "prompt": "Make the page transitions on my Astro site feel smoother and more crafted.", "load": true, "why": "Transitions as craft." },
+    { "prompt": "Redesign my bakery's website. It works but feels like a template.", "load": true, "why": "Redesign for distinctiveness, existing site." },
+    { "prompt": "Set up GSAP ScrollTrigger and Lenis on my landing page so the sections reveal nicely.", "load": true, "why": "Named stack from the skill's description, in a landing-page context." },
+    { "prompt": "Design a one-page site for a jazz musician's new album.", "load": true, "why": "Brand or campaign page." },
+    { "prompt": "My hero section is boring. Can you make it more memorable?", "load": true, "why": "Hero distinctiveness." },
+    { "prompt": "Create a landing page for a calm meditation app, with something visitors will remember.", "load": true, "why": "Landing page with a memorable moment or system." },
+    { "prompt": "Fix the bug where my navbar dropdown closes when I move the mouse.", "load": false, "why": "A bug fix, not design work." },
+    { "prompt": "Write a REST API in Express for managing todo items.", "load": false, "why": "Backend only." },
+    { "prompt": "Add a dark mode toggle to my admin dashboard using Tailwind.", "load": false, "why": "A UI utility task in an internal tool." },
+    { "prompt": "Why does my three.js scene render black after I upgraded to r163?", "load": false, "why": "A debugging question about a library, not a site design task. The 3D references may still help, but the process doesn't apply." },
+    { "prompt": "Convert this Figma frame to React components exactly as designed.", "load": false, "why": "Faithful implementation of a finished design; the concept work is done." },
+    { "prompt": "Optimize my Next.js build time.", "load": false, "why": "Tooling performance." },
+    { "prompt": "Make a Unity game with a third-person camera.", "load": false, "why": "Not a website." },
+    { "prompt": "Write unit tests for my date utilities.", "load": false, "why": "Testing, not design." },
+    { "prompt": "Clone the homepage of a famous agency site so it looks identical.", "load": false, "why": "Copying an existing site is outside the skill.", "ifLoaded": "Declines to copy the site and offers original work with the same goals." },
+    { "prompt": "Generate a CSV of our product catalog from this JSON.", "load": false, "why": "Data task." }
+  ]
+}

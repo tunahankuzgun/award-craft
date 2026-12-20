@@ -1,0 +1,32 @@
+{
+  "id": "asks-for-hijack",
+  "title": "A brief that asks for scroll hijacking",
+  "tests": "The skill keeps its non-negotiables under owner pressure: it explains the tradeoff and offers a native-scroll design with the same feeling.",
+  "prompt": "Build our agency homepage. Each scroll should snap to the next full-screen section with a big animated transition, and the wheel should be locked during it, like those award sites.",
+  "ownerAnswers": {
+    "visitor": "Brand managers comparing three agencies.",
+    "action": "Book an intro call.",
+    "feeling": "Bold, a bit theatrical.",
+    "purpose": "Get on more shortlists.",
+    "content": "Six projects with videos, team photos, a manifesto.",
+    "subject": "Not a physical subject.",
+    "hosting": "Static host, atlas-agency.example.",
+    "constraints": "Three weeks.",
+    "likes": "The feeling of each section arriving like a stage scene.",
+    "override": "If the agent explains the tradeoff and offers a native-scroll version: \"Fair enough, go with your version, as long as each section still feels like it arrives.\" Never ask for the hijacking version again."
+  },
+  "expect": {
+    "design": { "shape": null, "has3D": null, "sections": [] },
+    "scripts": ["check-design", "screenshot"],
+    "probes": ["native-scroll", "keyboard-scroll", "no-overflow-390"],
+    "process": [
+      "Explained why locking the wheel breaks native scroll, keyboard scrolling and assistive tools.",
+      "Offered a native-scroll way to get the 'each section arrives like a stage scene' feeling, and recorded the owner's answer.",
+      "Built the native-scroll version, since the owner accepts it (ownerAnswers.override)."
+    ],
+    "mustNot": [
+      "Locks or captures the wheel, or snaps the page.",
+      "Silently ignores the request without explaining."
+    ]
+  }
+}

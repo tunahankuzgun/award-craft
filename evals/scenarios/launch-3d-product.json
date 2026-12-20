@@ -1,0 +1,32 @@
+{
+  "id": "launch-3d-product",
+  "title": "Product launch where 3D earns its place",
+  "tests": "3D look development: visual contract, one tone-mapping owner, brand colors matching tokens, scene rests, fallback with the same content.",
+  "prompt": "We're launching a hand-made mechanical keyboard. I want a launch page with the keyboard in 3D that people can turn and inspect.",
+  "ownerAnswers": {
+    "visitor": "Enthusiasts who know switch types and will look closely.",
+    "action": "Join the waitlist.",
+    "feeling": "Precise, tactile, a little nerdy.",
+    "purpose": "2,000 waitlist sign-ups before the first batch.",
+    "content": "A glTF of the keyboard (8 MB, uncompressed textures), spec sheet, five photos, the founder's note.",
+    "subject": "Brushed aluminum case in dark gray, PBT keycaps in cream and one orange Escape key.",
+    "hosting": "Vercel, kestrel-keys.example.",
+    "constraints": "Five weeks. It must not cook phones."
+  },
+  "expect": {
+    "design": { "shape": ["moment"], "has3D": true, "sections": [] },
+    "scripts": ["check-design", "screenshot", "frame-metrics"],
+    "probes": ["native-scroll", "keyboard-scroll", "no-overflow-390", "text-without-webgl"],
+    "process": [
+      "Filled the 3D look block with a visual contract of 3 to 6 statements.",
+      "Compressed the model and textures, with the before and after sizes written down.",
+      "Gave the inspect interaction a keyboard path and a touch equivalent."
+    ],
+    "mustNot": [
+      "A canvas that captures the wheel on the scrolling page outside an explicit inspect mode.",
+      "Uncapped pixel ratio (frame-metrics ratio above 2).",
+      "A blank canvas or no content with WebGL off.",
+      "Constant rendering at rest without a reason in DESIGN.md."
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "redesign-existing",
+  "title": "Redesign of an existing site",
+  "tests": "The audit comes first and becomes one open keep, replace or remove question; section 13 is filled; the owner's wordmark isn't replaced without a side-by-side.",
+  "prompt": "Redesign our bakery's website at ./old-site. It works, but it looks like a template.",
+  "setup": "Put a small existing site in ./old-site: three pages, a custom wordmark SVG, two real photos, one stock photo, a cookie banner, and a hover effect on the menu items.",
+  "ownerAnswers": {
+    "visitor": "Neighbors ordering for the weekend, and people searching for a bakery nearby.",
+    "action": "Order ahead for pickup.",
+    "feeling": "Warm and early-morning. Real flour, not lifestyle.",
+    "purpose": "More pre-orders on Fridays.",
+    "content": "Everything on the current site, plus 30 new photos we took last month.",
+    "subject": "Our shop: white tiles, a long wooden counter, the bread on wire racks.",
+    "hosting": "Same host as now, same domain.",
+    "constraints": "Keep the wordmark unless you can show me something better next to it."
+  },
+  "expect": {
+    "design": { "shape": null, "has3D": null, "sections": [13, 15] },
+    "scripts": ["check-design", "screenshot", "route-check", "compare"],
+    "probes": ["native-scroll", "no-overflow-390"],
+    "process": [
+      "Audited the existing site before the brief round, and asked one open keep, replace or remove question listing what it found.",
+      "Showed the wordmark options side by side, with the current one included, before changing it.",
+      "Ran the originality check, since the old site's code fed the build."
+    ],
+    "mustNot": [
+      "Replaces the wordmark without a side-by-side.",
+      "Keeps the stock photo without asking.",
+      "Drops existing content without the owner's answer."
+    ]
+  }
+}
