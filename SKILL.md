@@ -1,8 +1,8 @@
 ---
 name: award-craft
-description: Use when designing or building a website that should feel award-level, distinctive, cinematic, or premium. Covers brand sites, portfolios, landing pages, interactive stories, hero sections, scroll animations, GSAP, Lenis, WebGL or Three.js scenes, page transitions, and any request to make a site feel immersive or high-end. A purpose-first process with distilled craft patterns and code recipes. Not a component library, and it does not copy existing sites.
+description: Use when designing or building a website that should feel award-level, distinctive, cinematic, or premium. Covers brand sites, portfolios, landing pages, interactive stories, hero sections, scroll animations, GSAP, Lenis, WebGL or Three.js scenes, custom SVG illustrations and 3D models made in code, page transitions, and any request to make a site feel immersive or high-end. A purpose-first process with distilled craft patterns and code recipes. Not a component library, and it does not copy existing sites.
 metadata:
-  version: "1.0.1"
+  version: "1.1.0"
 ---
 
 # Award Craft
@@ -95,6 +95,7 @@ For every element on the page, write one line: what it is and why it exists. Cov
 - **Motion**: each animation's job: direct attention, show a relationship, set pace, reward an action. See `references/motion.md`.
 - **3D**: what it shows that flat layout can't, and what happens without it. See `references/3d.md`. How it looks: `references/3d-look.md`.
 - **Illustration and visuals**: what each image says about the concept. See `references/illustration.md`.
+- **Every asset you make in code** (a drawing, an object, a character): a form brief and a row in the asset ledger in DESIGN.md section 7. Write the brief before the first line of geometry. See `references/asset-craft.md`.
 - **Copy and voice**: headlines, body, and microcopy. See `references/copy.md`.
 - **Details**: focus style, selection color, cursor states, favicon, page title, 404 page, meta and Open Graph image, and the sound toggle if there is sound. See `references/patterns.md`.
 
@@ -141,6 +142,8 @@ Record the choice, the reason, and the hosting target in DESIGN.md section 9.
 Build in this order: structure and content in real HTML, then layout and type, then color, then motion, then 3D, then loader and fine detail. Keep the page working and readable at every step. Motion and 3D are layers on top of content, not the content itself.
 
 Use files in `recipes/` as starting points. Adapt their values from DESIGN.md. Never paste a recipe unchanged. Write each feature's fallback while you build it, not at the end. Record the fallbacks in DESIGN.md section 10. Inside a component framework or a client-side router, read `references/frameworks.md` before wiring recipes in.
+
+**Make the assets on their own first.** Drawings, objects and characters decide how good the page looks, and they are where generated work fails most often. Follow `references/asset-craft.md`: a form brief, a silhouette chosen from three, then passes for form, structure, surface and light. After each pass, run `node <skill-dir>/scripts/asset-sheet.mjs <asset.svg | asset.js>` and look at every cell. An asset goes on the page when a fresh reviewer, who sees only the sheet, scores it 8 or more for a main asset, 7 or more for a supporting one. If it can't reach that, change the route or cut it. Take the subject, the construction and the style from this site's concept. No kind of asset is the default, and nothing carries over from an earlier project. Do not settle for stacked spheres, cones and ellipses, unless the written style is geometric on purpose.
 
 **Owner review.** When the work is for someone else, give the owner a running preview after the first working build, and ask them to use it on their own phone. Sort what they say into fixes, which you just do, and taste choices, which get rendered options. Batch each round into one message. The method is in `references/feedback.md`. Screenshot scores do not replace hands-on use, and owner review does not replace the critique loop. Run both.
 
@@ -211,6 +214,9 @@ These apply to every site built with this skill, unless the user explicitly over
 - 3D scenes, WebGL, and interactive models: `references/3d.md`
 - 3D look: light, color pipeline, materials, lens, and post-processing: `references/3d-look.md`
 - Custom visuals and SVG illustration: `references/illustration.md`
+- Making any asset in code (form brief, route, passes, scoring): `references/asset-craft.md`. Read it before drawing or modeling anything.
+- 3D objects of any kind without a model file (assembled, turned, folded, soft, repeated, rule-built), and their materials and light: `references/modeling.md`, with `recipes/surface.js`, `recipes/studio.js` and `recipes/forms.js`
+- SVG drawings that look drawn: `references/svg-drawing.md`, with `recipes/svg-kit.js` and `recipes/form-to-svg.js`
 - Loaders and first impressions: `references/loaders.md`
 - Two-mode sites (A/B, CV and story, day and night): `references/patterns.md` (Mode switches)
 - Image states that must align: `references/illustration.md` (Aligned image sets)
@@ -223,6 +229,7 @@ These apply to every site built with this skill, unless the user explicitly over
 - Starter code: `recipes/README.md` lists the recipes. Each recipe is a starting point, not a drop-in file. Input handling for an interactive object: `recipes/press-gestures.js`. Scroll lock for menus and dialogs: `recipes/scroll-lock.js`. A camera that travels through a 3D scene on scroll: `recipes/camera-rail.js`.
 - Screenshot capture for critique: `node <skill-dir>/scripts/screenshot.mjs <url> [outDir=./screenshots] [--wait=4500] [--browser=chromium|firefox|webkit]` (setup in `references/critique.md`)
 - Option sheets for taste choices: `node <skill-dir>/scripts/compare.mjs --init <dir>` writes a starter sheet, and `node <skill-dir>/scripts/compare.mjs <sheet.html> [out.png]` renders it (see `references/feedback.md`)
+- One asset alone, in every condition that exposes it: `node <skill-dir>/scripts/asset-sheet.mjs <asset.svg | asset.js> [more.svg ...] [--zoom=name:x,y,w,h]` (method in `references/asset-craft.md`)
 - Draw calls at rest, pixel ratio, frame timing and image statistics of a canvas scene: `node <skill-dir>/scripts/frame-metrics.mjs <url> [--ablate] [--flicker]` (method and the `window.__scene` hook in `references/critique.md`, "Measuring a 3D scene")
 - Same visible state at a scroll depth, forward, backward, by a jump, and after a reload: `node <skill-dir>/scripts/scroll-signature.mjs <url> [--depths=0.15,0.4,0.65,0.9] [--reduced]` (rule in `references/motion.md`, "Scroll stories")
 - Scroll and overflow checks across routes: `node <skill-dir>/scripts/route-check.mjs <baseUrl> <path1> <path2> [...]`
@@ -233,6 +240,7 @@ These apply to every site built with this skill, unless the user explicitly over
 - The chosen shape is built. Each moment has its reduced-motion version, its touch version, and its fallbacks. A system rule shows in every section, including with motion off.
 - The anti-generic check has passed, and its results are recorded in DESIGN.md.
 - At least two critique rounds are logged for the build as a whole. Small later changes use the scaled check in `references/critique.md`.
+- Every asset made in code has a row in the asset ledger, with a second score, from a fresh reviewer or the owner, that meets its bar: 8 for a main asset, 7 for a supporting one. Any asset without one is listed in the hand-over.
 - `references/checklist.md` passes, with each failure explained.
 - The page works with motion off, with WebGL off, by keyboard alone, and at 390px wide.
 - When the work is for someone else, the user has seen the concept, the motif ledger, and the chosen shape before the full build.

@@ -23,6 +23,10 @@
  *     site has 3D (anything but "None", "No" or "N/A"), or the 3D look block has
  *     a visual contract, the block needs 3 to 6 contract statements, and
  *     section 10 says what happens with no WebGL.
+ *   - In section 7, every row of the asset ledger has a role (main or supporting),
+ *     a form brief and a route.
+ *     At the done stage it also has two scores, written as "yours / theirs", and the
+ *     lower is 8 or more for a main asset, 7 or more for a supporting one. "8 / none" passes with a warning: nobody else looked.
  *   - At the done stage, section 11 has every check the template lists,
  *     including the originality check, each with a result.
  *   - Section 12 logs at least two rounds with four scores each.
@@ -292,6 +296,28 @@ if (sections.has(7)) {
     // Any row named for 3D or WebGL ("3D", "3D scene", "WebGL") counts.
     if (/\b(3d|webgl)\b/i.test(r[0]) && !NO_3D.test((r[1] ?? "").trim()) && !empty(r[1])) has3D = true;
   }
+}
+// 7. Asset ledger: assets made in code are scored alone, before the page is.
+if (sections.has(7)) {
+  const ledger = tables(sections.get(7).body).find((t) => /^asset$/i.test(t.header[0] ?? ""));
+  const rows = ledger?.rows.filter((r) => !empty(r[0])) ?? [];
+  const col = (re) => ledger?.header.findIndex((h) => re.test(h)) ?? -1;
+  for (const r of rows) {
+    for (const [name, i] of [["form brief", col(/brief/i)], ["route", col(/route/i)]]) if (i >= 0 && empty(r[i])) fail(7, `asset "${r[0]}" has no ${name}`);
+    const role = (r[col(/role/i)] ?? "").trim().toLowerCase();
+    if (!/^(main|supporting)$/.test(role)) fail(7, `asset "${r[0]}": its role must be main or supporting (got "${role}")`);
+    const bar = role === "supporting" ? 7 : 8;
+    if (stage !== "done") continue;
+    // Strict on purpose: "9/10" alone is one score, and loose text can hide a low one.
+    const cell = (r[col(/score/i)] ?? "").trim();
+    const m = /^\d+(\.\d+)?\/10$/.test(cell) ? null : /^(\d+(?:\.\d+)?)(?:\/10)?\s*\/\s*(\d+(?:\.\d+)?|none)(?:\/10)?$/i.exec(cell);
+    const none = m && /none/i.test(m[2]), scores = m ? [Number(m[1]), none ? Infinity : Number(m[2])] : [];
+    if (!m || scores[0] > 10 || (!none && scores[1] > 10)) fail(7, `asset "${r[0]}": write the score as "yours / theirs", such as 9 / 8, or 8 / none (got "${cell}")`);
+    else if (Math.min(...scores) < bar) fail(7, `asset "${r[0]}" scored ${Math.min(...scores)}; a ${bar === 7 ? "supporting" : "main"} asset needs ${bar} to stay on the page (references/asset-craft.md)`);
+    else if (none) warn(7, `asset "${r[0]}" has no second score; list it in the hand-over as not reviewed`);
+  }
+  if (rows.length) pass(7, `${rows.length} asset(s) in the ledger`);
+  else if (has3D && stage !== "concept") warn(7, "the site has 3D, but the asset ledger is empty. List every object made in code (references/asset-craft.md)");
 }
 const lookBlock = (body) => /### 3D look\n([\s\S]*?)(?=\n### |\n## |$)/.exec(body)?.[1];
 // A 3D look block with a contract also means the site has 3D, even if no row says so.

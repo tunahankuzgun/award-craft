@@ -61,6 +61,10 @@ The reviewer is a fresh subagent that did not build the page. Give it only the s
 
 If subagents are not available, ask the user to review the screenshots and the fix list instead. Never send screenshots or the site to an outside service without the user's permission.
 
+## Assets are scored alone first
+
+A page score averages, so strong type can carry a weak drawing past the bar. Before the first page round, every asset made in code has its own sheet and its own score, by the method in `references/asset-craft.md`. During page rounds, if the outside reviewer names a drawing or an object as the thing that looks generated, take that asset back to its own sheet. Don't fix it with crop, blur, scale or motion.
+
 ## Scale the check to the change
 
 The full loop is for the build as a whole and for broad changes. A small change gets a small check: the capture that shows it, the test that covers it, and the build. Run the full screenshot set, all browsers, and a fresh review when a change touches layout, loading, input, or state logic, and before delivery. An owner waiting on a one-line fix should not wait for a full critique round.
@@ -103,6 +107,7 @@ Rules for using the numbers:
 - Every screen shares one composition: Creativity max 7.
 - A live readout (score, counter, progress) gives a wrong result in any mode: Usability max 6 until fixed.
 - Body text under 16px after any scaling: Usability max 7.
+- An asset on the page scored under the bar for its role on its own sheet, or was never scored: Design max 6.
 
 ### Design (40%)
 

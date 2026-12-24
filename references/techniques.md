@@ -242,7 +242,7 @@ Keep the final text available to screen readers, either as an `aria-label` or as
 - **Touch/mobile:** Replace hover-driven control with drag or tap. Test frame rate on a real phone.
 - **Avoid when:** The scene doesn't carry a story beat. Don't add 3D to decorate a hero.
 - **Fails as:** Colors look washed out or too dark: color space or tone mapping is wrong. The phone gets hot and drops frames: no budget, high pixel density, or a loop that never rests. Reload shows a blank canvas: the scene wasn't set up for off-screen or lost context.
-- **Recipe:** None. See `references/3d.md`.
+- **Recipe:** `recipes/surface.js` and `recipes/studio.js` for the material and light of any object made in code, and `recipes/forms.js` for soft forms and thin sheets. See `references/modeling.md` and `references/3d.md`.
 
 ## Camera path through a 3D scene on scroll
 

@@ -2,10 +2,12 @@
 
 Every image, illustration, and graphic should say something about the concept. If a visual could be swapped for a stock photo without anyone noticing, it isn't doing its job.
 
+This file covers what to show and how images sit on the page. To make a drawing, read `references/asset-craft.md` and `references/svg-drawing.md`: the form brief, the drawing tools, and the score a drawing needs before it goes on a page.
+
 ## Choose the visual language from the concept
 
 - Decide the style before drawing: flat or dimensional, outlined or filled, geometric or organic, detailed or reduced.
-- Limit the style to one or two rules, such as "single weight outlines" or "shapes built from circles and one angle." Apply the rules everywhere.
+- Limit the style to a few written rules, and apply them everywhere. The five decisions to write down (line, tones, light, texture, detail) are in `references/svg-drawing.md`. A rule such as "flat shapes built from circles" is a style only when the concept asks for it. Otherwise it is the default that makes generated art look generated.
 - Set a color rule that matches the palette. Illustrations should use the same roles as the rest of the site.
 
 ## Make it specific
@@ -36,7 +38,7 @@ When a site shows many items, such as projects, products, places, or people, giv
 
 ## Technique
 
-- Use SVG for flat and line illustration. It's sharp at any size, easy to animate, and small in file size.
+- Use SVG for flat and line illustration. It's sharp at any size, easy to animate, and small in file size. Generate it with a script and `recipes/svg-kit.js`. Don't type the path data by hand.
 - Use canvas or WebGL for generative or large-scale visuals. Keep the same palette and motif rules.
 - Animate SVG paths for line drawing, or animate groups for parallax and sequence. Keep path counts reasonable so animation stays smooth.
 - For a line that travels along a path, `getPointAtLength` gives the position for a moving dot, without a canvas.
@@ -91,5 +93,6 @@ When two or more images must share one coordinate system (an A/B pair under a cu
 - Does it use the palette roles and the motif rules?
 - Would the page lose meaning if you removed it? If not, reconsider it.
 - Is the still version complete, and does the animated version add meaning rather than just movement?
+- Did every drawing made in code pass its asset sheet alone (`references/asset-craft.md`)?
 - Do the photos share a crop, a grade, a grain, and a lighting direction?
 - Does every image have width and height, and does only the hero use `fetchpriority="high"`?

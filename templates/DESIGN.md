@@ -112,6 +112,18 @@
 | Details (focus, selection, cursor, favicon, title, 404, meta image, sound toggle) | | |
 | Reduced-motion toggle: `bindMotionToggle` from `recipes/motion-preference.js`, in the footer or a settings panel. Label: constant "Reduce motion", state shown with `aria-pressed` | | |
 
+### Asset ledger
+
+*One row per drawing, object or character made in code. Delete the block if there are none. The form brief holds proportions in numbers and the five things that identify the subject. The score comes from the asset sheet, out of 10: yours, then a fresh reviewer's or the owner's, written as `9 / 8`. The lower one counts. A main asset, which the page is built around, needs 8 or more. A supporting one needs 7 or more. Write `8 / none` if nobody else could look. See `references/asset-craft.md`.*
+
+| Asset | Role (main / supporting) | Form brief | Route and generator file | Rounds | Score (self / reviewer) |
+|---|---|---|---|---|---|
+| | | | | | |
+
+*Drawing style, if the site has illustrations: line, tones, light direction, texture, smallest detail. See `references/svg-drawing.md`.*
+
+- **Drawing style:**
+
 ## 8. Tokens
 
 *The token names match `recipes/tokens.css`, which every recipe uses. Keep the names. Change only the values, and write the values in the Value column.*

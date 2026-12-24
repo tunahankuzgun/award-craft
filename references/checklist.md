@@ -105,6 +105,8 @@ Use this before calling a site done. Mark each item as passed, failed with a rea
 - [ ] Pixel density is capped at 2. Off-screen WebGL images are not drawn (`dom-gl-sync.js`), and any other canvas pauses itself when it is off-screen.
 - [ ] One renderer per page. Geometries, materials, and textures are disposed when removed.
 - [ ] Models and textures are compressed (Draco or Meshopt, KTX2).
+- [ ] Every drawing, object and character made in code has a row in the asset ledger (DESIGN.md section 7) with a form brief, a role, and a second score from a fresh reviewer or the owner: 8 or more for a main asset, 7 or more for a supporting one. Assets with no second score are listed in the hand-over. See `references/asset-craft.md`.
+- [ ] The generator script of each asset is in the project, with its seed. Heavy forms are built at build time or in a worker.
 - [ ] Illustrations use the palette roles and motif rules. Photos share crop, grade, grain, and lighting.
 - [ ] Text is real DOM text, not only drawn in WebGL.
 - [ ] Every cursor-only or hover-only interaction has a touch and keyboard equivalent.

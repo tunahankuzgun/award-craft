@@ -6,7 +6,7 @@
 
 Work in layers, and fix each problem in the layer that causes it.
 
-1. **Shape.** Build the silhouette. Render a gray "clay" pass: one matte material, key light only. If the form doesn't read in clay, nothing later will save it.
+1. **Shape.** Build the silhouette. Render a gray "clay" pass: one matte material, key light only. If the form doesn't read in clay, nothing later will save it. For an object made in code, `scripts/asset-sheet.mjs` renders this pass and the low-light one for you.
 2. **Light.** Add fill, rim and environment.
 3. **Materials.** Color, roughness, metalness, normal detail.
 4. **Post.** Only what the look needs, and only now.
@@ -77,7 +77,7 @@ One light story: one key direction drives everything bright.
 ## Materials
 
 - **Constant roughness reads as computer graphics.** Vary it, and drive the variation from the same causes as the color: wear, pores, smears, edges.
-- **One set of causes, many channels.** Derive color, roughness and normal from the same masks. Independent noise per channel looks like soup.
+- **One set of causes, many channels.** Derive color, roughness and normal from the same masks. Independent noise per channel looks like soup. `recipes/surface.js` does this from the occlusion, thickness and curvature that `recipes/forms.js` bakes.
 - **Metal needs a metal setup.** Set `metalness` to 1. The base color is the tint of the reflection.
 - **Metal looks like gray plastic: its environment is too even.** Give it a dark environment with a few bright, hard-edged shapes, for example a generated room with emissive panels (`RoomEnvironment` or your own). Place one so the hero surface reflects it. Contrast in the reflection sells metal, not brightness.
 - **Non-metals have `metalness` 0.** Wood, stone, cloth, paper, plastic and skin never get metalness for shine. Lower roughness for shine.

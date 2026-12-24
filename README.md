@@ -4,18 +4,18 @@ An agent skill for designing and building original, accessible, award-level webs
 
 Not affiliated with Awwwards. The skill uses Awwwards' public scoring weights as a self-assessment rubric.
 
-Current version: 1.0.1. See `CHANGELOG.md`.
+Current version: 1.1.0. See `CHANGELOG.md`.
 
 ## What's inside
 
 | Path | Contents |
 | --- | --- |
 | `SKILL.md` | The entry point: the step-by-step process, non-negotiable accessibility and performance rules, and the definition of done. |
-| `references/` | Nineteen topic guides: patterns, techniques, color, typography, spacing, motion, 3D, 3D look, transitions, loaders, illustration, copy, critique, a final checklist, generic defaults to avoid, redesigning an existing site, pointer and touch interaction, component frameworks and routers, and owner review rounds. |
-| `recipes/` | Starter JavaScript and CSS files, such as smooth scroll, line reveals, page loaders, marquees, WebGL image effects, press-and-hold and long-press gestures (`press-gestures.js`), and scroll lock for menus and dialogs (`scroll-lock.js`). Each is a starting point, with its reduced-motion path kept in place. |
+| `references/` | Twenty-two topic guides: patterns, techniques, color, typography, spacing, motion, 3D, 3D look, transitions, loaders, illustration, making assets in code, modeling, SVG drawing, copy, critique, a final checklist, generic defaults to avoid, redesigning an existing site, pointer and touch interaction, component frameworks and routers, and owner review rounds. |
+| `recipes/` | Starter JavaScript and CSS files, such as smooth scroll, line reveals, page loaders, marquees, WebGL image effects, press-and-hold and long-press gestures (`press-gestures.js`), scroll lock for menus and dialogs (`scroll-lock.js`), and a set for making assets with no model files or reference images: `forms.js`, `surface.js` and `studio.js` for 3D, `svg-kit.js` and `form-to-svg.js` for drawings. Each is a starting point, with its reduced-motion path kept in place. |
 | `templates/` | `DESIGN.md`, the design document the agent fills in for each project. |
 | `examples/` | A filled-in example brief. |
-| `scripts/` | `screenshot.mjs`, which captures a page at several scroll stops and widths for review. `compare.mjs`, which renders labelled options side by side, so the owner can choose a typeface or a hover style by looking. `route-check.mjs`, which checks scroll position after navigation and sideways overflow on each route. `frame-metrics.mjs`, which measures a canvas scene: draw calls at rest, pixel ratio, frame timing, and image statistics, with optional layer ablation. `scroll-signature.mjs`, which checks that a scroll depth looks the same forward, backward, by a jump, and after a reload. `check-design.mjs`, which checks a filled-in DESIGN.md against the process. |
+| `scripts/` | `screenshot.mjs`, which captures a page at several scroll stops and widths for review. `compare.mjs`, which renders labelled options side by side, so the owner can choose a typeface or a hover style by looking. `route-check.mjs`, which checks scroll position after navigation and sideways overflow on each route. `frame-metrics.mjs`, which measures a canvas scene: draw calls at rest, pixel ratio, frame timing, and image statistics, with optional layer ablation. `scroll-signature.mjs`, which checks that a scroll depth looks the same forward, backward, by a jump, and after a reload. `asset-sheet.mjs`, which renders one drawing or 3D object alone, in clay, silhouette, low light, close-up and small sizes, and measures common faults. `check-design.mjs`, which checks a filled-in DESIGN.md against the process. |
 
 ## Install
 
@@ -55,7 +55,7 @@ The skill bundles no third-party code. When the agent builds a site, it installs
 npm i gsap lenis three
 ```
 
-For the screenshot critique loop, the option sheets, and the route check, run these from the project root:
+For the screenshot critique loop, the option sheets, the asset sheets, and the route check, run these from the project root:
 
 ```sh
 npm i -D playwright
